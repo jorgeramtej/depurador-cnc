@@ -1,0 +1,15 @@
+(SINTETICO)
+(Prueba: G01 y G03 de cuarto de circunferencia - R10 en el plano XY)
+G00 G90 G17 G21 G40 G49 G80 G54
+T1 M06
+S1000 M03
+G00 X20. Y15.
+G43 H01 Z50.
+G00 Z2.
+G01 Z-3. F100.
+G01 X40.
+G03 X50. Y25. R10.
+G01 Y45.
+G00 Z50.
+M05
+M30

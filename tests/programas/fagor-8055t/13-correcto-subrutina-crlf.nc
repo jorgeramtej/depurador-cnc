@@ -1,0 +1,24 @@
+; SINTÉTICO
+; Prueba: subrutina con CALL, SUB y RET, y finales de línea CRLF; sin ningún diagnóstico
+G90 G71 G95 G40
+G54
+G92 S2500
+T1 D1
+G96 S180 M03
+G00 X54 Z2
+G00 X44
+G01 Z-20 F0.2
+G00 X54
+(CALL 1)
+T2 D2
+G96 S200 M03
+G00 X54 Z2
+G01 X46 F0.1
+G01 Z-20
+G00 X54
+(CALL 1)
+M05
+M30
+(SUB 1)
+G00 X100 Z100
+(RET)

@@ -1,0 +1,179 @@
+{
+  "grupos": {
+    "movimiento": {
+      "guardaCodigoEn": "movimiento",
+      "referencia": {
+        "manual": "8055T",
+        "pagina": 274,
+        "seccion": "5.1 Funciones preparatorias (tabla de funciones G): G00, G01, G02, G03, G33"
+      }
+    },
+    "plano": {
+      "efectos": {
+        "G17": {
+          "plano": "XY"
+        },
+        "G18": {
+          "plano": "ZX"
+        },
+        "G19": {
+          "plano": "YZ"
+        }
+      },
+      "referencia": {
+        "manual": "8055T",
+        "pagina": 252,
+        "seccion": "3.2 Selección de planos (G16, G17, G18, G19)"
+      }
+    },
+    "cotas": {
+      "efectos": {
+        "G90": {
+          "cotas": "absolutas"
+        },
+        "G91": {
+          "cotas": "incrementales"
+        }
+      },
+      "referencia": {
+        "manual": "8055T",
+        "pagina": 254,
+        "seccion": "3.4 Programación absoluta/incremental (G90, G91)"
+      }
+    },
+    "unidades": {
+      "efectos": {
+        "G70": {
+          "unidades": "pulgadas"
+        },
+        "G71": {
+          "unidades": "mm"
+        }
+      },
+      "referencia": {
+        "manual": "8055T",
+        "pagina": 253,
+        "seccion": "3.3 Milímetros (G71) o pulgadas (G70)"
+      }
+    },
+    "compRadio": {
+      "efectos": {
+        "G40": {
+          "compRadio": "ninguna"
+        },
+        "G41": {
+          "compRadio": "izquierda"
+        },
+        "G42": {
+          "compRadio": "derecha"
+        }
+      },
+      "referencia": {
+        "manual": "8055T",
+        "pagina": 274,
+        "seccion": "5.1 Funciones preparatorias (tabla de funciones G); compensación de radio, cap. 8"
+      }
+    },
+    "origen": {
+      "guardaCodigoEn": "origen",
+      "referencia": {
+        "manual": "8055T",
+        "pagina": 274,
+        "seccion": "5.1 Funciones preparatorias (tabla de funciones G): traslados de origen G54-G57"
+      }
+    },
+    "tipoAvance": {
+      "efectos": {
+        "G94": {
+          "tipoAvance": "porMinuto"
+        },
+        "G95": {
+          "tipoAvance": "porVuelta"
+        }
+      },
+      "referencia": {
+        "manual": "8055T",
+        "pagina": 277,
+        "seccion": "5.2 Funciones de avance (G94, G95)"
+      }
+    },
+    "velocidad": {
+      "efectos": {
+        "G96": {
+          "velocidadConstante": true
+        },
+        "G97": {
+          "velocidadConstante": false
+        }
+      },
+      "referencia": {
+        "manual": "8055T",
+        "pagina": 279,
+        "seccion": "5.4 Velocidad de corte constante (G96) y rpm (G97)"
+      }
+    },
+    "cabezal": {
+      "efectos": {
+        "M03": {
+          "cabezal": "horario"
+        },
+        "M04": {
+          "cabezal": "antihorario"
+        },
+        "M05": {
+          "cabezal": "parado"
+        },
+        "M19": {}
+      },
+      "referencia": {
+        "manual": "8055T",
+        "pagina": 289,
+        "seccion": "5.5.5 Función auxiliar (M): M03, M04, M05; M19 (parada orientada) no cambia el sentido de giro"
+      }
+    }
+  },
+  "cancelaciones": [
+    {
+      "grupo": "cabezal",
+      "codigos": [
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "anula": [
+        "ejeC"
+      ],
+      "referencia": {
+        "manual": "8055T",
+        "pagina": 313,
+        "seccion": "G15 (eje C) se desactiva con M03, M04 o M05"
+      }
+    }
+  ],
+  "cancelanCiclo": {
+    "codigos": [],
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 275,
+      "seccion": "Los ciclos fijos del 8055T no son modales (sin marca M en la tabla de funciones G): ningún código cancela un ciclo modal"
+    }
+  },
+  "destinoS": {
+    "G92": {
+      "destino": "limiteRpm",
+      "referencia": {
+        "manual": "8055T",
+        "pagina": 268,
+        "seccion": "4.4.1 Preselección de cotas y limitación del valor de S (G92); pág. 281"
+      }
+    },
+    "M19": {
+      "destino": "ninguno",
+      "referencia": {
+        "manual": "8055T",
+        "pagina": 289,
+        "seccion": "M19 S es la posición de parada en grados, no una velocidad"
+      }
+    }
+  }
+}

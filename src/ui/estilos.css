@@ -1,0 +1,2214 @@
+/*
+ * Depurador CNC: estilos de la interfaz.
+ *
+ * Idea: una hoja de plano técnico corregida por el profesor. Fondo de papel, tinta
+ * pizarra, rotulación de plano (Bahnschrift, la DIN de Windows) para títulos y etiquetas,
+ * y un solo acento azul cobalto para lo que el alumno ha elegido. El número de línea de
+ * cada diagnóstico va en un globo, como las marcas de referencia de un plano.
+ * Nada de fondos negros ni teclas en pantalla: no se parece a ningún control.
+ *
+ * Gravedades: la forma (octógono, triángulo, círculo) y la palabra las distinguen; el
+ * color solo refuerza.
+ */
+
+:root {
+  --fondo: #eef0ed;
+  --hoja: #ffffff;
+  --tinta: #18212c;
+  --grafito: #4b5663;
+  --regla: #cfd5da;
+  --regla-fuerte: #9aa4ae;
+  --cuadricula: #e3e7ea;
+  --marca: #2442c4;
+  --marca-suave: #e8ecfb;
+  --marca-tinta: #ffffff;
+
+  --error: #b3261e;
+  --error-fondo: #fcebe9;
+  --aviso: #8a5200;
+  --aviso-fondo: #fff1d6;
+  --consejo: #1c6a55;
+  --consejo-fondo: #e2f2ec;
+
+  --cod-comentario: #66707c;
+  --cod-funcion: #5a2a87;
+  --cod-clave: #5a2a87;
+  --cod-tecnologia: #8a4a0c;
+  --cod-etiqueta: #4b5663;
+  --cod-cota: #18212c;
+  --cod-numero: #0d5b6a;
+  --cod-parametro: #0d5b6a;
+  --cod-invalido: #b3261e;
+  --cod-operador: #4b5663;
+
+  --figura-acento: #b3261e;
+  --figura-fondo: var(--hoja);
+
+  /* Visor de la trayectoria (dibujar.ts). */
+  --trazo-incierto: #7d8792;
+  --cuadricula-fuerte: #d3d9de;
+  --bruto-relleno: #eef1f4;
+  --bruto-borde: #6b7682;
+  --amarre: #4b5663;
+
+  --letra-rotulo: Bahnschrift, 'DIN Alternate', 'DIN 2014', 'Barlow', 'Segoe UI', system-ui, sans-serif;
+  --letra-texto: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', sans-serif;
+  --letra-codigo: 'Cascadia Mono', 'Cascadia Code', Consolas, 'SF Mono', ui-monospace, 'Roboto Mono', monospace;
+
+  /* Escala de tipos 1,25 sobre la letra base. */
+  --t-1: 0.8rem;
+  --t0: 1rem;
+  --t1: 1.25rem;
+  --t2: 1.5625rem;
+
+  --linea: 1px;
+  --radio-panel: 6px;
+  --radio-control: 4px;
+  --tactil: 44px;
+  --hueco: 0.75rem;
+
+  color-scheme: light;
+  font-size: 16px;
+}
+
+/* Modo proyector: letra base de 20 px y alto contraste. */
+:root.proyector {
+  --fondo: #ffffff;
+  --hoja: #ffffff;
+  --tinta: #000000;
+  --grafito: #1d2530;
+  --regla: #5d6873;
+  --regla-fuerte: #1d2530;
+  --cuadricula: #dde2e6;
+  --marca: #1a33a8;
+  --marca-suave: #dfe5ff;
+
+  --error: #8f1111;
+  --error-fondo: #fde4e1;
+  --aviso: #663a00;
+  --aviso-fondo: #ffe7b8;
+  --consejo: #0b4d3c;
+  --consejo-fondo: #d3efe4;
+
+  --cod-comentario: #3e4855;
+  --cod-funcion: #43136e;
+  --cod-clave: #43136e;
+  --cod-tecnologia: #6a3300;
+  --cod-numero: #003f4c;
+  --cod-parametro: #003f4c;
+  --cod-cota: #000000;
+
+  --figura-acento: #8f1111;
+  --trazo-incierto: #6c7681;
+  --cuadricula-fuerte: #bcc4cb;
+  --bruto-relleno: #e9edf1;
+  --bruto-borde: #3e4855;
+  --amarre: #1d2530;
+  --linea: 2px;
+  font-size: 20px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--letra-texto);
+  font-size: var(--t0);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+#app {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/*
+ * Cada pieza en su fila: sin pestañas (escritorio) la barra no ocupa fila y, sin esto, la mesa
+ * caía en una fila «auto» y con un programa corto no llenaba la pantalla.
+ */
+#app > .cabecera {
+  grid-row: 1;
+}
+
+#app > .pestanas {
+  grid-row: 2;
+}
+
+#app > .mesa {
+  grid-row: 3;
+}
+
+#app > .pie {
+  grid-row: 4;
+}
+
+/* Pantallas muy bajas (móvil apaisado): la página se desplaza entera. */
+@media (max-height: 560px) {
+  #app {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--letra-rotulo);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.solo-lectores {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--marca);
+  outline-offset: 2px;
+}
+
+.saltar {
+  position: absolute;
+  left: var(--hueco);
+  top: -100px;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--marca);
+  color: var(--marca-tinta);
+  font-weight: 600;
+  border-radius: var(--radio-control);
+}
+
+.saltar:focus {
+  top: var(--hueco);
+}
+
+/* ------------------------------------------------------------ cabecera */
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hueco) 1.5rem;
+  padding: 0.75rem 1rem 0.85rem;
+  background: var(--hoja);
+  border-bottom: var(--linea) solid var(--regla);
+}
+
+.marca {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.marca-titulo {
+  font-size: var(--t2);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* La raya de cota bajo el título: el único adorno de la página. */
+.marca-titulo::after {
+  content: '';
+  display: block;
+  height: 7px;
+  margin-top: 0.25rem;
+  border-inline: 1.5px solid var(--tinta);
+  background: linear-gradient(var(--tinta), var(--tinta)) center / 100% 1.5px no-repeat;
+}
+
+.marca-lema {
+  margin: 0;
+  color: var(--grafito);
+  font-size: var(--t-1);
+}
+
+.cabecera-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--hueco);
+}
+
+.grupo-botones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* ------------------------------------------------------------ controles */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.campo > label,
+.campo-casilla > label {
+  font-family: var(--letra-rotulo);
+  font-size: var(--t-1);
+  font-weight: 600;
+  color: var(--grafito);
+}
+
+.campo-select,
+.campo-texto {
+  min-height: var(--tactil);
+  padding: 0.4rem 0.6rem;
+  border: var(--linea) solid var(--regla-fuerte);
+  border-radius: var(--radio-control);
+  background: var(--hoja);
+  color: var(--tinta);
+  font: inherit;
+}
+
+.campo-select {
+  padding-right: 2rem;
+  max-width: 100%;
+}
+
+.campo--maquina .campo-select {
+  width: 15rem;
+}
+
+.campo-texto[aria-invalid] {
+  border-color: var(--error);
+  box-shadow: inset 0 0 0 1px var(--error);
+}
+
+.campo-texto:disabled {
+  color: var(--grafito);
+  background: var(--fondo);
+}
+
+.campo-ayuda {
+  margin: 0;
+  color: var(--grafito);
+  font-size: var(--t-1);
+  max-width: 60ch;
+}
+
+.campo-casilla {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: var(--tactil);
+}
+
+.casilla {
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0;
+  accent-color: var(--marca);
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: var(--tactil);
+  min-width: var(--tactil);
+  padding: 0.4rem 0.9rem;
+  border: var(--linea) solid var(--regla-fuerte);
+  border-radius: var(--radio-control);
+  background: var(--hoja);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.boton:hover {
+  border-color: var(--tinta);
+}
+
+.boton[aria-pressed='true'] {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--hoja);
+}
+
+.boton--secundario {
+  border-style: dashed;
+}
+
+.boton--icono {
+  padding: 0;
+  font-size: 1.4em;
+  line-height: 1;
+}
+
+.icono {
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ------------------------------------------------------------ mesa de trabajo */
+
+.mesa {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-rows: minmax(15rem, 45fr) minmax(0, 55fr);
+  grid-template-areas:
+    'programa trayectoria'
+    'diagnosticos diagnosticos';
+  gap: var(--hueco);
+  padding: var(--hueco);
+  min-height: 0;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--hoja);
+  border: var(--linea) solid var(--regla);
+  border-radius: var(--radio-panel);
+  overflow: hidden;
+}
+
+.panel--programa {
+  grid-area: programa;
+}
+
+.panel--trayectoria {
+  grid-area: trayectoria;
+}
+
+.panel--diagnosticos {
+  grid-area: diagnosticos;
+}
+
+.panel-cabeza {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 1rem 0.5rem;
+  border-bottom: var(--linea) solid var(--regla);
+}
+
+.panel-titulo {
+  font-size: var(--t1);
+}
+
+.panel-dato {
+  color: var(--grafito);
+  font-size: var(--t-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.pestanas {
+  display: none;
+}
+
+.pie {
+  padding: 0 1rem;
+  min-height: 1.6rem;
+  font-size: var(--t-1);
+  color: var(--grafito);
+}
+
+.estado-fichero {
+  margin: 0;
+  padding-bottom: 0.35rem;
+}
+
+/* ------------------------------------------------------------ editor */
+
+.editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.editor .cm-editor {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font-size: 1rem;
+}
+
+.editor .cm-scroller {
+  font-family: var(--letra-codigo);
+  line-height: 1.6;
+}
+
+.editor .cm-content {
+  padding: 0.4rem 0;
+  caret-color: var(--tinta);
+}
+
+.editor .cm-focused {
+  outline: none;
+}
+
+.editor .cm-editor.cm-focused {
+  box-shadow: inset 0 0 0 2px var(--marca);
+}
+
+.editor .cm-gutters {
+  background: var(--fondo);
+  border-right: var(--linea) solid var(--regla);
+  color: var(--grafito);
+}
+
+.editor .cm-lineNumbers .cm-gutterElement {
+  min-width: 3ch;
+  padding: 0 0.6rem 0 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.editor .cm-activeLine {
+  background: color-mix(in srgb, var(--marca-suave) 45%, transparent);
+}
+
+.editor .cm-activeLineGutter {
+  background: var(--marca-suave);
+  color: var(--tinta);
+}
+
+.editor .cm-selectionBackground,
+.editor .cm-focused .cm-selectionBackground {
+  background: color-mix(in srgb, var(--marca) 22%, transparent) !important;
+}
+
+/* Línea del diagnóstico elegido: banda azul con borde a la izquierda. */
+.editor .cm-linea-diagnostico {
+  background: var(--marca-suave);
+  box-shadow: inset 4px 0 0 var(--marca);
+}
+
+/* Subrayados de lint: color y estilo de línea distintos por gravedad. */
+.editor .cm-lintRange {
+  background-image: none;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.editor .cm-lintRange-error {
+  text-decoration-color: var(--error);
+  text-decoration-style: wavy;
+}
+
+.editor .cm-lintRange-warning {
+  text-decoration-color: var(--aviso);
+  text-decoration-style: dashed;
+}
+
+.editor .cm-lintRange-info {
+  text-decoration-color: var(--consejo);
+  text-decoration-style: dotted;
+}
+
+.editor .cm-gutter-lint {
+  width: 1.3em;
+}
+
+/* Marcas del margen con los mismos símbolos que la lista (forma y color). */
+.editor .cm-lint-marker {
+  width: 0.95em;
+  height: 0.95em;
+  background-size: contain;
+  background-repeat: no-repeat;
+  content: none;
+}
+
+.editor .cm-lint-marker-error {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpolygon points='6,1 14,1 19,6 19,14 14,19 6,19 1,14 1,6' fill='%23b3261e'/%3E%3Cpath d='M6.5 6.5 13.5 13.5M13.5 6.5 6.5 13.5' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.editor .cm-lint-marker-warning {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpolygon points='10,1.5 19,18 1,18' fill='%238a5200' stroke='%238a5200' stroke-linejoin='round'/%3E%3Cpath d='M10 7.5V12.5M10 14.8V15.3' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.editor .cm-lint-marker-info {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%231c6a55'/%3E%3Cpath d='M10 9V14.5M10 5.8V6.3' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.cm-tooltip.cm-tooltip-lint {
+  max-width: 40ch;
+  font-family: var(--letra-texto);
+  font-size: var(--t-1);
+}
+
+.cm-diagnostic-error {
+  border-left-color: var(--error);
+}
+
+.cm-diagnostic-warning {
+  border-left-color: var(--aviso);
+}
+
+.cm-diagnostic-info {
+  border-left-color: var(--consejo);
+}
+
+/* ------------------------------------------------------------ trayectoria */
+
+/*
+ * Visor del torno: la hoja de plano con el dibujo (canvas) y, al lado o debajo según el
+ * ancho del panel, la leyenda como un cajetín. Los colores neutros del dibujo salen de
+ * estas propiedades (dibujar.ts las lee con getComputedStyle); los de las herramientas
+ * son una paleta fija (paleta.ts).
+ */
+.panel--trayectoria .panel-cabeza {
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 0.3rem;
+  column-gap: 0.5rem;
+  padding-block: 0.3rem;
+}
+
+/* El visor mide su propia caja: la leyenda va al lado si el panel es apaisado y ancho, y debajo si no. */
+.visor {
+  position: relative;
+  flex: 1;
+  min-height: 7rem;
+  container-type: size;
+}
+
+.visor-rejilla {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.visor-lienzo {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--hoja);
+}
+
+.visor-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.visor-canvas--arrastre {
+  cursor: grabbing;
+}
+
+.visor-canvas:focus-visible {
+  outline-offset: -3px;
+}
+
+.visor-coordenadas {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: flex;
+  gap: 0.9em;
+  margin: 0;
+  padding: 0.15rem 0.5rem;
+  background: color-mix(in srgb, var(--hoja) 90%, transparent);
+  border: var(--linea) solid var(--regla);
+  border-radius: var(--radio-control);
+  font-family: var(--letra-rotulo);
+  font-size: var(--t-1);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.visor-coordenadas[hidden],
+.visor-aviso[hidden] {
+  display: none;
+}
+
+/* Ejecución detenida: nota arriba a la izquierda, sin tapar el dibujo. */
+.visor-aviso {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  max-width: calc(100% - 1rem);
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  background: var(--aviso-fondo);
+  border-left: 3px solid var(--aviso);
+  color: var(--aviso);
+  font-size: var(--t-1);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Sin movimientos: el mensaje va en el centro de la hoja, como una nota del plano. */
+.visor-aviso--vacio {
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 0.3rem 0.8rem;
+  background: var(--hoja);
+  border: 0;
+  color: var(--grafito);
+  font-family: var(--letra-rotulo);
+  font-size: var(--t1);
+  text-align: center;
+}
+
+/* Plegada o desplegada con el botón «Leyenda» de la cabecera (abierta por defecto en claro, cerrada en proyector). */
+.visor-alternar-leyenda[aria-expanded='true'] {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--hoja);
+}
+
+/* Debajo del dibujo: una fila compacta que se parte en líneas. */
+.visor-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.9rem;
+  padding: 0.35rem 0.75rem 0.4rem;
+  border-top: var(--linea) solid var(--regla);
+  background: var(--hoja);
+  font-size: var(--t-1);
+  line-height: 1.3;
+  overflow: auto;
+}
+
+.visor-leyenda[hidden] {
+  display: none;
+}
+
+.leyenda-lista {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leyenda-lista[hidden] {
+  display: none;
+}
+
+.leyenda-elemento {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.leyenda-muestra {
+  flex: none;
+  width: 2rem;
+  height: 0.75rem;
+  overflow: visible;
+  fill: none;
+}
+
+.leyenda-muestra--continuo line {
+  stroke: var(--tinta);
+  stroke-width: 2;
+}
+
+.leyenda-muestra--discontinuo line {
+  stroke: var(--tinta);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 3;
+}
+
+.leyenda-muestra--incierto line {
+  stroke: var(--trazo-incierto);
+  stroke-width: 1.9;
+  stroke-dasharray: 0.1 3.6;
+  stroke-linecap: round;
+}
+
+.leyenda-muestra--incierto circle {
+  fill: var(--hoja);
+  stroke: var(--trazo-incierto);
+  stroke-width: 1.3;
+}
+
+.leyenda-muestra--pendiente circle {
+  fill: var(--hoja);
+  stroke: var(--aviso);
+  stroke-width: 1.4;
+}
+
+.leyenda-muestra--pendiente text {
+  fill: var(--aviso);
+  font-family: var(--letra-rotulo);
+  font-size: 8.5px;
+  font-weight: 700;
+}
+
+.leyenda-muestra--punto circle {
+  fill: var(--hoja);
+  stroke: var(--tinta);
+  stroke-width: 1.5;
+}
+
+.leyenda-muestra--punto .relleno {
+  fill: var(--tinta);
+  stroke: none;
+}
+
+.leyenda-elemento[hidden] {
+  display: none;
+}
+
+.leyenda-muestra--herramienta line {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.leyenda-muestra--herramienta .cerrada {
+  fill: var(--hoja);
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+.leyenda-muestra--herramienta .abierta {
+  stroke: currentColor;
+  stroke-width: 1.6;
+  paint-order: stroke;
+}
+
+.leyenda-elemento span {
+  white-space: nowrap;
+}
+
+@container (min-aspect-ratio: 7 / 5) and (min-width: 30rem) {
+  .leyenda-elemento span {
+    white-space: normal;
+  }
+}
+
+.leyenda-nota {
+  margin: 0;
+  color: var(--grafito);
+}
+
+.visor-mandos {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.visor-boton {
+  padding-inline: 0.7rem;
+  font-size: var(--t-1);
+}
+
+.visor-boton--icono {
+  width: var(--tactil);
+  padding: 0;
+}
+
+/* Panel apaisado y ancho (escritorio, proyector): la leyenda pasa a la derecha, como el cajetín de un plano. */
+@container (min-aspect-ratio: 7 / 5) and (min-width: 30rem) {
+  .visor-rejilla {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .visor-leyenda {
+    display: block;
+    width: clamp(10rem, 27cqw, 12.5rem);
+    border-top: 0;
+    border-left: var(--linea) solid var(--regla);
+  }
+
+  .leyenda-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .leyenda-lista + .leyenda-lista {
+    margin-top: 0.3rem;
+  }
+
+  .leyenda-nota {
+    margin-top: 0.45rem;
+  }
+}
+
+/* ------------------------------------------------------------ diagnósticos */
+
+.panel--diagnosticos {
+  overflow: hidden;
+}
+
+.diagnosticos {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.recuento {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  padding: 0.5rem 1rem;
+  border-bottom: var(--linea) solid var(--regla);
+  background: var(--fondo);
+}
+
+.cuenta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cuenta--cero {
+  color: var(--grafito);
+}
+
+.cuenta--cero .simbolo {
+  opacity: 0.45;
+}
+
+.diagnosticos-cuerpo {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.25rem 1rem 1.5rem;
+  scroll-padding-block: 3.5rem 1rem;
+}
+
+.grupo + .grupo {
+  margin-top: 0.5rem;
+}
+
+.grupo-titulo {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0 0.45rem;
+  background: var(--hoja);
+  font-size: var(--t1);
+  border-bottom: var(--linea) solid var(--regla);
+}
+
+.grupo-numero {
+  color: var(--grafito);
+  font-weight: 400;
+}
+
+.grupo-vacio {
+  margin: 0.5rem 0 0.75rem;
+  color: var(--grafito);
+}
+
+.tarjetas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tarjetas > li + li {
+  border-top: var(--linea) dashed var(--regla);
+}
+
+.tarjeta {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 72ch) minmax(0, 40rem);
+  gap: 0 1rem;
+  padding: 0.9rem 0.75rem 1rem 0.25rem;
+  border-radius: var(--radio-control);
+  cursor: pointer;
+}
+
+.tarjeta:hover {
+  background: color-mix(in srgb, var(--fondo) 60%, transparent);
+}
+
+.tarjeta--elegida,
+.tarjeta--elegida:hover {
+  background: var(--marca-suave);
+  box-shadow: inset 4px 0 0 var(--marca);
+}
+
+.tarjeta:focus-visible {
+  outline-offset: -3px;
+}
+
+/* El globo de referencia con el número de línea. */
+.globo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.6rem;
+  height: 2.6rem;
+  margin-left: 0.4rem;
+  padding: 0 0.35rem;
+  border: calc(var(--linea) + 0.5px) solid var(--tinta);
+  border-radius: 999px;
+  background: var(--hoja);
+  font-family: var(--letra-rotulo);
+  font-size: var(--t0);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tarjeta--elegida .globo {
+  background: var(--marca);
+  border-color: var(--marca);
+  color: var(--marca-tinta);
+}
+
+.tarjeta-texto {
+  max-width: 72ch;
+  grid-column: 2;
+}
+
+.tarjeta-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  margin: 0 0 0.3rem;
+  font-size: var(--t-1);
+}
+
+.gravedad {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.55rem 0.1rem 0.35rem;
+  border-radius: 999px;
+  font-family: var(--letra-rotulo);
+  font-weight: 700;
+}
+
+.gravedad--error {
+  background: var(--error-fondo);
+  color: var(--error);
+}
+
+.gravedad--aviso {
+  background: var(--aviso-fondo);
+  color: var(--aviso);
+}
+
+.gravedad--consejo {
+  background: var(--consejo-fondo);
+  color: var(--consejo);
+}
+
+.codigo {
+  font-family: var(--letra-codigo);
+  color: var(--grafito);
+}
+
+.distintivo-pendiente {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border: var(--linea) dashed currentColor;
+  border-radius: var(--radio-control);
+  color: var(--aviso);
+  font-size: var(--t-1);
+  font-weight: 600;
+}
+
+.distintivo-duda {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  color: var(--aviso);
+  font-family: var(--letra-codigo);
+  font-size: var(--t-1);
+}
+
+.distintivo-supuesto {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border: var(--linea) dotted currentColor;
+  border-radius: var(--radio-control);
+  color: var(--grafito);
+  font-size: var(--t-1);
+  font-weight: 600;
+  cursor: help;
+}
+
+.tarjeta-que {
+  margin: 0 0 0.5rem;
+  font-family: var(--letra-texto);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.tarjeta-detalle {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.3rem 0.9rem;
+  margin: 0;
+}
+
+.tarjeta-detalle dt {
+  font-family: var(--letra-rotulo);
+  font-size: var(--t-1);
+  font-weight: 600;
+  color: var(--grafito);
+  padding-top: 0.15rem;
+}
+
+.tarjeta-detalle dd {
+  margin: 0;
+}
+
+.ejemplo {
+  margin: 0;
+  padding: 0.4rem 0.7rem;
+  overflow-x: auto;
+  background: var(--fondo);
+  border-left: 3px solid var(--consejo);
+  border-radius: 0 var(--radio-control) var(--radio-control) 0;
+  font-family: var(--letra-codigo);
+  font-size: 0.95em;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+.referencia {
+  margin: 0.55rem 0 0;
+  color: var(--grafito);
+  font-size: var(--t-1);
+}
+
+.tarjeta-figura {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: start;
+  width: 100%;
+  max-width: 40rem;
+  margin: 0.2rem 0 0;
+  padding: 0.25rem;
+  border: var(--linea) solid var(--regla);
+  border-radius: var(--radio-control);
+  background: var(--hoja);
+  color: var(--tinta);
+  --figura-fondo: var(--hoja);
+}
+
+.tarjeta-figura svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.vacio {
+  padding: 2rem 0;
+  max-width: 50ch;
+}
+
+.vacio p {
+  margin: 0;
+}
+
+.vacio-titulo {
+  font-family: var(--letra-rotulo);
+  font-size: var(--t1);
+  font-weight: 600;
+}
+
+.mostrar-mas {
+  margin: 0.5rem 0 0.75rem 4.25rem;
+}
+
+/* Símbolos de gravedad. */
+.simbolo {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  overflow: visible;
+}
+
+.simbolo-forma {
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.simbolo-signo {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.simbolo--error .simbolo-forma {
+  fill: var(--error);
+  stroke: var(--error);
+}
+
+.simbolo--aviso .simbolo-forma {
+  fill: var(--aviso);
+  stroke: var(--aviso);
+}
+
+.simbolo--consejo .simbolo-forma {
+  fill: var(--consejo);
+  stroke: var(--consejo);
+}
+
+/* ------------------------------------------------------------ hoja de configuración */
+
+.hoja-config {
+  width: min(44rem, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-left: var(--linea) solid var(--regla-fuerte);
+  background: var(--hoja);
+  color: var(--tinta);
+}
+
+.hoja-config[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.hoja-config::backdrop {
+  background: rgb(24 33 44 / 0.35);
+}
+
+.hoja-config-cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: var(--linea) solid var(--regla);
+}
+
+.hoja-config-cabeza h2 {
+  font-size: var(--t2);
+}
+
+.hoja-config-cuerpo {
+  flex: 1;
+  overflow: auto;
+  padding: 0 1.25rem 2rem;
+}
+
+.seccion-config {
+  padding: 1.25rem 0;
+  border-bottom: var(--linea) solid var(--regla);
+}
+
+.seccion-config:last-child {
+  border-bottom: 0;
+}
+
+.seccion-config h3 {
+  font-size: var(--t1);
+  margin-bottom: 0.25rem;
+}
+
+.seccion-ayuda {
+  margin: 0 0 0.9rem;
+  color: var(--grafito);
+  max-width: 60ch;
+}
+
+.config-lista {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.campo--config > label {
+  font-family: var(--letra-texto);
+  font-size: var(--t0);
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.campo--config .campo-select {
+  max-width: 20rem;
+}
+
+.campo--config .campo-ayuda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.rejilla-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.tabla-desplazable {
+  overflow-x: auto;
+}
+
+.tabla-herramientas {
+  border-collapse: collapse;
+  margin-bottom: 0.75rem;
+}
+
+.tabla-herramientas th {
+  padding: 0 0.5rem 0.35rem 0;
+  font-family: var(--letra-rotulo);
+  font-size: var(--t-1);
+  font-weight: 600;
+  color: var(--grafito);
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.tabla-herramientas td {
+  padding: 0 0.5rem 0.5rem 0;
+}
+
+.campo-texto--tabla {
+  width: 7.5rem;
+}
+
+.tabla-herramientas td:first-child .campo-texto--tabla {
+  width: 4.5rem;
+}
+
+.herramientas .campo-ayuda {
+  margin-bottom: 0.75rem;
+}
+
+/* ------------------------------------------------------------ ejecución bloque a bloque */
+
+/*
+ * Bajo el dibujo, la barra de pasos; el estado del paso va al lado si el panel es ancho y debajo si no.
+ * El estado es una hoja de proceso: campo, valor en palabras con su código y, si cambia, «antes → después»
+ * tachando lo de antes y la marca «cambia» con el triángulo de revisión de los planos. Nada de pantalla
+ * de control: ni fondo oscuro, ni teclas en pantalla, ni rótulos en mayúsculas.
+ */
+.ejecucion {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  /* Tamaño fijado por el panel (flex): se puede medir en los dos ejes. */
+  container: ejecucion / size;
+}
+
+.ejecucion-rejilla {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(7rem, 1fr) auto auto;
+  grid-template-areas: 'visor' 'barra' 'estado';
+}
+
+.ejecucion-rejilla > .visor {
+  grid-area: visor;
+  min-height: 0;
+}
+
+.ejecucion-estado {
+  grid-area: estado;
+  /* Debajo del dibujo, como mucho un 40 % del panel: el dibujo no desaparece. */
+  max-height: 40cqh;
+  overflow: auto;
+  border-top: var(--linea) solid var(--regla);
+  background: var(--hoja);
+  container: estado / inline-size;
+}
+
+.ejecucion-estado[hidden] {
+  display: none;
+}
+
+@container ejecucion (min-width: 34rem) {
+  .ejecucion--con-estado {
+    grid-template-columns: minmax(0, 1fr) clamp(15rem, 40cqw, 22rem);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'visor estado'
+      'barra barra';
+  }
+
+  .ejecucion--con-estado .ejecucion-estado {
+    max-height: none;
+    border-top: 0;
+    border-left: var(--linea) solid var(--regla);
+  }
+}
+
+/*
+ * Escritorio: mientras se ejecuta, la trayectoria gana el alto que ocupa la barra. Sin proyector crece la
+ * fila de arriba (programa y trayectoria); en proyector, la trayectoria (abajo a la izquierda) crece a
+ * costa del programa… (proyector: ya no hace falta, la trayectoria ocupa toda la columna derecha; ver más abajo).
+ */
+@media (min-width: 900px) {
+  :root:not(.proyector) .mesa--ejecutando {
+    grid-template-rows: minmax(15rem, 68fr) minmax(8rem, 32fr);
+  }
+}
+
+/* Barra: mandos y deslizador; debajo, la lectura del paso. En una fila si cabe. */
+.barra {
+  grid-area: barra;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'mandos mandos'
+    'texto acciones';
+  align-items: center;
+  gap: 0.1rem 0.6rem;
+  padding: 0.25rem 0.5rem 0.3rem;
+  border-top: var(--linea) solid var(--regla);
+  background: var(--hoja);
+  font-size: var(--t-1);
+  container: barra / inline-size;
+}
+
+@container barra (min-width: 46rem) {
+  .barra {
+    grid-template-columns: minmax(16rem, 1fr) auto auto;
+    grid-template-areas: 'mandos texto acciones';
+  }
+}
+
+.barra-mandos {
+  grid-area: mandos;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.barra-boton {
+  width: var(--tactil);
+  padding: 0;
+}
+
+.barra-boton .icono {
+  fill: currentColor;
+  stroke-width: 1.4;
+}
+
+.barra-boton[aria-disabled='true'],
+.barra-boton:disabled {
+  color: var(--regla-fuerte);
+  border-color: var(--regla);
+  cursor: default;
+}
+
+/* El deslizador es una regla: lo recorrido en tinta, lo que falta en gris, y el índice como el de un calibre. */
+.barra-deslizador {
+  --avance: 100%;
+  flex: 1 1 6rem;
+  min-width: 4rem;
+  height: var(--tactil);
+  margin: 0 0.3rem;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.barra-deslizador::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--tinta) var(--avance), var(--regla) var(--avance));
+}
+
+.barra-deslizador::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--tinta) var(--avance), var(--regla) var(--avance));
+}
+
+.barra-deslizador::-webkit-slider-thumb {
+  width: 8px;
+  height: 26px;
+  margin-top: -11px;
+  border: 2px solid var(--hoja);
+  border-radius: 2px;
+  background: var(--marca);
+  box-shadow: 0 0 0 1px var(--marca);
+  appearance: none;
+}
+
+.barra-deslizador::-moz-range-thumb {
+  width: 6px;
+  height: 24px;
+  border: 2px solid var(--hoja);
+  border-radius: 2px;
+  background: var(--marca);
+  box-shadow: 0 0 0 1px var(--marca);
+}
+
+.barra-deslizador:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* Fuera de la ejecución el índice va en gris: todavía no se está mirando ningún paso. */
+.barra:not(.barra--ejecutando) .barra-deslizador::-webkit-slider-thumb {
+  background: var(--regla-fuerte);
+  box-shadow: 0 0 0 1px var(--regla-fuerte);
+}
+
+.barra:not(.barra--ejecutando) .barra-deslizador::-moz-range-thumb {
+  background: var(--regla-fuerte);
+  box-shadow: 0 0 0 1px var(--regla-fuerte);
+}
+
+.barra-texto {
+  grid-area: texto;
+  margin: 0;
+  color: var(--grafito);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.barra--ejecutando .barra-texto {
+  color: var(--tinta);
+  font-family: var(--letra-rotulo);
+  font-size: calc(var(--t-1) * 1.12);
+  font-weight: 600;
+}
+
+.barra-acciones {
+  grid-area: acciones;
+  display: flex;
+  gap: 0.3rem;
+}
+
+.barra-lectura {
+  display: contents;
+}
+
+.barra-accion {
+  padding-inline: 0.7rem;
+  font-size: var(--t-1);
+}
+
+.barra-accion[hidden] {
+  display: none;
+}
+
+/* Con ratón, las acciones de texto pueden ser más bajas; con el dedo, 44 px. */
+@media (pointer: fine) {
+  .barra-accion {
+    min-height: 2.1rem;
+  }
+}
+
+.barra-alternar[aria-expanded='true'] {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--hoja);
+}
+
+/* Nota sobre el dibujo: «La línea 12 no genera trayectoria». Arriba a la derecha, sin tapar el centro. */
+.visor-nota {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  max-width: min(22rem, calc(100% - 1rem));
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  background: color-mix(in srgb, var(--hoja) 92%, transparent);
+  border: var(--linea) solid var(--regla-fuerte);
+  border-radius: var(--radio-control);
+  color: var(--tinta);
+  font-family: var(--letra-rotulo);
+  font-size: var(--t-1);
+  pointer-events: none;
+}
+
+.visor-nota[hidden] {
+  display: none;
+}
+
+/* Estado del paso */
+.estado {
+  padding: 0.55rem 0.8rem 0.8rem;
+  font-size: var(--t-1);
+  line-height: 1.35;
+}
+
+.estado-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.6rem;
+}
+
+.estado-titulo {
+  margin: 0;
+  font-family: var(--letra-rotulo);
+  font-size: var(--t0);
+}
+
+.estado-resumen {
+  margin: 0;
+  color: var(--grafito);
+}
+
+.estado-subtitulo {
+  margin: 0.55rem 0 0.15rem;
+  color: var(--grafito);
+  font-family: var(--letra-rotulo);
+  font-size: var(--t-1);
+  font-weight: 600;
+}
+
+.estado-posicion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  margin: 0;
+  font-family: var(--letra-rotulo);
+  font-size: var(--t1);
+  font-variant-numeric: tabular-nums;
+}
+
+.estado-eje {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.estado-posicion dt {
+  color: var(--grafito);
+}
+
+.estado-posicion dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.estado-posicion .estado-desconocida {
+  color: var(--grafito);
+  font-family: var(--letra-texto);
+  font-size: var(--t-1);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.estado-desde {
+  margin: 0.1rem 0 0;
+  color: var(--grafito);
+  font-variant-numeric: tabular-nums;
+}
+
+.estado-tabla {
+  width: 100%;
+  margin-top: 0.6rem;
+  border-collapse: collapse;
+}
+
+.estado-tabla th,
+.estado-tabla td {
+  padding: 0.28rem 0;
+  border-top: 1px solid var(--cuadricula);
+  vertical-align: baseline;
+  text-align: left;
+}
+
+.estado-tabla th {
+  width: 1%;
+  padding-right: 0.7rem;
+  color: var(--grafito);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.estado-valor {
+  color: var(--grafito);
+}
+
+.estado-tabla .estado-grupo th {
+  width: auto;
+  padding: 0.7rem 0 0.15rem;
+  border-top: 0;
+  color: var(--grafito);
+  font-family: var(--letra-rotulo);
+  font-weight: 600;
+}
+
+.estado-tabla .estado-grupo:first-child th {
+  padding-top: 0.2rem;
+}
+
+.estado-fila--cambia th,
+.estado-fila--cambia .estado-valor {
+  color: var(--tinta);
+}
+
+.estado-fila--cambia th {
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--marca);
+  padding-left: 0.5rem;
+}
+
+.estado-antes {
+  color: var(--grafito);
+  text-decoration: line-through;
+  text-decoration-color: var(--regla-fuerte);
+}
+
+.estado-flecha {
+  color: var(--marca);
+  font-weight: 600;
+}
+
+.estado-despues {
+  font-weight: 600;
+}
+
+.estado-marca {
+  width: 1%;
+  padding-left: 0.5rem !important;
+  text-align: right;
+}
+
+/* «cambia» con el triángulo de revisión de los planos: la palabra y la forma, no solo el color. */
+.marca-cambia {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  color: var(--marca);
+  font-family: var(--letra-rotulo);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.marca-cambia::before {
+  content: '';
+  width: 0.85em;
+  height: 0.75em;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* Columna estrecha (al lado del dibujo): campo y marca arriba, valor debajo. */
+@container estado (max-width: 26rem) {
+  .estado-tabla tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    border-top: 1px solid var(--cuadricula);
+    padding: 0.25rem 0;
+  }
+
+  .estado-tabla th,
+  .estado-tabla td {
+    border-top: 0;
+    padding: 0;
+    width: auto;
+  }
+
+  .estado-tabla th {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .estado-tabla .estado-grupo {
+    border-top: 0;
+  }
+
+  .estado-tabla .estado-grupo th {
+    grid-column: 1 / -1;
+  }
+
+  .estado-marca {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .estado-valor {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .estado-fila--cambia th {
+    padding-left: 0.5rem;
+  }
+
+  .estado-fila--cambia .estado-valor {
+    padding-left: 0.5rem;
+  }
+}
+
+.estado-incidencias[hidden] {
+  display: none;
+}
+
+.estado-incidencias-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.estado-incidencia {
+  margin-top: 0.3rem;
+  padding: 0.25rem 0.5rem;
+  border-left: 3px solid var(--aviso);
+  background: var(--aviso-fondo);
+}
+
+.estado[hidden] {
+  display: none;
+}
+
+/* ------------------------------------------------------------ pestañas (estrechas y proyector) */
+
+.pestana {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: var(--tactil);
+  padding: 0.4rem 1.1rem;
+  border: var(--linea) solid transparent;
+  border-bottom: 0;
+  border-radius: var(--radio-panel) var(--radio-panel) 0 0;
+  background: transparent;
+  color: var(--grafito);
+  font: inherit;
+  font-family: var(--letra-rotulo);
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: calc(-1 * var(--linea));
+}
+
+.pestana[aria-selected='true'] {
+  background: var(--hoja);
+  border-color: var(--regla-fuerte);
+  color: var(--tinta);
+}
+
+.pestana-cuenta {
+  min-width: 1.6em;
+  padding: 0 0.4em;
+  border-radius: 999px;
+  background: var(--regla);
+  color: var(--tinta);
+  font-size: var(--t-1);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pestana-cuenta:empty {
+  display: none;
+}
+
+.pestana-cuenta:not([data-errores='0']) {
+  background: var(--error);
+  color: #fff;
+}
+
+/* ------------------------------------------------------------ pestañas (menos de 900 px) */
+
+@media (max-width: 899.98px) {
+  .con-pestanas .pestanas {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.5rem var(--hueco) 0;
+    background: var(--fondo);
+    border-bottom: var(--linea) solid var(--regla-fuerte);
+  }
+
+  .con-pestanas .mesa {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: 'activo';
+  }
+
+  .con-pestanas .panel {
+    grid-area: activo;
+    display: none;
+  }
+
+  .con-pestanas .panel--activo {
+    display: flex;
+  }
+
+  /* Cabecera en rejilla: marca y desplegables arriba, botones debajo. */
+  .cabecera {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 0.6rem var(--hueco);
+  }
+
+  .cabecera-controles {
+    display: contents;
+  }
+
+  .marca-lema {
+    display: none;
+  }
+
+  .campo--maquina .campo-select,
+  .cabecera .campo-select {
+    width: 100%;
+  }
+
+  .cabecera .grupo-botones:last-child {
+    grid-column: 2 / -1;
+    justify-content: flex-end;
+  }
+
+  /* Proyector en tableta: sin marca ni iconos, para que quepan los controles a 20 px. */
+  :root.proyector .cabecera {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  :root.proyector .marca,
+  :root.proyector .cabecera .icono {
+    display: none;
+  }
+
+  :root.proyector .cabecera .campo {
+    flex: 1 1 40%;
+  }
+
+  :root.proyector .cabecera .boton {
+    padding-inline: 0.6rem;
+  }
+
+  :root.proyector .cabecera .grupo-botones:last-child {
+    margin-left: auto;
+  }
+
+}
+
+/*
+ * La figura va al lado del texto solo si el panel de diagnósticos es ancho; si no, debajo.
+ * Se mide el panel (no la ventana) porque en modo proyector ocupa media pantalla.
+ */
+.panel--diagnosticos {
+  container-type: inline-size;
+}
+
+@container (max-width: 68rem) {
+  .tarjeta {
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+  }
+
+  .tarjeta-figura {
+    grid-column: 2;
+    grid-row: auto;
+    width: 100%;
+    margin-top: 0.75rem;
+  }
+}
+
+/* Panel estrecho (tableta o media pantalla en proyector): «Por qué», «Cómo» y «Ejemplo» encima de su texto. */
+@container (max-width: 48rem) {
+  .tarjeta-detalle {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tarjeta-detalle dd + dt {
+    margin-top: 0.35rem;
+  }
+}
+
+/*
+ * Proyector desde 900 px: dos columnas, el programa arriba a la izquierda con la trayectoria
+ * debajo, y los diagnósticos a la derecha con su propio desplazamiento. El editor tiene al
+ * menos min(45vh, 24rem) de alto y la trayectoria min(26vh, 13rem): desde la F2 el dibujo es
+ * real y necesita sitio para leerse desde el fondo del aula.
+ */
+@media (min-width: 900px) {
+  :root.proyector .mesa {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(min(45vh, 24rem), 1fr) minmax(min(26vh, 13rem), 1fr);
+    grid-template-areas:
+      'programa diagnosticos'
+      'trayectoria diagnosticos';
+  }
+}
+
+/* Proyector: trazos más gruesos y foco aún más visible. */
+
+:root.proyector .visor-leyenda {
+  padding: 0.4rem 0.7rem;
+  line-height: 1.2;
+}
+
+
+:root.proyector .tarjeta-que {
+  font-size: 1.1rem;
+}
+
+:root.proyector :focus-visible {
+  outline-width: 4px;
+}
+
+:root.proyector .marca-lema {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tarjeta,
+  .globo {
+    transition: background-color 120ms ease-out, box-shadow 120ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .marca-cambia::before {
+    background: CanvasText;
+  }
+
+  .tarjeta--elegida {
+    outline: 3px solid Highlight;
+  }
+
+  .simbolo-forma {
+    fill: CanvasText;
+    stroke: CanvasText;
+  }
+
+  .simbolo-signo {
+    stroke: Canvas;
+  }
+}
+
+/*
+ * Proyector desde 900 px (Ronda 1 de la Tarea 2.4): el programa a la izquierda, a todo lo alto, y la columna
+ * derecha con dos pestañas, Diagnósticos y Trayectoria (el mismo patrón que las de tableta). La trayectoria,
+ * con su barra y el estado del paso, tiene así toda la columna.
+ */
+.pestanas--proyector {
+  display: none;
+}
+
+:root.proyector .con-pestanas-proyector .mesa {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    'programa pestanas'
+    'programa lateral';
+  row-gap: 0;
+}
+
+.con-pestanas-proyector .pestanas--proyector {
+  grid-area: pestanas;
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: var(--linea) solid var(--regla-fuerte);
+}
+
+.con-pestanas-proyector .panel--diagnosticos,
+.con-pestanas-proyector .panel--trayectoria {
+  grid-area: lateral;
+  display: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-top: 0;
+}
+
+.con-pestanas-proyector .panel--lateral-activo {
+  display: flex;
+}
+
+/* En tableta solo van las pestañas de las tres vistas. */
+.con-pestanas .pestanas--proyector {
+  display: none;
+}
+
+/* ------------------------------------------------------------ vista 2D | 3D (Tarea 2.5) */
+
+/*
+ * Selector «2D | 3D» en la cabecera de la trayectoria: dos teclas unidas en una sola pieza, como
+ * el conmutador de vistas de una mesa de dibujo. La elegida, en tinta; 44 px de alto.
+ */
+.trayectoria-mandos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem 0.45rem;
+}
+
+.selector-vista {
+  display: inline-flex;
+  border: var(--linea) solid var(--regla-fuerte);
+  border-radius: var(--radio-control);
+  background: var(--hoja);
+}
+
+.selector-vista-opcion {
+  min-width: calc(var(--tactil) - var(--linea));
+  min-height: calc(var(--tactil) - 2 * var(--linea));
+  padding: 0 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--grafito);
+  font-family: var(--letra-rotulo);
+  font-size: var(--t0);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.selector-vista-opcion + .selector-vista-opcion {
+  border-left: var(--linea) solid var(--regla-fuerte);
+}
+
+.selector-vista-opcion:hover {
+  color: var(--tinta);
+}
+
+.selector-vista-opcion[aria-pressed='true'] {
+  background: var(--tinta);
+  color: var(--hoja);
+}
+
+.selector-vista-opcion[aria-disabled='true'] {
+  color: var(--regla-fuerte);
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.selector-vista-opcion:focus-visible {
+  outline-offset: -4px;
+}
+
+.selector-vista-mensaje {
+  margin: 0;
+  color: var(--grafito);
+  font-size: var(--t-1);
+}
+
+.selector-vista[hidden],
+.selector-vista-mensaje[hidden],
+.visor-mandos[hidden],
+.visor[hidden] {
+  display: none;
+}
+
+.selector-vista-mensaje--aviso {
+  padding: 0.15rem 0.5rem;
+  border-left: 3px solid var(--aviso);
+  background: var(--aviso-fondo);
+  color: var(--aviso);
+  font-weight: 600;
+}
+
+/* La vista 3D ocupa el sitio del dibujo 2D: la hoja arriba y la regla del giro debajo. */
+.visor3d {
+  display: flex;
+  flex-direction: column;
+}
+
+.visor3d .visor-lienzo {
+  flex: 1;
+}
+
+/* Ejes de la esquina: Z a lo largo del eje de giro y X del plano girado, rotulados como en el plano. */
+.visor3d-ejes {
+  position: absolute;
+  left: 0.4rem;
+  bottom: 0.4rem;
+  width: 72px;
+  height: 72px;
+  font-family: var(--letra-rotulo);
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.visor3d-giro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.6rem;
+  padding: 0 0.6rem;
+  border-top: var(--linea) solid var(--regla);
+  background: var(--hoja);
+}
+
+.visor3d-etiqueta {
+  color: var(--grafito);
+  font-size: var(--t-1);
+  white-space: nowrap;
+}
+
+/* La regla del giro: marcas cada 90° como un transportador. */
+.visor3d-deslizador {
+  flex: 1 1 4rem;
+  max-width: 22rem;
+  background:
+    linear-gradient(var(--regla-fuerte), var(--regla-fuerte)) 0 72% / 1px 7px no-repeat,
+    linear-gradient(var(--regla-fuerte), var(--regla-fuerte)) 25% 72% / 1px 7px no-repeat,
+    linear-gradient(var(--regla-fuerte), var(--regla-fuerte)) 50% 72% / 1px 7px no-repeat,
+    linear-gradient(var(--regla-fuerte), var(--regla-fuerte)) 75% 72% / 1px 7px no-repeat,
+    linear-gradient(var(--regla-fuerte), var(--regla-fuerte)) 100% 72% / 1px 7px no-repeat;
+}
+
+.visor3d-grados {
+  min-width: 2.6rem;
+  font-family: var(--letra-rotulo);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.visor3d-giro[hidden],
+.visor3d-giro .boton[hidden] {
+  display: none;
+}
+

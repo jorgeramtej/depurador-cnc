@@ -1,0 +1,17 @@
+(SINTETICO)
+(Prueba: G71 con G01 en el bloque P: pasadas a avance, margen U0.3 W0.1, solo el aviso pendiente E112)
+T101
+G00 G18 G21 G40 G80 G99
+G54
+G97 S800 M03
+G00 X32. Z2.
+G71 P10 Q20 D1.5 U0.3 W0.1 F0.25
+N10 G01 X14. F0.1
+G01 Z-10.
+X22.
+G03 X26. Z-12. R2.
+G01 Z-35.
+N20 X30.
+G00 X100. Z50.
+M05
+M30

@@ -1,0 +1,14 @@
+; SINTÉTICO
+; Prueba: G83 en tres pasos de 5 mm (I-5 J3): solo el aviso pendiente E112 de D-030, pág. 164
+G90 G17 G71 G94 G40 G80
+G54
+T1 D1 M6
+G43
+S1000 M3
+G00 X0 Y0 Z50
+G83 G99 X20 Y20 Z2 I-5 J3 F90
+X40
+G80
+G00 Z50
+M5
+M30

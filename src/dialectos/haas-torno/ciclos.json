@@ -1,0 +1,321 @@
+[
+  {
+    "codigo": "G70",
+    "nombre": "Ciclo de acabado",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "P",
+        "significado": "Número de bloque (N) inicial de la rutina que se ejecuta (pág. 389).",
+        "obligatorio": true
+      },
+      {
+        "letra": "Q",
+        "significado": "Número de bloque (N) final de la rutina que se ejecuta (pág. 389).",
+        "obligatorio": true
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "planoG18",
+        "descripcion": "El plano G18 (ZX) debe estar activo (pág. 389)."
+      },
+      {
+        "id": "noModal",
+        "descripcion": "G70 es del grupo 00: no es modal. «Los códigos del grupo 00 no son modales» (pág. 463). Se usa tras un desbaste G71, G72 o G73 con los mismos P y Q (págs. 389-390)."
+      },
+      {
+        "id": "pyqObligatorios",
+        "descripcion": "A diferencia de un subprograma local, G70 exige P y Q: bloque inicial y final de la rutina (pág. 390)."
+      },
+      {
+        "id": "fstDeLaRutina",
+        "descripcion": "Cualquier F, S o T de los bloques de P a Q es válido en el acabado (pág. 390)."
+      },
+      {
+        "id": "retornoFinal",
+        "descripcion": "Tras ejecutar el bloque Q, un movimiento rápido (G00) devuelve la máquina a la posición inicial guardada antes de G70, y el programa sigue en el bloque posterior a la llamada; no se ejecuta otra vez el bloque N de Q (pág. 390)."
+      },
+      {
+        "id": "subprogramaEnRutina",
+        "descripcion": "Se admite un subprograma entre P y Q si no contiene un bloque N igual al Q de la llamada. Esta función no es compatible con FANUC (pág. 390)."
+      },
+      {
+        "id": "pModal",
+        "descripcion": "Los valores P son modales: si hay un ciclo activo y se usa un G04 Pnn o un M97 Pnn, el valor P sirve también para el ciclo (pág. 389)."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 389,
+      "seccion": "7.1.30 Ciclo de acabado G70 (Grupo 00)"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-TORNO",
+      "pagina": 390,
+      "seccion": "7.1.30 Ciclo de acabado G70: retorno en G00 a la posición inicial guardada"
+    }
+  },
+  {
+    "codigo": "G71",
+    "nombre": "Ciclo de desbaste exterior e interior (OD/ID)",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "P",
+        "significado": "Número de bloque (N) inicial de la trayectoria que se va a desbastar (pág. 391).",
+        "obligatorio": true
+      },
+      {
+        "letra": "Q",
+        "significado": "Número de bloque (N) final de la trayectoria que se va a desbastar (pág. 391).",
+        "obligatorio": true
+      },
+      {
+        "letra": "D",
+        "significado": "Profundidad de corte de cada pasada de desbaste, radio positivo; solo con la notación G71 de un solo bloque (pág. 391). Si se omite, se usa el ajuste 286 (pág. 534).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Avance en unidades por minuto (G98) o por vuelta (G99) para todo el ciclo (pág. 391).",
+        "obligatorio": false
+      },
+      {
+        "letra": "I",
+        "significado": "Tamaño y dirección en X de la sobremedida de la pasada de desbaste, en radio (pág. 391).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Tamaño y dirección en Z de la sobremedida de la pasada de desbaste (pág. 391).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "S",
+        "significado": "Velocidad del husillo para todo el ciclo (pág. 391).",
+        "obligatorio": false
+      },
+      {
+        "letra": "T",
+        "significado": "Herramienta y corrector para todo el ciclo (pág. 391).",
+        "obligatorio": false
+      },
+      {
+        "letra": "U",
+        "significado": "Tamaño y dirección en X de la sobremedida de acabado, en diámetro (pág. 391).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "W",
+        "significado": "Tamaño y dirección en Z de la sobremedida de acabado (pág. 391).",
+        "obligatorio": false,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "planoG18",
+        "descripcion": "El plano G18 (ZX) debe estar activo (pág. 391)."
+      },
+      {
+        "id": "noModal",
+        "descripcion": "G71 es del grupo 00: no es modal; no deja ningún ciclo activo (págs. 391 y 463)."
+      },
+      {
+        "id": "pyqObligatorios",
+        "descripcion": "P y Q no llevan asterisco: son obligatorias (pág. 391). Delimitan los bloques N que definen la forma final de la pieza; después se suele dar el acabado con G70 con los mismos P y Q (pág. 391)."
+      },
+      {
+        "id": "notacion",
+        "descripcion": "Con D en la misma línea es la notación de un solo bloque. El manual no lista las letras del primer bloque de la notación de dos bloques de G71 (D-045)."
+      },
+      {
+        "id": "tipoDeDesbaste",
+        "descripcion": "Si el bloque P lleva solo posición X, el desbaste es de tipo 1; si lleva X y Z, es de tipo 2 (pág. 392)."
+      },
+      {
+        "id": "zSinInvertir",
+        "descripcion": "En los dos tipos, la trayectoria programada en Z no puede cambiar de dirección. En el tipo 1 tampoco X (pág. 392)."
+      },
+      {
+        "id": "tipo2",
+        "descripcion": "El tipo 2 admite que X invierta su dirección, pero no debe superar la posición inicial original (salvo el bloque Q final) y el bloque P necesita movimiento en X y en Z; la posición Z del bloque P puede ser la actual (págs. 392-393)."
+      },
+      {
+        "id": "movimientoDelBloqueP",
+        "descripcion": "El movimiento sobre el plano de desbaste en Z sigue el código G del bloque P: G00 es rápido y G01 es a avance de G71 (pág. 392)."
+      },
+      {
+        "id": "pasadas",
+        "descripcion": "Cada pasada se detiene antes de cortar la trayectoria programada (por las sobremedidas), se retira 45 grados y vuelve en rápido al plano de despeje en Z, que sale de la posición inicial S y de W más K (págs. 391-392). Al final, la herramienta recorre la trayectoria para rematar el corte; con I y K hace una pasada paralela adicional (pág. 393)."
+      },
+      {
+        "id": "pasoPorDefecto",
+        "descripcion": "Sin D se usa el ajuste 286, profundidad de pasada de los ciclos G71 y G72 (0,100 pulgadas); la retracción tras cada pasada es el ajuste 287 (pág. 534)."
+      },
+      {
+        "id": "fst",
+        "descripcion": "Cualquier F, S o T de la línea del ciclo, o vigente al ejecutarlo, se usa en todo el ciclo (pág. 391)."
+      },
+      {
+        "id": "cuadrantes",
+        "descripcion": "Se puede cortar en cualquiera de los cuatro cuadrantes del plano XZ con los signos de D, I, K, U y W; los signos de cada cuadrante solo están en la figura (pág. 392, D-047)."
+      },
+      {
+        "id": "pModal",
+        "descripcion": "Los valores P son modales (pág. 391)."
+      },
+      {
+        "id": "finEnPosicionInicial",
+        "descripcion": "Cuando termina vuelve a la posición inicial S. El manual lo dice de G72, «similar a G71» (pág. 396)."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 391,
+      "seccion": "7.1.31 Ciclo de eliminación de material OD/ID G71 (Grupo 00)"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-TORNO",
+      "pagina": 396,
+      "seccion": "7.1.32 G72: el movimiento final es el retorno a la posición inicial S; G72 es similar a G71"
+    }
+  },
+  {
+    "codigo": "G72",
+    "nombre": "Ciclo de desbaste en la cara frontal",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "P",
+        "significado": "Número de bloque (N) inicial de la trayectoria que se va a desbastar (pág. 393).",
+        "obligatorio": true
+      },
+      {
+        "letra": "Q",
+        "significado": "Número de bloque (N) final de la trayectoria que se va a desbastar (pág. 393).",
+        "obligatorio": true
+      },
+      {
+        "letra": "D",
+        "significado": "Profundidad de corte de cada pasada, radio positivo; solo con la notación G72 de un solo bloque (pág. 393). Si se omite, se usa el ajuste 286 (pág. 534).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Avance en unidades por minuto (G98) o por vuelta (G99) para todo el ciclo (pág. 393).",
+        "obligatorio": false
+      },
+      {
+        "letra": "I",
+        "significado": "Tamaño y dirección en X de la sobremedida de la pasada de desbaste, en radio (pág. 393).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Tamaño y dirección en Z de la sobremedida de la pasada de desbaste (pág. 393).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "S",
+        "significado": "Velocidad del husillo para todo el ciclo (pág. 393).",
+        "obligatorio": false
+      },
+      {
+        "letra": "T",
+        "significado": "Herramienta y corrector para todo el ciclo (pág. 393).",
+        "obligatorio": false
+      },
+      {
+        "letra": "U",
+        "significado": "Tamaño y dirección en X de la sobremedida de acabado, en diámetro (pág. 393).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "W",
+        "significado": "En el segundo bloque (o en un solo bloque): tamaño y dirección en Z de la sobremedida de acabado. En el primer bloque de la notación de dos bloques: profundidad de corte de cada pasada, radio positivo (pág. 393).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Solo en el primer bloque de la notación de dos bloques: altura de retracción de cada pasada (pág. 393). Si se omite, el ajuste 287 (pág. 534).",
+        "obligatorio": false,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "planoG18",
+        "descripcion": "El plano G18 (ZX) debe estar activo (pág. 393)."
+      },
+      {
+        "id": "noModal",
+        "descripcion": "G72 es del grupo 00: no es modal (págs. 393 y 463)."
+      },
+      {
+        "id": "pyqObligatorios",
+        "descripcion": "P y Q no llevan asterisco: son obligatorias (pág. 393)."
+      },
+      {
+        "id": "notacion",
+        "descripcion": "El manual admite dos notaciones: dos bloques (el primero con W y R) o un solo bloque con D; los ejemplos usan la de un solo bloque (págs. 393-395)."
+      },
+      {
+        "id": "tipoDeDesbaste",
+        "descripcion": "Tipo 1: Z de la trayectoria programada no cambia de dirección; tipo 2: Z puede cambiar. En los dos, X no puede cambiar de dirección. Con P con movimientos X y Z se elige el tipo 2. La frase sobre el ajuste 33 está truncada (pág. 396, D-046)."
+      },
+      {
+        "id": "pasadas",
+        "descripcion": "La fase de desbaste son pasadas repetidas a lo largo del eje X al avance indicado; la de acabado es una pasada por la trayectoria programada que deja material para G70. El plano de despeje en X sale de la posición inicial y de la suma de las sobremedidas U e I (pág. 396)."
+      },
+      {
+        "id": "pasoPorDefecto",
+        "descripcion": "Sin D se usa el ajuste 286 y la retracción es el ajuste 287 (pág. 534)."
+      },
+      {
+        "id": "fst",
+        "descripcion": "Cualquier F, S o T de la línea G72 o vigente al ejecutarla se usa en todo el ciclo (pág. 396)."
+      },
+      {
+        "id": "cuadrantes",
+        "descripcion": "Se puede cortar en cualquiera de los cuatro cuadrantes con los signos de I, K, U y W; los signos solo están en la figura (pág. 396, D-047)."
+      },
+      {
+        "id": "pModal",
+        "descripcion": "Los valores P son modales (pág. 394)."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 393,
+      "seccion": "7.1.32 Ciclo de eliminación de material en la cara final G72 (Grupo 00)"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-TORNO",
+      "pagina": 396,
+      "seccion": "7.1.32 G72: el movimiento final en ambos tipos es el retorno a la posición inicial S"
+    }
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "bruto": { "tipo": "prisma", "min": { "x": 0, "y": 0, "z": -15 }, "max": { "x": 80, "y": 50, "z": 0 } },
+  "herramientas": [
+    { "numero": 1, "diametro": 4, "longitud": 70 },
+    { "numero": 2, "diametro": 6, "longitud": 90 }
+  ]
+}

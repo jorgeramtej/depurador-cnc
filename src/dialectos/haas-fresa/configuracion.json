@@ -1,0 +1,88 @@
+[
+  {
+    "clave": "plano",
+    "descripcion": "Plano de trabajo al encender.",
+    "valores": [
+      "G17",
+      "G18",
+      "G19"
+    ],
+    "porDefecto": "G17",
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 368,
+      "seccion": "7.1.7 G12 y G13: «plano circular XY predeterminado (G17)»"
+    },
+    "estado": "supuesto",
+    "idDuda": "D-049",
+    "notas": "El manual no da la lista de códigos predeterminados. Los ejemplos de G12 y G13 llaman a G17 el plano predeterminado (pág. 368) y la línea de arranque seguro de los ejemplos lo programa (pág. 421)."
+  },
+  {
+    "clave": "unidades",
+    "descripcion": "Unidades al encender (ajuste 9 «Dimensionamiento»): G21 milímetros o G20 pulgadas.",
+    "valores": [
+      "G21",
+      "G20"
+    ],
+    "porDefecto": "G21",
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 508,
+      "seccion": "9.1.7 Ajuste 9 - Dimensionamiento"
+    },
+    "estado": "supuesto",
+    "idDuda": "D-049",
+    "notas": "Pág. 508: con pulgadas el código predeterminado es G20 y con milímetros G21; el manual no fija el valor del ajuste. Se supone milímetros (aula en España). G20 da alarma si el ajuste 9 no está en pulgadas (pág. 371)."
+  },
+  {
+    "clave": "cotas",
+    "descripcion": "Posición absoluta o incremental al encender (G90 o G91).",
+    "valores": [
+      "G90",
+      "G91"
+    ],
+    "porDefecto": "G90",
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 419,
+      "seccion": "7.1.48 G90 / G91 (Grupo 03)"
+    },
+    "estado": "supuesto",
+    "idDuda": "D-049",
+    "notas": "El manual no dice cuál está activo al encender; los ejemplos programan G90 en la línea de arranque seguro (págs. 410 y 421)."
+  },
+  {
+    "clave": "tipoAvance",
+    "descripcion": "Avance por minuto, por revolución o tiempo inverso al encender (G94, G95 o G93).",
+    "valores": [
+      "G94",
+      "G95"
+    ],
+    "porDefecto": "G94",
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 420,
+      "seccion": "7.1.50 G93 / 7.1.51 G94 / 7.1.52 G95 (Grupo 05)"
+    },
+    "estado": "supuesto",
+    "idDuda": "D-049",
+    "notas": "Pág. 420: al pulsar RESET la máquina vuelve a G94; el manual no dice qué hay al encender."
+  },
+  {
+    "clave": "movimientoInicial",
+    "descripcion": "Movimiento (G00 o G01) activo al encender, para un bloque con solo coordenadas.",
+    "valores": [
+      "G00",
+      "G01"
+    ],
+    "porDefecto": "G00",
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 356,
+      "seccion": "7.1.1 G00 Posicionamiento de movimiento rápido (Grupo 01)"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-049",
+    "notas": "El manual de la fresa no dice cuál es el movimiento inicial (el del torno sí lo decía)."
+  }
+]

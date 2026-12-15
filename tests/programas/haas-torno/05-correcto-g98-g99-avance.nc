@@ -1,0 +1,16 @@
+(SINTETICO)
+(Prueba: G98 avance por minuto y G99 avance por vuelta)
+T101
+G00 G18 G21 G40 G80 G99
+G54
+G97 S800 M03
+G00 X32. Z2.
+G00 X28.
+G98 G01 Z-10. F200.
+G00 Z2.
+X26.
+G99 G01 Z-10. F0.2
+G00 Z2.
+G00 X100. Z50.
+M05
+M30

@@ -1,0 +1,1397 @@
+[
+  {
+    "codigo": "G66",
+    "nombre": "Ciclo fijo de seguimiento de perfil",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto inicial del perfil, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Cota Z del punto inicial del perfil, en absolutas.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "I",
+        "significado": "Sobrante de material a eliminar, en radios; según A, en X o en Z. Si no es mayor que la demasía (L o M) solo se hace la pasada de acabado, si H es distinto de 0.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "C",
+        "significado": "Paso de mecanizado, en radios; según A, en X o en Z. La última pasada elimina el sobrante.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "A",
+        "significado": "Eje principal de mecanizado: A0 eje Z (I y C en X), A1 eje X (I y C en Z). Sin A, lo deciden las dimensiones de la herramienta.",
+        "obligatorio": false
+      },
+      {
+        "letra": "L",
+        "significado": "Demasía para el acabado en X, en radios. Si no se programa vale 0. Negativa: acabado en arista matada (G05).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "M",
+        "significado": "Demasía para el acabado en Z. Negativa: acabado en arista matada (G05). Sin M, la demasía en X y Z es L y las pasadas son equidistantes.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "H",
+        "significado": "Avance de la pasada de acabado. Si no se programa o vale 0, no hay pasada de acabado.",
+        "obligatorio": false
+      },
+      {
+        "letra": "S",
+        "significado": "Número de etiqueta del bloque en que comienza la descripción geométrica del perfil.",
+        "obligatorio": true
+      },
+      {
+        "letra": "E",
+        "significado": "Número de etiqueta del bloque en que finaliza la descripción geométrica del perfil.",
+        "obligatorio": true
+      },
+      {
+        "letra": "Q",
+        "significado": "Número de programa que contiene el perfil. Opcional: si no se define, el perfil está en el mismo programa.",
+        "obligatorio": false
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "pasoNoNulo",
+        "descripcion": "C no puede valer 0: el CNC da error (pág. 352)."
+      },
+      {
+        "id": "ejePrincipal",
+        "descripcion": "A se programa como A0 (eje principal Z) o A1 (eje principal X) (págs. 352-353)."
+      },
+      {
+        "id": "perfilEtiquetas",
+        "descripcion": "El primer y el último bloque del perfil deben tener número de etiqueta: son los que indican S y E (pág. 357)."
+      },
+      {
+        "id": "perfilSinTransformaciones",
+        "descripcion": "En el perfil no se permiten imagen espejo, cambios de escala, giro del sistema de coordenadas ni traslados de origen (pág. 357)."
+      },
+      {
+        "id": "perfilSinAltoNivel",
+        "descripcion": "En el perfil no se permiten bloques de alto nivel (saltos, llamadas a subrutinas, programación paramétrica) (pág. 357)."
+      },
+      {
+        "id": "perfilSinCiclos",
+        "descripcion": "En el perfil no pueden programarse otros ciclos fijos (pág. 357)."
+      },
+      {
+        "id": "perfilFunciones",
+        "descripcion": "En el perfil solo se admiten G00, G01, G02, G03, G06, G08, G09, G36, G39, G53, G70, G71, G90, G91 y G93; G05, G07 y G50 se ignoran, igual que F, S, T, D y M (pág. 357)."
+      },
+      {
+        "id": "condicionesPrevias",
+        "descripcion": "Las condiciones de mecanizado (avance, velocidad de cabezal…) deben programarse antes de la llamada al ciclo (pág. 358)."
+      },
+      {
+        "id": "puntoLlamadaFuera",
+        "descripcion": "El punto de llamada debe estar fuera de la pieza, a una distancia mayor que el sobrante de material (I) del perfil más exterior; si la posición no es correcta, el CNC da error (pág. 358)."
+      },
+      {
+        "id": "estadoTrasCiclo",
+        "descripcion": "Al terminar, el avance activo es el último programado (F de desbaste o H de acabado) y el CNC asume G00, G40 y G90 (pág. 358)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 352,
+      "seccion": "9.1 G66. Ciclo fijo de seguimiento de perfil"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055T",
+      "pagina": 356,
+      "seccion": "9.1 G66: «finalizará siempre en el punto en que se realizó la llamada»"
+    }
+  },
+  {
+    "codigo": "G68",
+    "nombre": "Ciclo fijo de desbastado en el eje X",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto inicial del perfil, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Cota Z del punto inicial del perfil, en absolutas.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "C",
+        "significado": "Paso de mecanizado, valor positivo en radios. La última pasada elimina el sobrante.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "D",
+        "significado": "Distancia de seguridad del retroceso en cada pasada. Distinto de 0: retirada a 45°; 0: la salida coincide con la entrada; sin programar: retirada siguiendo el perfil hasta la pasada anterior.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "L",
+        "significado": "Demasía para el acabado en X, en radios. Si no se programa vale 0. Negativa: acabado en arista matada (G05).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "M",
+        "significado": "Demasía para el acabado en Z. Negativa: acabado en arista matada (G05). Sin M, la demasía es L y constante en todo el perfil.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Avance de penetración en los valles. Si no se programa o vale 0, el avance de mecanizado previo a la llamada.",
+        "obligatorio": false
+      },
+      {
+        "letra": "F",
+        "significado": "Avance de la pasada final de desbaste. Si no se programa o vale 0, no hay pasada final de desbaste.",
+        "obligatorio": false
+      },
+      {
+        "letra": "H",
+        "significado": "Avance de la pasada de acabado. Si no se programa o vale 0, no hay pasada de acabado.",
+        "obligatorio": false
+      },
+      {
+        "letra": "S",
+        "significado": "Número de etiqueta del bloque en que comienza la descripción geométrica del perfil.",
+        "obligatorio": true
+      },
+      {
+        "letra": "E",
+        "significado": "Número de etiqueta del bloque en que finaliza la descripción geométrica del perfil.",
+        "obligatorio": true
+      },
+      {
+        "letra": "Q",
+        "significado": "Número de programa que contiene el perfil. Opcional: si no se define, el perfil está en el mismo programa.",
+        "obligatorio": false
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "pasoNoNulo",
+        "descripcion": "C no puede valer 0: el CNC da error (pág. 359)."
+      },
+      {
+        "id": "pasoPositivo",
+        "descripcion": "C se programa con un valor positivo (pág. 359)."
+      },
+      {
+        "id": "perfilEtiquetas",
+        "descripcion": "El primer y el último bloque del perfil deben tener número de etiqueta: son los que indican S y E (pág. 365)."
+      },
+      {
+        "id": "perfilSinTransformaciones",
+        "descripcion": "En el perfil no se permiten imagen espejo, cambios de escala, giro del sistema de coordenadas ni traslados de origen (pág. 365)."
+      },
+      {
+        "id": "perfilSinAltoNivel",
+        "descripcion": "En el perfil no se permiten bloques de alto nivel (saltos, llamadas a subrutinas, programación paramétrica) (pág. 365)."
+      },
+      {
+        "id": "perfilSinCiclos",
+        "descripcion": "En el perfil no pueden programarse otros ciclos fijos (pág. 365)."
+      },
+      {
+        "id": "perfilFunciones",
+        "descripcion": "En el perfil solo se admiten G00, G01, G02, G03, G06, G08, G09, G36, G39, G53, G70, G71, G90, G91 y G93; G05, G07 y G50 se ignoran, igual que F, S, T, D y M (pág. 365)."
+      },
+      {
+        "id": "condicionesPrevias",
+        "descripcion": "Las condiciones de mecanizado (avance, velocidad de cabezal…) deben programarse antes de la llamada al ciclo (pág. 366)."
+      },
+      {
+        "id": "puntoLlamadaFuera",
+        "descripcion": "El punto de llamada debe estar fuera de la pieza, a una distancia mayor que la demasía para el acabado (L, M) según los ejes X y Z; si la posición no es correcta, el CNC da error (pág. 366)."
+      },
+      {
+        "id": "estadoTrasCiclo",
+        "descripcion": "Al terminar, el avance activo es el último programado (F de desbaste o H de acabado) y el CNC asume G00, G40 y G90 (pág. 366)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 359,
+      "seccion": "9.2 G68. Ciclo fijo de desbastado en el eje X"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055T",
+      "pagina": 364,
+      "seccion": "9.2 G68: retrocede al punto de llamada tras el desbaste y el acabado"
+    }
+  },
+  {
+    "codigo": "G69",
+    "nombre": "Ciclo fijo de desbastado en el eje Z",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto inicial del perfil, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Cota Z del punto inicial del perfil, en absolutas.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "C",
+        "significado": "Paso de mecanizado. La última pasada elimina el sobrante.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "D",
+        "significado": "Distancia de seguridad del retroceso en cada pasada. Distinto de 0: retirada a 45°; 0: la salida coincide con la entrada; sin programar: retirada siguiendo el perfil hasta la pasada anterior.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "L",
+        "significado": "Demasía para el acabado en X, en radios. Si no se programa vale 0. Negativa: acabado en arista matada (G05).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "M",
+        "significado": "Demasía para el acabado en Z. Negativa: acabado en arista matada (G05). Sin M, la demasía es L y constante en todo el perfil.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Avance de penetración en los valles. Si no se programa o vale 0, el avance de mecanizado previo a la llamada.",
+        "obligatorio": false
+      },
+      {
+        "letra": "F",
+        "significado": "Avance de la pasada final de desbaste. Si no se programa o vale 0, no hay pasada final de desbaste.",
+        "obligatorio": false
+      },
+      {
+        "letra": "H",
+        "significado": "Avance de la pasada de acabado. Si no se programa o vale 0, no hay pasada de acabado.",
+        "obligatorio": false
+      },
+      {
+        "letra": "S",
+        "significado": "Número de etiqueta del bloque en que comienza la descripción geométrica del perfil.",
+        "obligatorio": true
+      },
+      {
+        "letra": "E",
+        "significado": "Número de etiqueta del bloque en que finaliza la descripción geométrica del perfil.",
+        "obligatorio": true
+      },
+      {
+        "letra": "Q",
+        "significado": "Número de programa que contiene el perfil. Opcional: si no se define, el perfil está en el mismo programa.",
+        "obligatorio": false
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "pasoNoNulo",
+        "descripcion": "C no puede valer 0: el CNC da error (pág. 367)."
+      },
+      {
+        "id": "perfilEtiquetas",
+        "descripcion": "El primer y el último bloque del perfil deben tener número de etiqueta: son los que indican S y E (pág. 374)."
+      },
+      {
+        "id": "perfilSinTransformaciones",
+        "descripcion": "En el perfil no se permiten imagen espejo, cambios de escala, giro del sistema de coordenadas ni traslados de origen (pág. 374)."
+      },
+      {
+        "id": "perfilSinAltoNivel",
+        "descripcion": "En el perfil no se permiten bloques de alto nivel (saltos, llamadas a subrutinas, programación paramétrica) (pág. 374)."
+      },
+      {
+        "id": "perfilSinCiclos",
+        "descripcion": "En el perfil no pueden programarse otros ciclos fijos (pág. 374)."
+      },
+      {
+        "id": "perfilFunciones",
+        "descripcion": "En el perfil solo se admiten G00, G01, G02, G03, G06, G08, G09, G36, G39, G53, G70, G71, G90, G91 y G93; G05, G07 y G50 se ignoran, igual que F, S, T, D y M (pág. 374)."
+      },
+      {
+        "id": "condicionesPrevias",
+        "descripcion": "Las condiciones de mecanizado (avance, velocidad de cabezal…) deben programarse antes de la llamada al ciclo (pág. 375)."
+      },
+      {
+        "id": "puntoLlamadaFuera",
+        "descripcion": "El punto de llamada debe estar fuera de la pieza, a una distancia mayor que la demasía para el acabado (L, M) según los ejes X y Z; si la posición no es correcta, el CNC da error (pág. 375)."
+      },
+      {
+        "id": "estadoTrasCiclo",
+        "descripcion": "Al terminar, el avance activo es el último programado (F de desbaste o H de acabado) y el CNC asume G00, G40 y G90 (pág. 375)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 367,
+      "seccion": "9.3 G69. Ciclo fijo de desbastado en el eje Z"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055T",
+      "pagina": 372,
+      "seccion": "9.3 G69: retrocede al punto de llamada tras el desbaste y el acabado"
+    }
+  },
+  {
+    "codigo": "G81",
+    "nombre": "Ciclo fijo de torneado de tramos rectos",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto inicial del perfil, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Cota Z del punto inicial del perfil, en absolutas.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Q",
+        "significado": "Cota X del punto final del perfil, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Cota Z del punto final del perfil.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "C",
+        "significado": "Paso de torneado, valor positivo en radios; todas las pasadas usan un paso igual o inferior a C.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "D",
+        "significado": "Distancia de seguridad del retroceso en cada pasada. Distinto de 0: retirada a 45°; 0: la salida coincide con la entrada; sin programar: retirada siguiendo el perfil hasta la pasada anterior.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "L",
+        "significado": "Demasía para el acabado según X, en radios. Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "M",
+        "significado": "Demasía para el acabado según Z. Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Avance de la pasada final de desbaste. Si no se programa o vale 0, no hay pasada final de desbaste.",
+        "obligatorio": false
+      },
+      {
+        "letra": "H",
+        "significado": "Avance de la pasada de acabado. Si no se programa o vale 0, no hay pasada de acabado.",
+        "obligatorio": false
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "pasoNoNulo",
+        "descripcion": "C no puede valer 0: el CNC da error (pág. 376)."
+      },
+      {
+        "id": "pasoPositivo",
+        "descripcion": "C se programa con un valor positivo en radios (pág. 376)."
+      },
+      {
+        "id": "condicionesPrevias",
+        "descripcion": "Las condiciones de mecanizado y la compensación de radio (G41, G42) deben programarse antes de la llamada (pág. 379)."
+      },
+      {
+        "id": "demasiaX",
+        "descripcion": "La distancia según X entre el punto de partida y el punto final (R,Q) debe ser igual o mayor que L (pág. 379)."
+      },
+      {
+        "id": "demasiaZ",
+        "descripcion": "La distancia según Z entre el punto de partida y el punto inicial (X,Z) debe ser igual o mayor que M (pág. 379)."
+      },
+      {
+        "id": "posicionHerramienta",
+        "descripcion": "Si la posición de la herramienta no es correcta para ejecutar el ciclo, el CNC da error (pág. 379)."
+      },
+      {
+        "id": "estadoTrasCiclo",
+        "descripcion": "Al terminar, el programa sigue con el mismo avance F y las mismas funciones G que había al llamar al ciclo, y la herramienta vuelve al punto de llamada (pág. 379)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 376,
+      "seccion": "9.4 G81. Ciclo fijo de torneado de tramos rectos"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055T",
+      "pagina": 379,
+      "seccion": "9.4 G81: finaliza siempre en el punto de llamada"
+    }
+  },
+  {
+    "codigo": "G82",
+    "nombre": "Ciclo fijo de refrentado de tramos rectos",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto inicial del perfil, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Cota Z del punto inicial del perfil, en absolutas.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Q",
+        "significado": "Cota X del punto final del perfil, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Cota Z del punto final del perfil.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "C",
+        "significado": "Paso de refrentado; todas las pasadas usan un paso igual o inferior a C.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "D",
+        "significado": "Distancia de seguridad del retroceso en cada pasada. Distinto de 0: retirada a 45°; 0: la salida coincide con la entrada; sin programar: retirada siguiendo el perfil hasta la pasada anterior.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "L",
+        "significado": "Demasía para el acabado según X, en radios. Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "M",
+        "significado": "Demasía para el acabado según Z. Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Avance de la pasada final de desbaste. Si no se programa o vale 0, no hay pasada final de desbaste.",
+        "obligatorio": false
+      },
+      {
+        "letra": "H",
+        "significado": "Avance de la pasada de acabado. Si no se programa o vale 0, no hay pasada de acabado.",
+        "obligatorio": false
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "pasoNoNulo",
+        "descripcion": "C no puede valer 0: el CNC da error (pág. 380)."
+      },
+      {
+        "id": "condicionesPrevias",
+        "descripcion": "Las condiciones de mecanizado y la compensación de radio (G41, G42) deben programarse antes de la llamada (pág. 383)."
+      },
+      {
+        "id": "demasiaX",
+        "descripcion": "La distancia según X entre el punto de partida y el punto inicial (X,Z) debe ser igual o mayor que L (pág. 383)."
+      },
+      {
+        "id": "demasiaZ",
+        "descripcion": "La distancia según Z entre el punto de partida y el punto final (R,Q) debe ser igual o mayor que M (pág. 383)."
+      },
+      {
+        "id": "posicionHerramienta",
+        "descripcion": "Si la posición de la herramienta no es correcta para ejecutar el ciclo, el CNC da error (pág. 383)."
+      },
+      {
+        "id": "estadoTrasCiclo",
+        "descripcion": "Al terminar, el programa sigue con el mismo avance F y las mismas funciones G que había al llamar al ciclo, y la herramienta vuelve al punto de llamada (pág. 383)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 380,
+      "seccion": "9.5 G82. Ciclo fijo de refrentado de tramos rectos"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055T",
+      "pagina": 383,
+      "seccion": "9.5 G82: finaliza siempre en el punto de llamada"
+    }
+  },
+  {
+    "codigo": "G84",
+    "nombre": "Ciclo fijo de torneado de tramos curvos",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto inicial del perfil, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Cota Z del punto inicial del perfil, en absolutas.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Q",
+        "significado": "Cota X del punto final del perfil, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Cota Z del punto final del perfil.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "C",
+        "significado": "Paso de torneado, valor positivo en radios; todas las pasadas usan un paso igual o inferior a C.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "D",
+        "significado": "Distancia de seguridad del retroceso en cada pasada. Distinto de 0: retirada a 45°; 0: la salida coincide con la entrada; sin programar: retirada siguiendo el perfil hasta la pasada anterior.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "L",
+        "significado": "Demasía para el acabado según X, en radios. Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "M",
+        "significado": "Demasía para el acabado según Z. Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Avance de la pasada final de desbaste. Si no se programa o vale 0, no hay pasada final de desbaste.",
+        "obligatorio": false
+      },
+      {
+        "letra": "H",
+        "significado": "Avance de la pasada de acabado. Si no se programa o vale 0, no hay pasada de acabado.",
+        "obligatorio": false
+      },
+      {
+        "letra": "I",
+        "significado": "Distancia en radios del punto inicial (X,Z) al centro del arco según X, incremental como la I de G02/G03.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Distancia del punto inicial (X,Z) al centro del arco según Z, incremental como la K de G02/G03.",
+        "obligatorio": true,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "pasoNoNulo",
+        "descripcion": "C no puede valer 0: el CNC da error (pág. 386)."
+      },
+      {
+        "id": "pasoPositivo",
+        "descripcion": "C se programa con un valor positivo en radios (pág. 386)."
+      },
+      {
+        "id": "condicionesPrevias",
+        "descripcion": "Las condiciones de mecanizado y la compensación de radio (G41, G42) deben programarse antes de la llamada (pág. 389)."
+      },
+      {
+        "id": "demasiaX",
+        "descripcion": "La distancia según X entre el punto de partida y el punto final (R,Q) debe ser igual o mayor que L (pág. 389)."
+      },
+      {
+        "id": "demasiaZ",
+        "descripcion": "La distancia según Z entre el punto de partida y el punto inicial (X,Z) debe ser igual o mayor que M (pág. 389)."
+      },
+      {
+        "id": "posicionHerramienta",
+        "descripcion": "Si la posición de la herramienta no es correcta para ejecutar el ciclo, el CNC da error (pág. 389)."
+      },
+      {
+        "id": "estadoTrasCiclo",
+        "descripcion": "Al terminar, el programa sigue con el mismo avance F y las mismas funciones G que había al llamar al ciclo, y la herramienta vuelve al punto de llamada (pág. 389)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 386,
+      "seccion": "9.7 G84. Ciclo fijo de torneado de tramos curvos"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055T",
+      "pagina": 389,
+      "seccion": "9.7 G84: finaliza siempre en el punto de llamada"
+    }
+  },
+  {
+    "codigo": "G85",
+    "nombre": "Ciclo fijo de refrentado de tramos curvos",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto inicial del perfil, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Cota Z del punto inicial del perfil, en absolutas.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Q",
+        "significado": "Cota X del punto final del perfil, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Cota Z del punto final del perfil.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "C",
+        "significado": "Paso de refrentado; todas las pasadas usan un paso igual o inferior a C.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "D",
+        "significado": "Distancia de seguridad del retroceso en cada pasada. Distinto de 0: retirada a 45°; 0: la salida coincide con la entrada; sin programar: retirada siguiendo el perfil hasta la pasada anterior.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "L",
+        "significado": "Demasía para el acabado según X, en radios. Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "M",
+        "significado": "Demasía para el acabado según Z. Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Avance de la pasada final de desbaste. Si no se programa o vale 0, no hay pasada final de desbaste.",
+        "obligatorio": false
+      },
+      {
+        "letra": "H",
+        "significado": "Avance de la pasada de acabado. Si no se programa o vale 0, no hay pasada de acabado.",
+        "obligatorio": false
+      },
+      {
+        "letra": "I",
+        "significado": "Distancia en radios del punto inicial (X,Z) al centro del arco según X, incremental como la I de G02/G03.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Distancia del punto inicial (X,Z) al centro del arco según Z, incremental como la K de G02/G03.",
+        "obligatorio": true,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "pasoNoNulo",
+        "descripcion": "C no puede valer 0: el CNC da error (pág. 390)."
+      },
+      {
+        "id": "condicionesPrevias",
+        "descripcion": "Las condiciones de mecanizado y la compensación de radio (G41, G42) deben programarse antes de la llamada (pág. 393)."
+      },
+      {
+        "id": "demasiaX",
+        "descripcion": "La distancia según X entre el punto de partida y el punto inicial (X,Z) debe ser igual o mayor que L (pág. 393)."
+      },
+      {
+        "id": "demasiaZ",
+        "descripcion": "La distancia según Z entre el punto de partida y el punto final (R,Q) debe ser igual o mayor que M (pág. 393)."
+      },
+      {
+        "id": "posicionHerramienta",
+        "descripcion": "Si la posición de la herramienta no es correcta para ejecutar el ciclo, el CNC da error (pág. 393)."
+      },
+      {
+        "id": "estadoTrasCiclo",
+        "descripcion": "Al terminar, el programa sigue con el mismo avance F y las mismas funciones G que había al llamar al ciclo, y la herramienta vuelve al punto de llamada (pág. 393)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 390,
+      "seccion": "9.8 G85. Ciclo fijo de refrentado de tramos curvos"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055T",
+      "pagina": 393,
+      "seccion": "9.8 G85: finaliza siempre en el punto de llamada"
+    }
+  },
+  {
+    "codigo": "G83",
+    "nombre": "Ciclo fijo de taladrado axial / roscado con macho",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X donde se ejecuta el ciclo, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Cota Z donde se ejecuta el ciclo, en absolutas.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "I",
+        "significado": "Profundidad, referida al punto (X,Z): positiva si se taladra o rosca en sentido Z negativo, negativa en sentido contrario.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "B",
+        "significado": "Tipo de operación: B=0 roscado con macho axial; B>0 taladrado axial con paso de taladrado B.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "D",
+        "significado": "Distancia de seguridad del punto de aproximación respecto al punto inicial. Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Espera en el fondo, en centésimas de segundo, antes del retroceso. Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "cs"
+      },
+      {
+        "letra": "H",
+        "significado": "Solo taladrado: distancia que retrocede en rápido tras cada paso. Si no se programa o vale 0, retrocede hasta el punto de aproximación.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "C",
+        "significado": "Solo taladrado: hasta qué distancia del paso anterior se aproxima en rápido. Si no se programa vale 1 mm.",
+        "obligatorio": false,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "profundidadNoNula",
+        "descripcion": "I no puede valer 0: el CNC da error (pág. 384)."
+      },
+      {
+        "id": "tipoOperacion",
+        "descripcion": "El manual solo define B=0 (roscado con macho) y B>0 (taladrado) (pág. 384)."
+      },
+      {
+        "id": "formatoRoscado",
+        "descripcion": "En el roscado con macho el formato es G83 X Z I B0 D K: H y C son del taladrado (pág. 384)."
+      },
+      {
+        "id": "condicionesPrevias",
+        "descripcion": "Las condiciones de mecanizado deben programarse antes de la llamada al ciclo (pág. 385)."
+      },
+      {
+        "id": "estadoTrasCiclo",
+        "descripcion": "Al terminar, el programa sigue con el mismo avance F y las mismas funciones G; solo se anula la compensación de radio, que pasa a G40 (pág. 385)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 384,
+      "seccion": "9.6 G83. Ciclo fijo de taladrado axial / roscado con macho"
+    },
+    "estado": "verificado",
+    "terminaEn": "aproximacion",
+    "referenciaFin": {
+      "manual": "8055T",
+      "pagina": 385,
+      "seccion": "9.6 G83: retroceso final hasta el punto de aproximación (D, pág. 384)"
+    },
+    "aproximacion": {
+      "eje": "Z",
+      "distancia": "D"
+    }
+  },
+  {
+    "codigo": "G86",
+    "nombre": "Ciclo fijo de roscado longitudinal",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto inicial de la rosca, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Cota Z del punto inicial de la rosca, en absolutas.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Q",
+        "significado": "Cota X del punto final de la rosca, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Cota Z del punto final de la rosca.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Opcional, con W, para el repaso de roscas: cota Z del punto donde se mide la rosca.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "I",
+        "significado": "Profundidad de la rosca, en radios: positiva en roscas exteriores, negativa en interiores.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "B",
+        "significado": "Profundidad de las pasadas, en radios. Positiva: profundizaciones según X B, B√2, B√3… B√n; negativa: incremento constante B, 2B, 3B… nB.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "E",
+        "significado": "Valor mínimo del paso de profundización cuando B es positiva. Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "D",
+        "significado": "Distancia de seguridad en el eje X del punto de aproximación, en radios. Positiva: retroceso en arista matada (G05); negativa: en arista viva (G07). Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "L",
+        "significado": "Demasía para el acabado, en radios. Hay que definirlo siempre (fe de erratas, pág. 512, que corrige el «Si no se programa, se tomará el valor 0» de la pág. 395). 0: repite la pasada anterior; positiva: acabado con el ángulo A; negativa: acabado con entrada radial.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "C",
+        "significado": "Paso de rosca. Rosca a derechas o a izquierdas según el sentido de giro del cabezal (M03 o M04). En roscas cónicas admite signo (versión 12.02, pág. 519): positivo, paso según la inclinación del cono; negativo, paso según el eje asociado.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "J",
+        "significado": "Salida de la rosca: distancia según Z del punto final (R,Q) en que comienza la salida. Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "A",
+        "significado": "Ángulo de penetración de la herramienta, referido al eje X. Si no se programa vale 30°. A=0: penetración radial; negativo: penetración en zig-zag.",
+        "obligatorio": false,
+        "unidad": "grados"
+      },
+      {
+        "letra": "W",
+        "significado": "Opcional. Sin K: posición angular del cabezal en el punto inicial (roscas de varias entradas). Con K: posición angular en el punto de medición (repaso).",
+        "obligatorio": false,
+        "unidad": "grados"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "profundidadNoNula",
+        "descripcion": "I no puede valer 0: el CNC da error (pág. 394)."
+      },
+      {
+        "id": "pasadaNoNula",
+        "descripcion": "B no puede valer 0: el CNC da error (pág. 395)."
+      },
+      {
+        "id": "pasoNoNulo",
+        "descripcion": "C no puede valer 0: el CNC da error (pág. 396)."
+      },
+      {
+        "id": "demasiaObligatoria",
+        "descripcion": "L hay que definirlo siempre (fe de erratas, pág. 512)."
+      },
+      {
+        "id": "signoPasoConico",
+        "descripcion": "En roscas cónicas C positivo es el paso según la inclinación del cono y C negativo el paso según el eje asociado (versión 12.02, pág. 519)."
+      },
+      {
+        "id": "ultimaPasada",
+        "descripcion": "Sea cual sea el signo de B, si la última pasada de desbaste es menor que la programada, se hace una pasada igual al material sobrante (pág. 395)."
+      },
+      {
+        "id": "condicionesPrevias",
+        "descripcion": "Las condiciones de mecanizado deben programarse antes de la llamada al ciclo (pág. 397)."
+      },
+      {
+        "id": "estadoTrasCiclo",
+        "descripcion": "Al terminar, el programa sigue con el mismo avance F y las mismas funciones G; solo se anula la compensación de radio, que pasa a G40 (pág. 397)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 394,
+      "seccion": "9.9 G86. Ciclo fijo de roscado longitudinal"
+    },
+    "estado": "verificado",
+    "terminaEn": "aproximacion",
+    "referenciaFin": {
+      "manual": "8055T",
+      "pagina": 397,
+      "seccion": "9.9 G86: retroceso final hasta el punto de aproximación (D en X, pág. 395)"
+    },
+    "aproximacion": {
+      "eje": "X",
+      "distancia": "D"
+    }
+  },
+  {
+    "codigo": "G87",
+    "nombre": "Ciclo fijo de roscado frontal",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto inicial de la rosca, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Cota Z del punto inicial de la rosca, en absolutas.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Q",
+        "significado": "Cota X del punto final de la rosca, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Cota Z del punto final de la rosca.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Opcional, con W, para el repaso de roscas: cota X del punto donde se mide la rosca.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "I",
+        "significado": "Profundidad de la rosca: positiva si se mecaniza en sentido Z negativo, negativa en sentido contrario.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "B",
+        "significado": "Profundidad de las pasadas. Positiva: profundizaciones según Z B, B√2, B√3… B√n; negativa: incremento constante B, 2B, 3B… nB.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "E",
+        "significado": "Valor mínimo del paso de profundización cuando B es positiva. Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "D",
+        "significado": "Distancia de seguridad en el eje Z del punto de aproximación. Positiva: retroceso en arista matada (G05); negativa: en arista viva (G07). Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "L",
+        "significado": "Demasía para el acabado. Hay que definirlo siempre (fe de erratas, pág. 512, que corrige el «Si no se programa, se tomará el valor 0» de la pág. 400). 0: repite la pasada anterior; positiva: acabado con el ángulo A; negativa: acabado con entrada radial.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "C",
+        "significado": "Paso de rosca. Rosca a derechas o a izquierdas según el sentido de giro del cabezal (M03 o M04). En roscas cónicas admite signo (versión 12.02, pág. 519): positivo, paso según la inclinación del cono; negativo, paso según el eje asociado.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "J",
+        "significado": "Salida de la rosca: distancia según X, en radios, del punto final (R,Q) en que comienza la salida. Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "A",
+        "significado": "Ángulo de penetración de la herramienta (el texto lo refiere al eje X; ver D-010). Si no se programa vale 30°. A=0: penetración radial; negativo: penetración en zig-zag.",
+        "obligatorio": false,
+        "unidad": "grados"
+      },
+      {
+        "letra": "W",
+        "significado": "Opcional. Sin K: posición angular del cabezal en el punto inicial (roscas de varias entradas). Con K: posición angular en el punto de medición (repaso).",
+        "obligatorio": false,
+        "unidad": "grados"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "profundidadNoNula",
+        "descripcion": "I no puede valer 0: el CNC da error (pág. 398)."
+      },
+      {
+        "id": "pasadaNoNula",
+        "descripcion": "B no puede valer 0: el CNC da error (pág. 399)."
+      },
+      {
+        "id": "pasoNoNulo",
+        "descripcion": "C no puede valer 0: el CNC da error (pág. 400)."
+      },
+      {
+        "id": "demasiaObligatoria",
+        "descripcion": "L hay que definirlo siempre (fe de erratas, pág. 512)."
+      },
+      {
+        "id": "signoPasoConico",
+        "descripcion": "En roscas cónicas C positivo es el paso según la inclinación del cono y C negativo el paso según el eje asociado (versión 12.02, pág. 519)."
+      },
+      {
+        "id": "ultimaPasada",
+        "descripcion": "Sea cual sea el signo de B, si la última pasada de desbaste es menor que la programada, se hace una pasada igual al material sobrante (pág. 399)."
+      },
+      {
+        "id": "condicionesPrevias",
+        "descripcion": "Las condiciones de mecanizado deben programarse antes de la llamada al ciclo (pág. 402)."
+      },
+      {
+        "id": "estadoTrasCiclo",
+        "descripcion": "Al terminar, el programa sigue con el mismo avance F y las mismas funciones G; solo se anula la compensación de radio, que pasa a G40 (pág. 402)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 398,
+      "seccion": "9.10 G87. Ciclo fijo de roscado frontal"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-010",
+    "terminaEn": "aproximacion",
+    "referenciaFin": {
+      "manual": "8055T",
+      "pagina": 402,
+      "seccion": "9.10 G87: retroceso final hasta el punto de aproximación (D en Z, pág. 399)"
+    },
+    "aproximacion": {
+      "eje": "Z",
+      "distancia": "D"
+    }
+  },
+  {
+    "codigo": "G88",
+    "nombre": "Ciclo fijo de ranurado en el eje X",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto inicial de la ranura, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Cota Z del punto inicial de la ranura, en absolutas.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Q",
+        "significado": "Cota X del punto final de la ranura, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Cota Z del punto final de la ranura.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "C",
+        "significado": "Paso de ranurado. Si no se programa, la anchura de la cuchilla (NOSEW) de la herramienta activa.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "D",
+        "significado": "Distancia de seguridad, valor positivo en radios. El manual no dice qué valor toma si no se programa (D-009).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Espera tras cada profundización, en centésimas de segundo, antes del retroceso. Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "cs"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "distanciaPositiva",
+        "descripcion": "D se programa con un valor positivo (pág. 403)."
+      },
+      {
+        "id": "pasoNoNulo",
+        "descripcion": "C no puede valer 0: el CNC da error (pág. 403)."
+      },
+      {
+        "id": "condicionesPrevias",
+        "descripcion": "Las condiciones de mecanizado deben programarse antes de la llamada al ciclo (pág. 404)."
+      },
+      {
+        "id": "distanciaSeguridad",
+        "descripcion": "La herramienta debe estar a una distancia de la pieza, en el eje X, igual o mayor que D (pág. 404)."
+      },
+      {
+        "id": "profundidadNoNula",
+        "descripcion": "Si la profundidad de la ranura es nula, el CNC da error (pág. 404)."
+      },
+      {
+        "id": "anchuraCuchilla",
+        "descripcion": "Si la anchura de la ranura es menor que la anchura de la cuchilla (NOSEW), el CNC da error (pág. 404)."
+      },
+      {
+        "id": "estadoTrasCiclo",
+        "descripcion": "Al terminar, el programa sigue con el mismo avance F y las mismas funciones G; solo se anula la compensación de radio, que pasa a G40 (pág. 404)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 403,
+      "seccion": "9.11 G88. Ciclo fijo de ranurado en el eje X"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-009",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055T",
+      "pagina": 404,
+      "seccion": "9.11 G88: finaliza siempre en el punto de llamada"
+    }
+  },
+  {
+    "codigo": "G89",
+    "nombre": "Ciclo fijo de ranurado en el eje Z",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto inicial de la ranura, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Cota Z del punto inicial de la ranura, en absolutas.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Q",
+        "significado": "Cota X del punto final de la ranura, en absolutas y en las unidades activas (radios o diámetros).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Cota Z del punto final de la ranura.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "C",
+        "significado": "Paso de ranurado, en radios. Si no se programa, la anchura de la cuchilla (NOSEW) de la herramienta activa.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "D",
+        "significado": "Distancia de seguridad. Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Espera tras cada profundización, en centésimas de segundo, antes del retroceso. Si no se programa vale 0.",
+        "obligatorio": false,
+        "unidad": "cs"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "pasoNoNulo",
+        "descripcion": "C no puede valer 0: el CNC da error (pág. 405)."
+      },
+      {
+        "id": "condicionesPrevias",
+        "descripcion": "Las condiciones de mecanizado deben programarse antes de la llamada al ciclo (pág. 406)."
+      },
+      {
+        "id": "distanciaSeguridad",
+        "descripcion": "La herramienta debe estar a una distancia de la pieza, en el eje Z, igual o mayor que D (pág. 406)."
+      },
+      {
+        "id": "profundidadNoNula",
+        "descripcion": "Si la profundidad de la ranura es nula, el CNC da error (pág. 406)."
+      },
+      {
+        "id": "anchuraCuchilla",
+        "descripcion": "Si la anchura de la ranura es menor que la anchura de la cuchilla (NOSEW), el CNC da error (pág. 406)."
+      },
+      {
+        "id": "estadoTrasCiclo",
+        "descripcion": "Al terminar, el programa sigue con el mismo avance F y las mismas funciones G; solo se anula la compensación de radio, que pasa a G40 (pág. 406)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 405,
+      "seccion": "9.12 G89. Ciclo fijo de ranurado en el eje Z"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055T",
+      "pagina": 406,
+      "seccion": "9.12 G89: finaliza siempre en el punto de llamada"
+    }
+  }
+]

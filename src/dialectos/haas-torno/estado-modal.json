@@ -1,0 +1,203 @@
+{
+  "grupos": {
+    "movimiento": {
+      "referencia": {
+        "manual": "HAAS-TORNO",
+        "pagina": 355,
+        "seccion": "7.1.1 G00 (Grupo 01); G01, G02, G03 págs. 356 y 363; G32, G90, G92 y G94 también son del grupo 01"
+      },
+      "guardaCodigoEn": "movimiento"
+    },
+    "plano": {
+      "referencia": {
+        "manual": "HAAS-TORNO",
+        "pagina": 371,
+        "seccion": "7.1.9 G17 / G18 / G19 (Grupo 02)"
+      },
+      "efectos": {
+        "G17": {
+          "plano": "XY"
+        },
+        "G18": {
+          "plano": "ZX"
+        },
+        "G19": {
+          "plano": "YZ"
+        }
+      }
+    },
+    "cotas": {
+      "referencia": {
+        "manual": "HAAS-TORNO",
+        "pagina": 462,
+        "seccion": "7.1.89 G390 / G391 (Grupo 03)"
+      },
+      "efectos": {
+        "G390": {
+          "cotas": "absolutas"
+        },
+        "G391": {
+          "cotas": "incrementales"
+        }
+      }
+    },
+    "unidades": {
+      "referencia": {
+        "manual": "HAAS-TORNO",
+        "pagina": 371,
+        "seccion": "7.1.10 G20 / G21 (Grupo 06)"
+      },
+      "efectos": {
+        "G20": {
+          "unidades": "pulgadas"
+        },
+        "G21": {
+          "unidades": "mm"
+        }
+      }
+    },
+    "compRadio": {
+      "referencia": {
+        "manual": "HAAS-TORNO",
+        "pagina": 375,
+        "seccion": "G40 (pág. 375), G41 y G42 (pág. 376) (Grupo 07)"
+      },
+      "efectos": {
+        "G40": {
+          "compRadio": "ninguna"
+        },
+        "G41": {
+          "compRadio": "izquierda"
+        },
+        "G42": {
+          "compRadio": "derecha"
+        }
+      }
+    },
+    "compLongitud": {
+      "referencia": {
+        "manual": "HAAS-TORNO",
+        "pagina": 376,
+        "seccion": "G43 (Grupo 08); G234 TCPC (pág. 448) no cambia el estado"
+      },
+      "efectos": {
+        "G43": {
+          "compLongitud": true
+        },
+        "G234": {}
+      }
+    },
+    "origen": {
+      "referencia": {
+        "manual": "HAAS-TORNO",
+        "pagina": 384,
+        "seccion": "G54 a G59 (Grupo 12); G110 a G129 y G154 (págs. 428-430)"
+      },
+      "guardaCodigoEn": "origen"
+    },
+    "tipoAvance": {
+      "referencia": {
+        "manual": "HAAS-TORNO",
+        "pagina": 424,
+        "seccion": "7.1.51 G98 / 7.1.52 G99 (Grupo 10)"
+      },
+      "efectos": {
+        "G98": {
+          "tipoAvance": "porMinuto"
+        },
+        "G99": {
+          "tipoAvance": "porVuelta"
+        }
+      }
+    },
+    "velocidad": {
+      "referencia": {
+        "manual": "HAAS-TORNO",
+        "pagina": 423,
+        "seccion": "7.1.49 G96 / 7.1.50 G97 (Grupo 13)"
+      },
+      "efectos": {
+        "G96": {
+          "velocidadConstante": true
+        },
+        "G97": {
+          "velocidadConstante": false
+        }
+      }
+    },
+    "modoDiametro": {
+      "referencia": {
+        "manual": "HAAS-TORNO",
+        "pagina": 439,
+        "seccion": "7.1.64 G170 / G171 / G172 (Grupo 20); G170 vuelve al ajuste 285 y el estado no lo conoce"
+      },
+      "efectos": {
+        "G170": {},
+        "G171": {
+          "cotaX": "radio"
+        },
+        "G172": {
+          "cotaX": "diametro"
+        }
+      }
+    },
+    "cabezal": {
+      "efectos": {
+        "M03": {
+          "cabezal": "horario"
+        },
+        "M04": {
+          "cabezal": "antihorario"
+        },
+        "M05": {
+          "cabezal": "parado"
+        }
+      },
+      "referencia": {
+        "manual": "HAAS-TORNO",
+        "pagina": 469,
+        "seccion": "8.1.4 M03, M04 y M05"
+      }
+    }
+  },
+  "cancelaciones": [],
+  "cancelanCiclo": {
+    "codigos": [
+      "G80",
+      "G00",
+      "G01"
+    ],
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 463,
+      "seccion": "7.5 Cancelación de un ciclo enlatado: G80; G00 y G01 también lo cancelan"
+    }
+  },
+  "destinoS": {
+    "G50": {
+      "destino": "limiteRpm",
+      "referencia": {
+        "manual": "HAAS-TORNO",
+        "pagina": 383,
+        "seccion": "7.1.19 Límite de velocidad del husillo G50"
+      }
+    }
+  },
+  "restablecimientos": [
+    {
+      "codigos": [
+        "G170",
+        "M02",
+        "M30"
+      ],
+      "campos": [
+        "cotaX"
+      ],
+      "referencia": {
+        "manual": "HAAS-TORNO",
+        "pagina": 439,
+        "seccion": "7.1.64 G170: vuelve al ajuste 285; M02 y M30 restablecen G171 o G172 al valor del ajuste (pág. 439)"
+      }
+    }
+  ]
+}

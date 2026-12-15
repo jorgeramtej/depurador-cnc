@@ -1,0 +1,21 @@
+; SINTÉTICO
+; Prueba: desbaste con G68 y perfil después de M30; da un E112 por la duda D-014
+G90 G71 G95 G40
+G54
+G92 S2500
+T1 D1
+G96 S180 M03
+G00 X44 Z0
+G01 X0 F0.15
+G00 X44 Z2
+G68 X0 Z0 C2 D1 L0.4 M0.1 F0.25 H0.1 S10 E20
+G00 X100 Z100
+M05
+M30
+; perfil de la pieza
+N10 G01 X16 Z0
+G03 X20 Z-2 I0 K-2
+G01 Z-20
+X30 Z-30
+Z-45
+N20 X40

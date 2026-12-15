@@ -1,0 +1,16 @@
+; SINTÉTICO
+; Prueba: ranurado con el ciclo G88 y el parámetro D; da un E112 por la duda D-021
+G90 G71 G95 G40
+G54
+G92 S2500
+T1 D1
+G96 S180 M03
+G00 X54 Z0
+G01 X0 F0.15
+G00 Z2
+G00 X54
+G00 Z-18
+G88 X50 Z-20 Q40 R-30 C4 D2
+G00 X100 Z100
+M05
+M30

@@ -1,0 +1,913 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Hoja de pruebas en máquina</title><style>
+@page { size: A4; margin: 14mm 13mm 15mm; @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Segoe UI", sans-serif; } }
+* { box-sizing: border-box; }
+body { font: 10pt/1.4 "Segoe UI", system-ui, sans-serif; color: #111; background: #fff; margin: 0 auto; max-width: 196mm; padding: 8mm 5mm; }
+h1 { font-size: 21pt; line-height: 1.15; margin: 0 0 3mm; } h2 { font-size: 16pt; margin: 0 0 1mm; } h3 { font-size: 11pt; margin: 0; }
+p { margin: 0 0 2mm; } ul, ol { margin: 0 0 3mm; padding-left: 5mm; } li { margin-bottom: 1mm; }
+.maquina { break-before: page; } .sub { color: #444; margin-bottom: 4mm; }
+.ficha { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 6mm; margin: 0 0 5mm; } .ficha div { border-bottom: .3mm solid #555; padding-bottom: 5mm; font-size: 9pt; } .ficha .ancho { grid-column: 1 / -1; padding-bottom: 10mm; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; } td, th { border: .25mm solid #888; padding: 1.2mm 2mm; text-align: left; font-size: 9pt; } th { background: #eee; } .hueco { width: 34%; }
+.prueba { border: .35mm solid #333; margin: 0 0 4mm; break-inside: avoid; }
+.cab { display: flex; gap: 3mm; align-items: baseline; padding: 1.5mm 3mm; background: #eee; border-bottom: .25mm solid #333; } .cab b { font-size: 12pt; } .cab span { margin-left: auto; font-size: 8pt; text-align: right; }
+.primero { border: .3mm solid #111; padding: 0 1.5mm; font-weight: 600; font-style: normal; margin-right: 2mm; }
+.cuerpo { padding: 2.5mm 3mm; } .programas { display: flex; flex-wrap: wrap; gap: 3mm; margin: 0 0 2.5mm; } .programas > div { flex: 1 1 52mm; }
+pre { font: 8.2pt/1.35 Consolas, monospace; margin: .5mm 0 0; padding: 1.5mm 2mm; border: .25mm solid #aaa; white-space: pre-wrap; } .nombre { font-size: 8pt; overflow-wrap: anywhere; }
+.casillas { display: flex; flex-wrap: wrap; gap: 1.5mm 6mm; margin: 1.5mm 0 2mm; } .casillas span::before { content: ""; display: inline-block; width: 3.2mm; height: 3.2mm; border: .3mm solid #111; margin-right: 1.5mm; vertical-align: -.4mm; }
+.ahora { font-size: 8.8pt; color: #333; } .peligro { border: .5mm solid #111; padding: 1.5mm 2mm; font-weight: 600; } .notas { border-bottom: .25mm solid #888; height: 7mm; font-size: 8.5pt; color: #444; }
+.expr { columns: 2; column-gap: 5mm; margin: 2mm 0; } .expr div { display: flex; gap: 2mm; font: 8.4pt Consolas, monospace; padding-top: 2mm; break-inside: avoid; white-space: nowrap; } .expr i { flex: 1; border-bottom: .25mm solid #888; }
+@media print { body { padding: 0; max-width: none; } .cab, th { print-color-adjust: exact; } }</style></head><body><h1>Hoja de pruebas en máquina</h1>
+<p>Estas pruebas resuelven los puntos que los manuales no dejan claros (las dudas D-NNN de <code>docs/DUDAS.md</code>). No hace falta hacerlas todas ni en un solo día: cada una es independiente, y las marcadas «Primero» son las que más afectan a lo que ven los alumnos.</p>
+<h2>Antes de empezar</h2>
+<ol><li><b>Todo en simulación gráfica, sin mover los ejes.</b> Los programas contienen fallos a propósito y cotas que no son de ninguna pieza: no los ejecutes mecanizando. Las excepciones son T2, T4 y las de macros, y cada una lo explica.</li>
+<li>En las Haas, el modo gráfico se abre con [GRÁFICOS] y se ejecuta con [INICIO DE CICLO]; la máquina no se mueve. El manual avisa de que no simula todas las funciones: si algo no se ve, anótalo así.</li>
+<li>En las Fagor, usa la simulación en recorrido teórico, salvo que la prueba pida otra.</li>
+<li>Haz una foto de la pantalla con el recorrido: vale más que una descripción. Pon en el nombre el número de la prueba.</li>
+<li>Si sale un error, anota el número y el texto exacto.</li>
+<li>Si una prueba pide cambiar un ajuste, anota antes su valor y devuélvelo al terminar.</li>
+<li>No pruebes códigos M que no conozcas: pueden accionar algo de la máquina. Por eso esa parte de D-057 no tiene prueba.</li></ol>
+<h2>Cómo se rellena</h2>
+<p>Marca la casilla o escribe el valor. «La herramienta, hoy» dice lo que hace el programa mientras la duda sigue abierta: si la máquina hace lo mismo, basta con escribir «igual». Los programas están en <code>docs/hoja-de-pruebas/programas</code>, en una carpeta por máquina, para no copiarlos a mano. Si los copias, ten en cuenta que un bloque largo puede ocupar dos líneas en el papel.</p>
+<p>Cuando la tengas, pásame las fotos de las hojas y de las pantallas, aunque falten pruebas.</p>
+<table><tr><th>Máquina</th><th>Pruebas</th><th>Primero</th></tr><tr><td>Torno Alecop Eclipse (Fagor 8055T)</td><td>16</td><td>la lectura de parámetros, T1, T2 y T5</td></tr><tr><td>Fresadora Alecop Odisea (Fagor 8055M)</td><td>11</td><td>la lectura de parámetros y M1</td></tr><tr><td>Torno Haas TL-1 (Haas NGC)</td><td>6</td><td>la lectura de ajustes, L2 y L3</td></tr><tr><td>Fresadora Haas TM-1P (Haas NGC)</td><td>6</td><td>la lectura de ajustes, F2 y F6</td></tr><tr><td>Macros de Haas (en una de las dos Haas)</td><td>4</td><td>X3 y X4</td></tr></table><section class="maquina"><h2>Torno Alecop Eclipse</h2><p class="sub">Fagor 8055T. Si tienes poco tiempo, haz primero la lectura de parámetros, T1, T2 y T5.</p><div class="ficha"><div>Fecha</div><div>Versión de software del control</div><div>Recorridos de los ejes</div><div>Revoluciones máximas</div><div class="ancho">Códigos G activos en pantalla recién encendida, antes de tocar nada</div></div>
+<h3>Parámetros máquina: solo se leen, no se cambia nada</h3><table><tr><th>Nombre</th><th>Qué fija</th><th class="hueco">Valor leído</th></tr><tr><td>INCHES (general)</td><td>unidades al encender</td><td></td></tr><tr><td>ISYSTEM (general)</td><td>cotas absolutas o incrementales</td><td></td></tr><tr><td>IFEED (general)</td><td>avance por minuto o por vuelta</td><td></td></tr><tr><td>IMOVE (general)</td><td>G00 o G01 al encender</td><td></td></tr><tr><td>DFORMAT (eje X)</td><td>radios o diámetros</td><td></td></tr></table><section class="prueba"><div class="cab"><b>T1</b><h3>Movimiento sin G00 ni G01</h3><span><em class="primero">Primero</em>D-008, D-027</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">T1-sin-g00-ni-g01.nc</span><pre>G71 G90
+X20 Z5
+M30</pre></div></div>
+<p>Haz un RESET, simula el programa y mira el bloque X20 Z5.</p>
+<div class="casillas"><span>Va en rápido</span><span>Va con avance</span><span>Da error</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> no dibuja el movimiento y avisa.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>T2</b><h3>M03 sin haber programado S</h3><span><em class="primero">Primero</em>D-026</span></div><div class="cuerpo">
+<p class="peligro">Es la única prueba que puede hacer girar el cabezal. Sin pieza, sin llave en el plato, puerta cerrada y la mano en la parada de emergencia.</p>
+<p>Tras un RESET, ejecuta en MDI «G97» y después «M03». Anota las rpm de la pantalla.</p>
+<div class="casillas"><span>No gira</span><span>Gira a ______ rpm</span><span>Da error</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> avisa y no supone ninguna velocidad.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>T3</b><h3>GOTO al final de una repetición RPT</h3><span>D-028</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">T3-rpt-goto.nc</span><pre>G71 G90
+G00 X50 Z50
+N5 (RPT N10, N20) N3
+M30
+N10 G00 X10
+N20 (GOTO N40)
+N30 X20
+N40 M30</pre></div></div>
+<p>Simula en bloque a bloque y cuenta cuántas veces pasa por N10.</p>
+<div class="casillas"><span>1 vez y sigue en N40</span><span>3 veces</span><span>Da error</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> pasa 1 vez por N10 y sigue en N40.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>T4</b><h3>Operaciones con parámetros</h3><span>D-001, D-002, D-003, D-004, D-005, D-006, D-007</span></div><div class="cuerpo">
+
+<p>No mueve ejes. Ejecuta cada línea por separado (un error detiene las demás) y mira P100 en la tabla de parámetros globales. Antes, comprueba que P100 no lo usa otro programa. Anota el valor o el número de error.</p><div class="expr"><div>(P100 = (3 EQ 3))<i></i></div><div>(P100 = (3 EQ 4))<i></i></div><div>(P100 = -7 MOD 4)<i></i></div><div>(P100 = 7 MOD -4)<i></i></div><div>(P100 = -8 EXP 0.5)<i></i></div><div>(P100 = NOT 1)<i></i></div><div>(P100 = NOT 0)<i></i></div><div>(P100 = $FFFFFFFF AND $FFFFFFFE)<i></i></div><div>(P100 = TAN 90)<i></i></div><div>(P100 = ASIN 2)<i></i></div><div>(P100 = ACOS 2)<i></i></div><div>(P100 = ARG(0,0))<i></i></div><div>(P100 = LOG 0)<i></i></div><div>(P100 = LOG -1)<i></i></div><div>(P100 = SQRT -1)<i></i></div><div>(P100 = ROUND 2.5)<i></i></div><div>(P100 = ROUND -2.5)<i></i></div><div>(P100 = FIX -5.4)<i></i></div><div>(P100 = FUP -5.4)<i></i></div><div>(P100 = BCD -1)<i></i></div><div>(P100 = BCD 12.5)<i></i></div><div>(P100 = BIN 171)<i></i></div><div>(P100 = BIN $AB)<i></i></div><div>(P100 = EXP 1)<i></i></div><div>(P100 = LN 2)<i></i></div></div>
+
+<p class="ahora"><b>La herramienta, hoy:</b> no calcula ninguna de estas y lo avisa, salvo el AND.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>T5</b><h3>G81: distancia D y orden de las pasadas finales</h3><span><em class="primero">Primero</em>D-014, D-018</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">T5-g81.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X92 Z60
+G81 X20 Z50 Q60 R20 C4 D5 L1 M1 F0.2 H0.1
+G00 X120 Z80
+M30</pre></div></div>
+<p>a) En la primera retirada a 45°, ¿cuánto sube la cota X en pantalla? b) ¿Qué pasada final va primero, la de desbaste (F0.2) o la de acabado (H0.1)?</p>
+<div class="casillas"><span>a) X sube 10 (D en radios)</span><span>a) X sube 5 (D en diámetros)</span><span>b) Primero F</span><span>b) Primero H</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> X sube 10 (de 84,222 a 94,222) y primero va la de F.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>T6</b><h3>G81 con C, L o D negativos</h3><span>D-015</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> T6a-g81-c-negativa.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X92 Z60
+G81 X20 Z50 Q60 R20 C-2 D1
+G00 X120 Z80
+M30</pre></div><div><span class="nombre"><b>b)</b> T6b-g81-l-negativa.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X92 Z60
+G81 X20 Z50 Q60 R20 C4 D1 L-1
+G00 X120 Z80
+M30</pre></div><div><span class="nombre"><b>c)</b> T6c-g81-d-negativa.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X92 Z60
+G81 X20 Z50 Q60 R20 C4 D-1
+G00 X120 Z80
+M30</pre></div></div>
+<p>Anota en cada uno si da error (y su número) o qué dibuja.</p>
+<div class="casillas"><span>a) C-2: ____________</span><span>b) L-1: ____________</span><span>c) D-1: ____________</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> no dibuja ninguno de los tres y avisa.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>T7</b><h3>G81 interior y hacia Z positivo</h3><span>D-013</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> T7a-g81-interior.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X20 Z60
+G81 X80 Z50 Q40 R20 C2 D1
+G00 Z80
+M30</pre></div><div><span class="nombre"><b>b)</b> T7b-g81-hacia-z-mas.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X92 Z10
+G81 X20 Z20 Q60 R50 C4 D1
+G00 X120 Z80
+M30</pre></div></div>
+<p>a) ¿Lo acepta? ¿Las pasadas van de X pequeña a X grande? b) ¿Lo acepta? ¿Hacia dónde corta?</p>
+<div class="casillas"><span>a) Error</span><span>a) Pasadas hacia X mayor</span><span>b) Error</span><span>b) Corta hacia Z mayor</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> a) pasadas de X24 a X80; b) pasadas de X84 a X20, cortando hacia Z mayor.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>T8</b><h3>G84: demasías y semicírculo</h3><span>D-016</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> T8a-g84-demasias.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X62 Z50
+G84 X0 Z40 Q40 R20 C4 D1 L0.5 M2 H0.1 I0 K-20
+G00 X120 Z80
+M30</pre></div><div><span class="nombre"><b>b)</b> T8b-g84-semicirculo.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X62 Z50
+G84 X0 Z40 Q0 R0 C4 D1 I0 K-20
+G00 X120 Z80
+M30</pre></div></div>
+<p>a) Última pasada de desbaste junto al eje: anota su X y la Z donde acaba. b) ¿Dibuja el semicírculo o da error? Si lo dibuja, ¿hacia qué lado?</p>
+<div class="casillas"><span>a) X ______ Z ______</span><span>b) Error</span><span>b) Arco hacia X mayor</span><span>b) Arco hacia X menor</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> a) X1 Z42; b) no lo dibuja y avisa.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>T9</b><h3>G83: último paso, H y C</h3><span>D-017</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> T9a-g83-ultimo-paso.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X0 Z10
+G83 X0 Z0 I20 B8 D2
+G00 X120 Z80
+M30</pre></div><div><span class="nombre"><b>b)</b> T9b-g83-retroceso.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X0 Z10
+G83 X0 Z0 I16 B8 D2 H12 C13
+G00 X120 Z80
+M30</pre></div></div>
+<p>a) ¿A qué Z llega el tercer paso? b) Tras el primer paso, ¿a qué Z retrocede y a qué Z va después en rápido?</p>
+<div class="casillas"><span>a) Z-20</span><span>a) Z-24</span><span>b) Retrocede a Z ______</span><span>b) Va a Z ______</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> a) Z-20; b) retrocede a Z4 y va a Z5.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>T10</b><h3>G88: anchura de la cuchilla y D</h3><span>D-009, D-021</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> T10a-g88-con-d.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X50 Z30
+G88 X30 Z0 Q20 R20 C2 D2 K10
+G00 X120 Z80
+M30</pre></div><div><span class="nombre"><b>b)</b> T10b-g88-sin-d.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X50 Z30
+G88 X30 Z0 Q20 R20 C2 K10
+G00 X120 Z80
+M30</pre></div></div>
+<p>Usa la simulación con funciones G y un corrector T1 D1 de ranurar con la anchura (NOSEW) rellena. a) Anota la Z de la primera y de la última penetración. b) ¿Lo acepta sin D?</p>
+<div class="casillas"><span>Anchura: ______ mm</span><span>a) Primera Z ______</span><span>a) Última Z ______</span><span>b) Error</span><span>b) Lo acepta</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> a) de Z0 a Z20, sin contar la anchura; b) avisa de que falta D.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>T11</b><h3>G87: ángulo A</h3><span>D-010, D-019</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> T11a-g87-a0.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X100 Z10
+G87 X80 Z0 Q20 R0 I2 B-0.5 D2 L0.1 C2 A0
+G00 X120 Z80
+M30</pre></div><div><span class="nombre"><b>b)</b> T11b-g87-a30.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X100 Z10
+G87 X80 Z0 Q20 R0 I2 B-0.5 D2 L0.1 C2 A30
+G00 X120 Z80
+M30</pre></div></div>
+<p>Compara los dos. Con A30, anota la X a la que empieza a roscar cada pasada.</p>
+<div class="casillas"><span>Las pasadas se desplazan en X</span><span>Se desplazan en Z</span><span>X: ______ ______ ______ ______ ______</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> a) siempre X80; b) X81,732, 81,155, 80,577, 80,115 y 80.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>T12</b><h3>G86: ángulo A y salida J</h3><span>D-019, D-020</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> T12a-g86-a30.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X50 Z10
+G86 X40 Z0 Q40 R-30 I2 B-0.5 D2 L0.1 C2 A30
+G00 X120 Z80
+M30</pre></div><div><span class="nombre"><b>b)</b> T12b-g86-a-30.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X50 Z10
+G86 X40 Z0 Q40 R-30 I2 B-0.5 D2 L0.1 C2 A-30
+G00 X120 Z80
+M30</pre></div><div><span class="nombre"><b>c)</b> T12c-g86-salida-j5.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X50 Z10
+G86 X40 Z0 Q40 R-30 I2 B-0.5 D2 L0.1 C2 J5 A0
+G00 X120 Z80
+M30</pre></div></div>
+<p>a) y b) Anota la Z a la que empieza a roscar cada pasada. c) ¿Cómo es la salida desde Z-25?</p>
+<div class="casillas"><span>a) Z: _____ _____ _____ _____ _____</span><span>b) Z: _____ _____ _____ _____ _____</span><span>c) Recta inclinada hasta X40 Z-30</span><span>c) Otra: ____________</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> a) 0,866, 0,577, 0,289, 0,058 y 0; b) 0,866, -0,577, 0,289, -0,058 y 0; c) recta hasta X40 Z-30.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>T13</b><h3>G68: demasías y perfil dentro del programa</h3><span>D-022</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> T13a-g68-perfil-tras-m30.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X70 Z10
+G68 X20 Z0 C3 D1 L1 M3 S10 E20
+G00 X120 Z80
+M30
+N10 G01 X20 Z-10
+X40 Z-20
+Z-35
+N20 X60</pre></div><div><span class="nombre"><b>b)</b> T13b-g68-perfil-en-medio.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X70 Z10
+G68 X20 Z0 C3 D1 S10 E20
+N10 G01 X20 Z-10
+X40 Z-20
+Z-35
+N20 X60
+G00 X120 Z80
+M30</pre></div><div><span class="nombre"><b>c)</b> T13c-g68-l-negativa.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X70 Z10
+G68 X20 Z0 C3 D1 L-1 S10 E20
+G00 X120 Z80
+M30
+N10 G01 X20 Z-10
+X40 Z-20
+Z-35
+N20 X60</pre></div></div>
+<p>a) ¿En qué Z acaba la pasada de X40? b) Al terminar el ciclo, ¿recorre otra vez N10-N20 como movimientos? c) ¿Error o dibujo?</p>
+<div class="casillas"><span>a) Z ______</span><span>b) Los recorre</span><span>b) Los salta</span><span>c) Error</span><span>c) Lo dibuja</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> a) Z-16; b) los recorre y avisa; c) lo dibuja como L1 y avisa.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>T14</b><h3>G68 con uno y con dos canales</h3><span>D-023</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">T14-g68-canal.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X100 Z60
+G68 X0 Z50 C5 D1 L0 S10 E20
+G00 X120 Z80
+M30
+N10 G01 X36 Z40
+Z30
+X10 Z25
+Z15
+N20 X80 Z10</pre></div><div><span class="nombre"><b>b)</b> T14b-g68-dos-canales.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X100 Z60
+G68 X0 Z50 C5 D1 L0 S10 E20
+G00 X120 Z80
+M30
+N10 G01 X36 Z46
+Z42
+X10 Z38
+Z34
+X46 Z30
+Z26
+X20 Z22
+Z16
+N20 X80 Z10</pre></div></div>
+<p>a) En el primero, ¿por dónde entra la herramienta al canal y por dónde sale? b) En el segundo, ¿qué canal hace primero?</p>
+<div class="casillas"><span>a) Entra: ____________</span><span>a) Sale: ____________</span><span>b) Primero el de Z mayor</span><span>b) Primero el de Z menor</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> entra y sale por la pasada que el canal dejó cortada; primero el de Z mayor.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>T15</b><h3>G66: reparto de las pasadas</h3><span>D-024</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> T15a-g66.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X90 Z65
+G66 X20 Z50 I6 C2 A0 L1 S10 E20
+G00 X120 Z80
+M30
+N10 G01 X20 Z40
+X40 Z30
+Z15
+N20 X60 Z0</pre></div><div><span class="nombre"><b>b)</b> T15b-g66-con-m.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X90 Z65
+G66 X20 Z50 I6 C2 A0 L1 M1 S10 E20
+G00 X120 Z80
+M30
+N10 G01 X20 Z40
+X40 Z30
+Z15
+N20 X60 Z0</pre></div><div><span class="nombre"><b>c)</b> T15c-g66-sin-a.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X90 Z65
+G66 X20 Z50 I6 C2 L1 S10 E20
+G00 X120 Z80
+M30
+N10 G01 X20 Z40
+X40 Z30
+Z15
+N20 X60 Z0</pre></div></div>
+<p>a) Cuenta las pasadas y anota la X de arranque de cada una. b) ¿Cambia algo con M1? c) ¿Cambia algo sin A?</p>
+<div class="casillas"><span>a) Pasadas: ____  X: ____ ____ ____ ____</span><span>b) ____________</span><span>c) ____________</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> a) 3 pasadas, desde X28, X24 y X22; b) no lo dibuja; c) igual que a).</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>T16</b><h3>G41 dentro del perfil de un G68</h3><span>D-025</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">T16-g68-con-g41.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+T1 D1
+G00 X70 Z10
+G68 X20 Z0 C3 D1 S10 E20
+G00 X120 Z80
+M30
+N10 G01 X20 Z-10
+G41 X40 Z-20
+Z-35
+N20 X60</pre></div></div>
+<p>Usa la simulación con funciones G. ¿Da error o ignora el G41?</p>
+<div class="casillas"><span>Error n.º ______</span><span>Lo ignora</span><span>Compensa el radio</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> lo ignora y avisa.</p><div class="notas">Notas:</div></div></section></section><section class="maquina"><h2>Fresadora Alecop Odisea</h2><p class="sub">Fagor 8055M. Si tienes poco tiempo, haz primero la lectura de parámetros y M1.</p><div class="ficha"><div>Fecha</div><div>Versión de software del control</div><div>Recorridos de los ejes</div><div>Revoluciones máximas</div><div class="ancho">Códigos G activos en pantalla recién encendida, antes de tocar nada</div></div>
+<h3>Parámetros máquina: solo se leen, no se cambia nada</h3><table><tr><th>Nombre</th><th>Qué fija</th><th class="hueco">Valor leído</th></tr><tr><td>IPLANE</td><td>plano al encender</td><td></td></tr><tr><td>INCHES</td><td>unidades</td><td></td></tr><tr><td>ISYSTEM</td><td>absolutas o incrementales</td><td></td></tr><tr><td>IFEED</td><td>tipo de avance</td><td></td></tr><tr><td>IMOVE</td><td>G00 o G01 al encender</td><td></td></tr><tr><td>ICORNER</td><td>esquina al encender</td><td></td></tr><tr><td>ILCOMP</td><td>compensación de longitud al encender</td><td></td></tr><tr><td>INPOSW1 (eje Z)</td><td>aproximación en G83</td><td></td></tr><tr><td>INPOSW2 (eje Z)</td><td>aproximación en G83</td><td></td></tr><tr><td>SREVM05</td><td>inversión del giro en G84</td><td></td></tr><tr><td>STOPTAP</td><td>paradas en G84</td><td></td></tr></table><section class="prueba"><div class="cab"><b>M1</b><h3>Movimiento sin G00 ni G01</h3><span><em class="primero">Primero</em>D-008, D-029</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">M1-sin-g00-ni-g01.nc</span><pre>G17 G71 G90
+X20 Y5
+M30</pre></div></div>
+<p>Haz un RESET, simula el programa y mira el bloque X20 Y5.</p>
+<div class="casillas"><span>Va en rápido</span><span>Va con avance</span><span>Da error</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> no dibuja el movimiento y avisa.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>M2</b><h3>G81 sin profundidad I</h3><span>D-034</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">M2-g81-sin-i.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+T1 D1
+G43
+G00 X0 Y0 Z50
+G81 G99 X10 Y10 Z2
+G80
+M30</pre></div></div>
+<p>¿Da error?</p>
+<div class="casillas"><span>Error n.º ______</span><span>Lo acepta; llega a Z ______</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> dice que falta I y no dibuja el ciclo.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>M3</b><h3>Con el ciclo activo: solo Z, o solo G98</h3><span>D-032</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">M3-solo-z-solo-g98.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+T1 D1
+G43
+G00 X0 Y0 Z50
+G81 G99 X10 Y10 Z2 I-5
+Z10
+G98
+G80
+M30</pre></div></div>
+<p>Simula en bloque a bloque. ¿Taladra otra vez en «Z10»? ¿Y en «G98»?</p>
+<div class="casillas"><span>Z10 taladra</span><span>Z10 no taladra</span><span>G98 taladra</span><span>G98 no taladra</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> con Z10 taladra otra vez y avisa; con G98 no taladra.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>M4</b><h3>G79 sin ciclo y G79 con otra función</h3><span>D-036, D-039</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> M4a-g79-sin-ciclo.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+T1 D1
+G43
+G00 X0 Y0 Z50
+G80
+G79 Z52
+G00 X20
+M30</pre></div><div><span class="nombre"><b>b)</b> M4b-g79-con-g98.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+T1 D1
+G43
+G00 X0 Y0 Z50
+G81 G99 X10 Y10 Z2 I-5
+G79 G98 Z5
+X20
+G80
+M30</pre></div></div>
+<p>a) ¿Da error «G79 Z52»? b) ¿Da error «G79 G98 Z5»? Si no, ¿a qué Z vuelve en X20?</p>
+<div class="casillas"><span>a) Error</span><span>a) No hace nada</span><span>b) Error</span><span>b) Vuelve a Z ______</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> a) no hace nada; b) aplica los dos y vuelve a Z50.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>M5</b><h3>Profundidad por encima de la referencia</h3><span>D-041</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">M5-referencia-bajo-fondo.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+T1 D1
+G43
+G00 X0 Y0 Z50
+G00 Z10
+G81 G99 X10 Y10 Z2 I5
+G80
+M30</pre></div></div>
+<p>¿Da error o hace el recorrido de Z2 a Z5?</p>
+<div class="casillas"><span>Error n.º ______</span><span>Va de Z2 a Z5</span><span>Otro: ____________</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> lo dibuja de Z2 a Z5 y avisa.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>M6</b><h3>G83: aproximación entre pasos</h3><span>D-030</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">M6-g83.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+T1 D1
+G43
+G00 X0 Y0 Z50
+G83 G99 X50 Y50 Z2 I-5 J3
+G80
+M30</pre></div></div>
+<p>Simula en bloque a bloque y anota hasta qué Z baja en rápido antes del 2.º y del 3.er paso.</p>
+<div class="casillas"><span>2.º paso: Z ______</span><span>3.er paso: Z ______</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> Z-2 y Z-7 (1 mm antes del fondo anterior).</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>M7</b><h3>G69: pasos menores que L</h3><span>D-031</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">M7-g69-paso-minimo.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+T1 D1
+G43
+G00 X0 Y0 Z50
+G69 G99 X10 Y10 Z2 I-30 B8 R0.5 L3
+G80
+M30</pre></div></div>
+<p>Anota la Z de cada paso.</p>
+<div class="casillas"><span>Error n.º ______</span><span>Z: ____ ____ ____ ____ ____ ____ ____ ____ ____</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> Z-6, -10, -13, -16, -19, -22, -25, -28 y -30.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>M8</b><h3>G69 del manual (pág. 156)</h3><span>D-037</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">M8-g69-manual-pag156.nc</span><pre>T1 M6
+G0 G90 X0 Y0 Z0
+G69 G98 G91 X100 Y25 Z-98 I-52 B12 C2 D2 H5 J2 K150 L3 R0.8 F100 S500 M8
+G80
+G90 X0 Y0
+M30</pre></div></div>
+<p>Anota la Z de cada profundización y cuánto retrocede entre ellas.</p>
+<div class="casillas"><span>Z: ____ ____ ____ ____ ____ ____ ____ ____ ____</span><span>Retrocesos: ____________</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> Z-112, -121,6, -129,28, -135,424, -140,339, -144,271, -147,417, -150,417 y -152; retrocede 5 mm y, cada 2 pasos, hasta Z-98.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>M9</b><h3>G84: sin R y con desalojo</h3><span>D-035, D-038</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> M9a-g84-sin-r.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+T1 D1
+G43
+G00 X0 Y0 Z50
+G84 G99 X10 Y10 Z5 I-10 K50 F300 S300
+G80
+M30</pre></div><div><span class="nombre"><b>b)</b> M9b-g84-desalojo.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+T1 D1
+G43
+G00 X0 Y0 Z50
+G84 G99 X10 Y10 Z5 I-8 R1 B4 H1 F300 S300
+G80
+M30</pre></div></div>
+<p>a) ¿Roscado normal o rígido? b) Anota las Z de cada pasada y cómo vuelve tras retroceder.</p>
+<div class="casillas"><span>a) Normal</span><span>a) Rígido</span><span>a) Error</span><span>b) Z: ____ ____ ____ ____ ____ ____</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> a) normal; b) Z1, sube a Z2, vuelve a Z1 y sigue hasta Z-3, y así hasta Z-8, todo en avance.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>M10</b><h3>G86 en el plano G18</h3><span>D-033</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">M10-g86-en-g18.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+T1 D1
+G43
+G00 X0 Y0 Z50
+G18
+G86 G99 X10 Z10 Y2 I-5 Q90 D1 E1
+G80
+M30</pre></div></div>
+<p>¿En qué ejes se separa la cuchilla al llegar al fondo (D1, E1)?</p>
+<div class="casillas"><span>En X y Z</span><span>En X e Y</span><span>Error n.º ______</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> no dibuja la separación y avisa.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>M11</b><h3>GOTO al final de una repetición RPT</h3><span>D-028</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">M11-rpt-goto.nc</span><pre>G71 G90
+G00 X50 Y0 Z50
+N5 (RPT N10, N20) N3
+M30
+N10 G00 X10
+N20 (GOTO N40)
+N30 X20
+N40 M30</pre></div></div>
+<p>Simula en bloque a bloque y cuenta cuántas veces pasa por N10.</p>
+<div class="casillas"><span>1 vez y sigue en N40</span><span>3 veces</span><span>Da error</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> pasa 1 vez por N10 y sigue en N40.</p><div class="notas">Notas:</div></div></section></section><section class="maquina"><h2>Torno Haas TL-1</h2><p class="sub">Haas NGC. Si tienes poco tiempo, haz primero la lectura de ajustes, L2 y L3.</p><div class="ficha"><div>Fecha</div><div>Versión de software del control</div><div>Recorridos de los ejes</div><div>Revoluciones máximas</div><div class="ancho">Códigos G activos en pantalla recién encendida, antes de tocar nada</div></div>
+<h3>Ajustes: anota el valor antes de tocar nada</h3><table><tr><th>Nombre</th><th>Qué fija</th><th class="hueco">Valor leído</th></tr><tr><td>Ajuste 9</td><td>pulgadas o milímetros</td><td></td></tr><tr><td>Ajuste 33</td><td>Fanuc o Haas</td><td></td></tr><tr><td>Ajuste 285</td><td>X en diámetros o radios</td><td></td></tr><tr><td>Ajuste 286</td><td>profundidad de pasada sin D</td><td></td></tr><tr><td>Ajuste 287</td><td>retirada en G71 y G72</td><td></td></tr></table><section class="prueba"><div class="cab"><b>L2</b><h3>G71 y G70: retirada y bloques P a Q</h3><span><em class="primero">Primero</em>D-054, D-055</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">L2-g71-g70.nc</span><pre>%
+O79102
+T101
+G00 G18 G21 G40 G80 G99
+G50 S1000
+G97 S500 M03
+G00 G54 X32. Z2.
+G71 P10 Q20 D1.5 U0.3 W0.1 F0.25
+N10 G00 X14.
+G01 Z-10. F0.1
+X22.
+G03 X26. Z-12. R2.
+G01 Z-35.
+N20 X30.
+G70 P10 Q20
+G00 X100. Z50.
+M30
+%</pre></div></div>
+<p>a) En cada retirada a 45°, ¿cuánto sube X? b) Entre el G71 y el G70, ¿recorre el perfil N10-N20? c) Repítelo con otro valor del ajuste 287 y anota si cambia a).</p>
+<div class="casillas"><span>a) X sube ______</span><span>b) No lo recorre</span><span>b) Sí lo recorre</span><span>c) Cambia a ______</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> X sube 3 (la D de 1,5 en radio) y no recorre el perfil entre los dos ciclos.</p><p><b>Al terminar, devuelve a su valor: ajuste 287.</b></p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>L3</b><h3>G71 sin D y G71 en dos bloques</h3><span><em class="primero">Primero</em>D-045</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> L3a-g71-sin-d.nc</span><pre>%
+O79103
+T101
+G00 G18 G21 G40 G80 G99
+G50 S1000
+G97 S500 M03
+G00 G54 X32. Z2.
+G71 P10 Q20 U0.3 W0.1 F0.25
+N10 G00 X14.
+G01 Z-10. F0.1
+N20 X30.
+G00 X100. Z50.
+M30
+%</pre></div><div><span class="nombre"><b>b)</b> L3b-g71-dos-bloques.nc</span><pre>%
+O79104
+T101
+G00 G18 G21 G40 G80 G99
+G50 S1000
+G97 S500 M03
+G00 G54 X32. Z2.
+G71 U1. R0.5
+G71 P10 Q20 U0.2 W0.1 F0.2
+N10 G00 X14.
+G01 Z-10. F0.1
+N20 X30.
+G00 X100. Z50.
+M30
+%</pre></div></div>
+<p>a) ¿Qué profundidad de pasada usa? Compárala con el ajuste 286. b) ¿Acepta «G71 U1. R0.5»? ¿Con qué pasada?</p>
+<div class="casillas"><span>a) Pasada: ______</span><span>b) Alarma n.º ______</span><span>b) Lo acepta; pasada: ______</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> a) 2,54 mm en radio; b) avisa de que no simula esa forma.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>L4</b><h3>G72: tipo 1 y tipo 2</h3><span>D-046</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> L4a-g72-p-solo-z.nc</span><pre>%
+O79105
+T101
+G00 G18 G21 G40 G80 G99
+G50 S1000
+G97 S500 M03
+G00 G54 X42. Z2.
+G72 P10 Q20 D1.5 U0.3 W0.1 F0.2
+N10 G00 Z-12.
+G01 X30. F0.1
+X20. Z-6.
+N20 Z0.
+G00 X100. Z50.
+M30
+%</pre></div><div><span class="nombre"><b>b)</b> L4b-g72-p-x-z.nc</span><pre>%
+O79106
+T101
+G00 G18 G21 G40 G80 G99
+G50 S1000
+G97 S500 M03
+G00 G54 X42. Z2.
+G72 P10 Q20 D1.5 U0.3 W0.1 F0.2
+N10 G00 X42. Z-12.
+G01 X30. F0.1
+X20. Z-6.
+N20 Z0.
+G00 X100. Z50.
+M30
+%</pre></div></div>
+<p>Simula los dos con el ajuste 33 en Haas y luego en Fanuc. Anota si cambia el recorrido o si da alarma.</p>
+<div class="casillas"><span>a) Haas: ________</span><span>a) Fanuc: ________</span><span>b) Haas: ________</span><span>b) Fanuc: ________</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> a) pasadas hacia X menor cada 1,5 mm en Z; b) no lo dibuja y avisa.</p><p><b>Al terminar, devuelve a su valor: ajuste 33.</b></p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>L5</b><h3>Sentido de G02 y G03, y G71 interior</h3><span>D-047</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> L5a-g02-g03.nc</span><pre>%
+O79107
+T101
+G00 G18 G21 G40 G80 G99
+G50 S1000
+G97 S500 M03
+G00 G54 X20. Z2.
+G01 Z0. F0.1
+G03 X30. Z-5. R5.
+G01 Z-15.
+G02 X40. Z-20. R5.
+G01 X44.
+G00 X100. Z50.
+M30
+%</pre></div><div><span class="nombre"><b>b)</b> L5b-g71-interior.nc</span><pre>%
+O79108
+T101
+G00 G18 G21 G40 G80 G99
+G50 S1000
+G97 S500 M03
+G00 G54 X20. Z2.
+G71 P10 Q20 D1. U-0.3 W0.1 F0.2
+N10 G00 X40.
+G01 Z-10. F0.1
+X30.
+Z-25.
+N20 X20.
+G00 Z50.
+X100.
+M30
+%</pre></div></div>
+<p>a) ¿La primera esquina (G03) queda redondeada hacia fuera y la segunda (G02) hacia dentro? b) Con U-0.3, ¿el desbaste deja material en la pared, por dentro de X40?</p>
+<div class="casillas"><span>a) Sí</span><span>a) Al revés</span><span>b) Sí, llega a X ______</span><span>b) Alarma n.º ______</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> a) sí; b) llega a X39,7.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>L6</b><h3>G71 con I y K, y tipo 2</h3><span>D-054</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> L6a-g71-con-i-k.nc</span><pre>%
+O79109
+T101
+G00 G18 G21 G40 G80 G99
+G50 S1000
+G97 S500 M03
+G00 G54 X32. Z2.
+G71 P10 Q20 D1.5 I0.5 K0.2 U0.3 W0.1 F0.25
+N10 G00 X14.
+G01 Z-10. F0.1
+N20 X30.
+G00 X100. Z50.
+M30
+%</pre></div><div><span class="nombre"><b>b)</b> L6b-g71-tipo-2.nc</span><pre>%
+O79110
+T101
+G00 G18 G21 G40 G80 G99
+G50 S1000
+G97 S500 M03
+G00 G54 X42. Z2.
+G71 P10 Q20 D1.5 U0.3 W0.1 F0.2
+N10 G00 X20. Z2.
+G01 Z-8. F0.1
+X30.
+Z-14.
+X24. Z-20.
+Z-26.
+X30. Z-32.
+N20 X40.
+G00 X100. Z50.
+M30
+%</pre></div></div>
+<p>a) ¿Hace una pasada más, paralela al perfil? ¿A qué distancia? b) En el valle entre Z-14 y Z-32, ¿cómo sigue el perfil y cómo se retira?</p>
+<div class="casillas"><span>a) ____________</span><span>b) ____________</span><span>b) Alarma n.º ______</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> no dibuja ninguno de los dos y avisa.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>L7</b><h3>Programas con fallos</h3><span>D-057</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> L7a-sin-f.nc</span><pre>%
+O79111
+T101
+G00 G18 G21 G40 G80 G99
+G50 S1000
+G97 S500 M03
+G00 G54 X20. Z2.
+G01 Z-10.
+G00 X100. Z50.
+M30
+%</pre></div><div><span class="nombre"><b>b)</b> L7b-coma.nc</span><pre>%
+O79112
+T101
+G00 G18 G21 G40 G80 G99
+G50 S1000
+G97 S500 M03
+G00 G54 X20. Z2.
+G01 X10,5 F0.1
+G00 X100. Z50.
+M30
+%</pre></div><div><span class="nombre"><b>c)</b> L7c-arco-sin-centro.nc</span><pre>%
+O79113
+T101
+G00 G18 G21 G40 G80 G99
+G50 S1000
+G97 S500 M03
+G00 G54 X20. Z0.
+G03 X30. Z-5. F0.1
+G00 X100. Z50.
+M30
+%</pre></div><div><span class="nombre"><b>d)</b> L7d-radio-pequeno.nc</span><pre>%
+O79114
+T101
+G00 G18 G21 G40 G80 G99
+G50 S1000
+G97 S500 M03
+G00 G54 X20. Z0.
+G03 X40. Z-10. R3. F0.1
+G00 X100. Z50.
+M30
+%</pre></div><div><span class="nombre"><b>e)</b> L7e-arco-001.nc</span><pre>%
+O79115
+T101
+G00 G18 G21 G40 G80 G99
+G50 S1000
+G97 S500 M03
+G00 G54 X20. Z0.
+G03 X30.02 Z-5. I0. K-5. F0.1
+G00 X100. Z50.
+M30
+%</pre></div><div><span class="nombre"><b>f)</b> L7f-arco-005.nc</span><pre>%
+O79116
+T101
+G00 G18 G21 G40 G80 G99
+G50 S1000
+G97 S500 M03
+G00 G54 X20. Z0.
+G03 X30.1 Z-5. I0. K-5. F0.1
+G00 X100. Z50.
+M30
+%</pre></div><div><span class="nombre"><b>g)</b> L7g-sin-m30.nc</span><pre>%
+O79117
+T101
+G00 G18 G21 G40 G80 G99
+G50 S1000
+G97 S500 M03
+G00 G54 X20. Z2.
+G00 X100. Z50.
+%</pre></div></div>
+<p>Anota el número de alarma de cada uno, o «lo acepta».</p>
+<div class="casillas"><span>a) sin F ______</span><span>b) coma ______</span><span>c) arco sin centro ______</span><span>d) radio pequeño ______</span><span>e) final a 0,01 ______</span><span>f) final a 0,05 ______</span><span>g) sin M30 ______</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> avisa en todos menos en e).</p><div class="notas">Notas:</div></div></section></section><section class="maquina"><h2>Fresadora Haas TM-1P</h2><p class="sub">Haas NGC. Si tienes poco tiempo, haz primero la lectura de ajustes, F2 y F6.</p><div class="ficha"><div>Fecha</div><div>Versión de software del control</div><div>Recorridos de los ejes</div><div>Revoluciones máximas</div><div class="ancho">Códigos G activos en pantalla recién encendida, antes de tocar nada</div></div>
+<h3>Ajustes: anota el valor antes de tocar nada</h3><table><tr><th>Nombre</th><th>Qué fija</th><th class="hueco">Valor leído</th></tr><tr><td>Ajuste 9</td><td>pulgadas o milímetros</td><td></td></tr><tr><td>Ajuste 22</td><td>retroceso en G73</td><td></td></tr><tr><td>Ajuste 52</td><td>altura sobre R en G83</td><td></td></tr><tr><td>Ajuste 56</td><td>M30 restablece los códigos G</td><td></td></tr></table><section class="prueba"><div class="cab"><b>F2</b><h3>G81 sin R y G82 sin P</h3><span><em class="primero">Primero</em>D-051</span></div><div class="cuerpo">
+<p class="peligro">Nunca con movimiento real: no se sabe a qué altura se aproxima sin R.</p><div class="programas"><div><span class="nombre"><b>a)</b> F2a-g81-sin-r.nc</span><pre>%
+O79202
+T1 M06
+G00 G17 G21 G40 G49 G80 G90 G54
+S1000 M03
+G00 X0 Y0
+G43 H01 Z50.
+G98 G81 X10. Y10. Z-5. F100.
+G80
+M30
+%</pre></div><div><span class="nombre"><b>b)</b> F2b-g82-sin-p.nc</span><pre>%
+O79203
+T1 M06
+G00 G17 G21 G40 G49 G80 G90 G54
+S1000 M03
+G00 X0 Y0
+G43 H01 Z50.
+G98 G82 X10. Y10. Z-5. R2. F100.
+G80
+M30
+%</pre></div></div>
+<p>a) ¿Da alarma? Si no, ¿a qué Z baja en rápido? b) ¿Lo acepta?</p>
+<div class="casillas"><span>a) Alarma n.º ______</span><span>a) Baja en rápido a Z ______</span><span>b) Alarma n.º ______</span><span>b) Lo acepta</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> a) avisa de que falta R y no dibuja el ciclo; b) lo acepta.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>F3</b><h3>Salida de G85, G86 y G89</h3><span>D-052</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> F3a-g85.nc</span><pre>%
+O79204
+T1 M06
+G00 G17 G21 G40 G49 G80 G90 G54
+S1000 M03
+G00 X0 Y0
+G43 H01 Z50.
+G98 G85 X10. Y10. Z-10. R2. F100.
+G80
+M30
+%</pre></div><div><span class="nombre"><b>b)</b> F3b-g86.nc</span><pre>%
+O79205
+T1 M06
+G00 G17 G21 G40 G49 G80 G90 G54
+S1000 M03
+G00 X0 Y0
+G43 H01 Z50.
+G98 G86 X10. Y10. Z-10. R2. F100.
+G80
+M30
+%</pre></div><div><span class="nombre"><b>c)</b> F3c-g89.nc</span><pre>%
+O79206
+T1 M06
+G00 G17 G21 G40 G49 G80 G90 G54
+S1000 M03
+G00 X0 Y0
+G43 H01 Z50.
+G98 G89 X10. Y10. Z-10. R2. P1. F100.
+G80
+M30
+%</pre></div></div>
+<p>Mira si sube del fondo a R con la línea de avance o con la de rápido.</p>
+<div class="casillas"><span>G85: avance</span><span>G85: rápido</span><span>G86: avance</span><span>G86: rápido</span><span>G89: avance</span><span>G89: rápido</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> G85 y G89 en avance; G86 en rápido.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>F4</b><h3>G73 con K y Q</h3><span>D-053</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">F4-g73-k-q.nc</span><pre>%
+O79207
+T1 M06
+G00 G17 G21 G40 G49 G80 G90 G54
+S1000 M03
+G00 X0 Y0
+G43 H01 Z50.
+G98 G73 X10. Y10. Z-10. R2. K3. Q2. F100.
+G80
+M30
+%</pre></div></div>
+<p>¿Cuántos picoteos hace y cuándo vuelve a R?</p>
+<div class="casillas"><span>Picoteos: ______</span><span>Vuelve a R en Z ______</span><span>Alarma n.º ______</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> no lo dibuja y avisa.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>F5</b><h3>Ajustes 22 y 52, G91 y G84 con Q</h3><span>D-056</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> F5a-g83.nc</span><pre>%
+O79208
+T1 M06
+G00 G17 G21 G40 G49 G80 G90 G54
+S1000 M03
+G00 X0 Y0
+G43 H01 Z50.
+G98 G83 X10. Y10. Z-20. R2. Q5. F100.
+G80
+M30
+%</pre></div><div><span class="nombre"><b>b)</b> F5b-g73.nc</span><pre>%
+O79209
+T1 M06
+G00 G17 G21 G40 G49 G80 G90 G54
+S1000 M03
+G00 X0 Y0
+G43 H01 Z50.
+G98 G73 X10. Y10. Z-20. R2. Q5. F100.
+G80
+M30
+%</pre></div><div><span class="nombre"><b>c)</b> F5c-g81-incremental.nc</span><pre>%
+O79210
+T1 M06
+G00 G17 G21 G40 G49 G80 G90 G54
+S1000 M03
+G00 X0 Y0
+G43 H01 Z50.
+G00 Z20.
+G99 G91 G81 X10. Y10. Z-12. R-18. F100.
+G80 G90
+M30
+%</pre></div><div><span class="nombre"><b>d)</b> F5d-g84-con-q.nc</span><pre>%
+O79211
+T1 M06
+G00 G17 G21 G40 G49 G80 G90 G54
+S200 M03
+G00 X0 Y0
+G43 H01 Z50.
+G98 G84 X10. Y10. Z-12. R5. Q4. F200.
+G80
+M30
+%</pre></div></div>
+<p>a) ¿Hasta qué Z sube entre pasos y hasta qué Z vuelve en rápido? Repítelo con otro ajuste 52. b) ¿Cuánto retrocede? Repítelo con otro ajuste 22. c) Desde Z20, ¿a qué Z está R y a qué Z el fondo? d) ¿Picotea cada 4 mm?</p>
+<div class="casillas"><span>a) Sube a Z ______</span><span>a) Vuelve a Z ______</span><span>b) Retrocede ______</span><span>c) R en Z ____ y fondo en Z ____</span><span>d) Picotea</span><span>d) De una vez</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> a) sube a Z2 y vuelve al fondo anterior (ajustes a 0); b) 0; c) R en Z2 y fondo en Z-10; d) de una vez.</p><p><b>Al terminar, devuelve a su valor: ajustes 22 y 52.</b></p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>F6</b><h3>Ciclo sin G98 ni G99</h3><span><em class="primero">Primero</em>D-049</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">F6-g81-sin-g98-g99.nc</span><pre>%
+O79212
+T1 M06
+G00 G17 G21 G40 G49 G80 G90 G54
+S1000 M03
+G00 X0 Y0
+G43 H01 Z50.
+G81 X10. Y10. Z-5. R2. F100.
+X20.
+G80
+M30
+%</pre></div></div>
+<p>Apaga y enciende antes de simular. Tras el primer agujero, ¿a qué Z sube?</p>
+<div class="casillas"><span>Z50 (como G98)</span><span>Z2 (como G99)</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> sube a Z50 y avisa.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>F7</b><h3>Programas con fallos</h3><span>D-057</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> F7a-g43-sin-h.nc</span><pre>%
+O79213
+T1 M06
+G00 G17 G21 G40 G49 G80 G90 G54
+S1000 M03
+G00 X0 Y0
+G43 Z50.
+G01 Z20. F100.
+M30
+%</pre></div><div><span class="nombre"><b>b)</b> F7b-circulo-con-r.nc</span><pre>%
+O79214
+T1 M06
+G00 G17 G21 G40 G49 G80 G90 G54
+S1000 M03
+G00 X0 Y0
+G43 H01 Z50.
+G00 X20. Z20.
+G02 X20. Y0. R20. F100.
+M30
+%</pre></div></div>
+<p>Anota el número de alarma de cada uno, o qué hace.</p>
+<div class="casillas"><span>a) G43 sin H ____________</span><span>b) círculo con R ____________</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> avisa en los dos.</p><div class="notas">Notas:</div></div></section></section><section class="maquina"><h2>Macros de Haas</h2><p class="sub">en una de las dos Haas. Si tienes poco tiempo, haz primero X3 y X4.</p><p>Basta con hacerlas en una de las dos máquinas. Estos programas no mueven ejes ni giran el husillo: solo calculan. El resultado queda en la variable #801 (la pantalla puede llamarla #10801). Anota su valor antes de empezar y comprueba que no la usa otro programa, porque estas pruebas la sobrescriben. Si en modo gráfico no cambia, ejecútalos en modo memoria.</p><section class="prueba"><div class="cab"><b>X3</b><h3>Orden de AND y EQ</h3><span><em class="primero">Primero</em>D-058</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> X3a-and-eq-2.nc</span><pre>%
+O79313
+#1=1
+#2=2
+#3=2
+IF [#1 AND #2 EQ #3] GOTO5
+#801=1
+GOTO6
+N5 #801=2
+N6 G04 P1.
+M30
+%</pre></div><div><span class="nombre"><b>b)</b> X3b-and-eq-0.nc</span><pre>%
+O79314
+#1=1
+#2=2
+#3=0
+IF [#1 AND #2 EQ #3] GOTO5
+#801=1
+GOTO6
+N5 #801=2
+N6 G04 P1.
+M30
+%</pre></div></div>
+<p>Mira #801: 1 es que no ha saltado; 2, que sí.</p>
+<div class="casillas"><span>a) #801 = ______</span><span>b) #801 = ______</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> a) 2; b) 1. Otro resultado indica que la máquina lee [#1 AND #2] EQ #3.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>X4</b><h3>Variable sin asignar</h3><span><em class="primero">Primero</em>D-059</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre">X4-sin-asignar.nc</span><pre>%
+O79315
+#801=#5+1
+G04 P1.
+M30
+%</pre></div></div>
+<p>¿Da alarma o suma como si #5 valiera 0?</p>
+<div class="casillas"><span>#801 = 1 (vale 0)</span><span>Alarma n.º ______</span><span>#801 = ______</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> se detiene en ese bloque y avisa.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>X2</b><h3>Cero y variable vacía en un IF</h3><span>D-044</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> X2a-cero-y-vacia.nc</span><pre>%
+O79311
+#801=0
+#9=0
+IF [#9 NE #0] GOTO5
+#801=1
+GOTO6
+N5 #801=2
+N6 G04 P1.
+M30
+%</pre></div><div><span class="nombre"><b>b)</b> X2b-if-vacia.nc</span><pre>%
+O79312
+#801=0
+IF [#9] GOTO5
+#801=1
+GOTO6
+N5 #801=2
+N6 G04 P1.
+M30
+%</pre></div></div>
+<p>Mira #801: 1 es que no ha saltado; 2, que sí.</p>
+<div class="casillas"><span>a) #801 = ______</span><span>b) #801 = ______</span><span>Alarma n.º ______</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> se detiene en el IF y avisa.</p><div class="notas">Notas:</div></div></section>
+<section class="prueba"><div class="cab"><b>X1</b><h3>Funciones en casos límite</h3><span>D-043</span></div><div class="cuerpo">
+<div class="programas"><div><span class="nombre"><b>a)</b> X1a-tan90.nc</span><pre>%
+O79301
+#801=TAN[90]
+M30
+%</pre></div><div><span class="nombre"><b>b)</b> X1b-sqrt-negativo.nc</span><pre>%
+O79302
+#801=SQRT[-4]
+M30
+%</pre></div><div><span class="nombre"><b>c)</b> X1c-round-negativo.nc</span><pre>%
+O79303
+#801=ROUND[-2.5]
+M30
+%</pre></div><div><span class="nombre"><b>d)</b> X1d-atan-negativo.nc</span><pre>%
+O79304
+#801=ATAN[-1]
+M30
+%</pre></div><div><span class="nombre"><b>e)</b> X1e-atan-dos.nc</span><pre>%
+O79305
+#801=ATAN[1]/[1]
+M30
+%</pre></div><div><span class="nombre"><b>f)</b> X1f-mod-negativo.nc</span><pre>%
+O79306
+#801=-7 MOD 4
+M30
+%</pre></div><div><span class="nombre"><b>g)</b> X1g-or-negativo.nc</span><pre>%
+O79307
+#801=-1 OR 2
+M30
+%</pre></div></div>
+<p>Anota #801 o el número de alarma de cada uno.</p>
+<div class="casillas"><span>a) ________</span><span>b) ________</span><span>c) ________</span><span>d) ________</span><span>e) ________</span><span>f) ________</span><span>g) ________</span></div>
+<p class="ahora"><b>La herramienta, hoy:</b> no calcula ninguna y avisa.</p><div class="notas">Notas:</div></div></section></section></body></html>

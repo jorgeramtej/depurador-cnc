@@ -1,0 +1,15 @@
+(SINTETICO)
+(Prueba: G91 con cotas incrementales y vuelta a G90)
+G00 G90 G17 G21 G40 G49 G80 G54
+T1 M06
+S1000 M03
+G00 X20. Y15.
+G43 H01 Z50.
+G00 Z2.
+G01 Z-3. F100.
+G91 X20.
+Y10.
+X-20.
+G90 G00 Z50.
+M05
+M30

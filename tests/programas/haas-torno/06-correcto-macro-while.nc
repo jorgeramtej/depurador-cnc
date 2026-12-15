@@ -1,0 +1,18 @@
+(SINTETICO)
+(Prueba: WHILE con variables: cuatro pasadas de 32 a 22 mm de diametro)
+T101
+G00 G18 G21 G40 G80 G99
+G54
+G97 S800 M03
+G00 X32. Z2.
+#101=30.
+WHILE [#101 GT 22.] DO1
+#101=#101-2.
+G00 X[#101]
+G01 Z-30. F0.2
+G00 X[#101+1.]
+Z2.
+END1
+G00 X100. Z50.
+M05
+M30

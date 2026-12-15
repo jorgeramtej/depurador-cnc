@@ -1,0 +1,5239 @@
+[
+  {
+    "codigo": "G00",
+    "descripcion": "Posicionamiento rápido",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "W",
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 355,
+      "seccion": "7.1 Posicionamiento rápido"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 01). Pág. 462: sin código G de movimiento, un movimiento X Z se hace con G00 (el código predeterminado del grupo). E opcional: velocidad del rápido como porcentaje. U y W son movimiento incremental de X y Z.",
+    "trayectoria": "rapido"
+  },
+  {
+    "codigo": "G01",
+    "descripcion": "Interpolación lineal",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "W",
+        "B",
+        "C",
+        "F",
+        "A",
+        "I",
+        "K",
+        "R"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 356,
+      "seccion": "7.1 Interpolación lineal"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 01). F para el avance; U y W son incrementales. A: ángulo; I y K: chaflán; R: radio de acuerdo (pág. 356).",
+    "trayectoria": "lineal"
+  },
+  {
+    "codigo": "G02",
+    "descripcion": "Interpolación circular en sentido horario",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "W",
+        "I",
+        "J",
+        "K",
+        "R",
+        "F"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 363,
+      "seccion": "7.1 Interpolación circular en sentido horario"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 01). X y Z o U y W: punto final; I y K: distancia del punto de partida al centro (en radio: ejemplo de la pág. 364, U.1376 con I.0688); R: radio, positivo hasta 180º y negativo para más de 180º (pág. 364). Sentido: D-047.",
+    "trayectoria": "arcoHorario"
+  },
+  {
+    "codigo": "G03",
+    "descripcion": "Interpolación circular en sentido antihorario",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "W",
+        "I",
+        "J",
+        "K",
+        "R",
+        "F"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 363,
+      "seccion": "7.1 Interpolación circular en sentido antihorario"
+    },
+    "estado": "verificado",
+    "notas": "Como G02 con sentido antihorario (pág. 363).",
+    "trayectoria": "arcoAntihorario"
+  },
+  {
+    "codigo": "G04",
+    "descripcion": "Temporización (tiempo de espera)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "P"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 365,
+      "seccion": "7.1 Temporización (tiempo de espera)"
+    },
+    "estado": "verificado",
+    "notas": "No modal (grupo 00). P: tiempo de espera (pág. 365)."
+  },
+  {
+    "codigo": "G09",
+    "descripcion": "Parada exacta (no modal)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 366,
+      "seccion": "7.1 Parada exacta (no modal)"
+    },
+    "estado": "verificado",
+    "notas": "No modal (grupo 00): parada exacta al final del bloque (pág. 366)."
+  },
+  {
+    "codigo": "G10",
+    "descripcion": "Programar valores de los desplazamientos (offsets)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "L",
+        "P",
+        "R",
+        "U",
+        "W",
+        "X",
+        "Z",
+        "D",
+        "K",
+        "Q"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 366,
+      "seccion": "7.1 Programar valores de los desplazamientos (offsets)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G12",
+    "descripcion": "Fresado de cajera circular en sentido horario (herramienta motorizada)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 367,
+      "seccion": "7.1 Fresado de cajera circular en sentido horario (herramienta motorizada)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G13",
+    "descripcion": "Fresado de cajera circular en sentido antihorario (herramienta motorizada)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 367,
+      "seccion": "7.1 Fresado de cajera circular en sentido antihorario (herramienta motorizada)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G14",
+    "descripcion": "Intercambio de husillo secundario",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 370,
+      "seccion": "7.1 Intercambio de husillo secundario"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 17. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G15",
+    "descripcion": "Cancelar el intercambio de husillo secundario",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 370,
+      "seccion": "7.1 Cancelar el intercambio de husillo secundario"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 17. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G17",
+    "descripcion": "Selección del plano XY",
+    "grupoModal": "plano",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 371,
+      "seccion": "7.1 Selección del plano XY"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 02). En el torno el plano de trabajo es G18 (XZ); G17 y G19 se usan con herramientas motorizadas (pág. 371)."
+  },
+  {
+    "codigo": "G18",
+    "descripcion": "Selección del plano XZ (ZX)",
+    "grupoModal": "plano",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 371,
+      "seccion": "7.1 Selección del plano XZ (ZX)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 02). G71, G72 y G70 exigen G18 activo (págs. 389, 391 y 393)."
+  },
+  {
+    "codigo": "G19",
+    "descripcion": "Selección del plano YZ",
+    "grupoModal": "plano",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 371,
+      "seccion": "7.1 Selección del plano YZ"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 02) (pág. 371)."
+  },
+  {
+    "codigo": "G20",
+    "descripcion": "Seleccionar pulgadas",
+    "grupoModal": "unidades",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 371,
+      "seccion": "7.1 Seleccionar pulgadas"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 06). El ajuste 9 elige pulgadas o milímetros; G20 da alarma si el ajuste 9 no está en pulgadas (pág. 371). Valor al encender: D-048."
+  },
+  {
+    "codigo": "G21",
+    "descripcion": "Seleccionar milímetros",
+    "grupoModal": "unidades",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 371,
+      "seccion": "7.1 Seleccionar milímetros"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 06). Ver G20 (pág. 371)."
+  },
+  {
+    "codigo": "G28",
+    "descripcion": "Retorno al cero máquina",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "W",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 371,
+      "seccion": "7.1 Retorno al cero máquina"
+    },
+    "estado": "verificado",
+    "notas": "No modal (grupo 00). Sin ejes lleva todos al cero máquina; con ejes pasa antes por esas posiciones (G28 U0 W0 es incremental, pág. 371). No se simula: se desconoce la posición del cero máquina.",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G29",
+    "descripcion": "Retorno desde el punto de referencia de G28",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "W",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 372,
+      "seccion": "7.1 Retorno desde el punto de referencia de G28"
+    },
+    "estado": "verificado",
+    "notas": "No modal (grupo 00): vuelve desde el punto de referencia de G28 (pág. 372). No se simula.",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G31",
+    "descripcion": "Avance hasta señal de salto (palpador)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "F",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 372,
+      "seccion": "7.1 Avance hasta señal de salto (palpador)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G32",
+    "descripcion": "Roscado a paso constante",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Z",
+        "U",
+        "W",
+        "F",
+        "Q"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 373,
+      "seccion": "7.1 Roscado a paso constante"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 01). Roscado a paso constante (pág. 373). No se simula: solo se dibuja el recorrido programado.",
+    "suprimeMovimiento": "soloTrayectoria"
+  },
+  {
+    "codigo": "G40",
+    "descripcion": "Cancelar la compensación de radio de la punta de la herramienta",
+    "grupoModal": "compRadio",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 375,
+      "seccion": "7.1 Cancelar la compensación de radio de la punta de la herramienta"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 07): cancela la compensación de la punta (pág. 375). Solo se guarda en el estado."
+  },
+  {
+    "codigo": "G41",
+    "descripcion": "Compensación de la punta de la herramienta a la izquierda (TNC)",
+    "grupoModal": "compRadio",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 376,
+      "seccion": "7.1 Compensación de la punta de la herramienta a la izquierda (TNC)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 07): compensación de la punta a la izquierda; solo se guarda en el estado, no se compensa la trayectoria (pág. 376)."
+  },
+  {
+    "codigo": "G42",
+    "descripcion": "Compensación de la punta de la herramienta a la derecha (TNC)",
+    "grupoModal": "compRadio",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 376,
+      "seccion": "7.1 Compensación de la punta de la herramienta a la derecha (TNC)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 07): compensación de la punta a la derecha; solo se guarda en el estado (pág. 376)."
+  },
+  {
+    "codigo": "G43",
+    "descripcion": "Compensación de longitud de herramienta (suma)",
+    "grupoModal": "compLongitud",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 376,
+      "seccion": "7.1 Compensación de longitud de herramienta (suma)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 08. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G47",
+    "descripcion": "Grabado de texto",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 377,
+      "seccion": "7.1 Grabado de texto"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G50",
+    "descripcion": "Límite de velocidad del husillo (G50 S) y desplazamiento de coordenadas globales (G50 X Z, FANUC)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "S",
+        "U",
+        "W",
+        "X",
+        "Z"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 383,
+      "seccion": "7.1 Límite de velocidad del husillo (G50 S) y desplazamiento de coordenadas globales (G50 X Z, FANUC)"
+    },
+    "estado": "verificado",
+    "notas": "Dos usos con el mismo código (pág. 383): G50 S limita las rpm del husillo (grupo 00) y G50 X Z U W desplaza las coordenadas globales (FANUC). Con cotas, los ejes quedan con posición incierta. Para cancelar el límite se programa otro G50 con las rpm máximas de la máquina.",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G52",
+    "descripcion": "Sistema de coordenadas local (FANUC)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 384,
+      "seccion": "7.1 Sistema de coordenadas local (FANUC)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G53",
+    "descripcion": "Selección de coordenadas de máquina (no modal)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "W",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 384,
+      "seccion": "7.1 Selección de coordenadas de máquina (no modal)"
+    },
+    "estado": "verificado",
+    "notas": "No modal (grupo 00): coordenadas de máquina (pág. 384). No se simula: se desconoce el cero máquina.",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G54",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 1 (G54 a G59)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 384,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 1 (G54 a G59)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12): sistema de coordenadas de trabajo (pág. 384). El valor del desplazamiento no está en el programa."
+  },
+  {
+    "codigo": "G55",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 2 (G54 a G59)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 384,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 2 (G54 a G59)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12."
+  },
+  {
+    "codigo": "G56",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 3 (G54 a G59)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 384,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 3 (G54 a G59)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12."
+  },
+  {
+    "codigo": "G57",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 4 (G54 a G59)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 384,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 4 (G54 a G59)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12."
+  },
+  {
+    "codigo": "G58",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 5 (G54 a G59)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 384,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 5 (G54 a G59)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12."
+  },
+  {
+    "codigo": "G59",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 6 (G54 a G59)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 384,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 6 (G54 a G59)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12."
+  },
+  {
+    "codigo": "G61",
+    "descripcion": "Parada exacta modal",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 384,
+      "seccion": "7.1 Parada exacta modal"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 15. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G64",
+    "descripcion": "Cancelar la parada exacta G61",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 384,
+      "seccion": "7.1 Cancelar la parada exacta G61"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 15. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G65",
+    "descripcion": "Llamada a macrosubprograma con argumentos",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 385,
+      "seccion": "7.1 Llamada a macrosubprograma con argumentos"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G66",
+    "descripcion": "Llamada modal a macrosubprograma",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 386,
+      "seccion": "7.1 Llamada modal a macrosubprograma"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G67",
+    "descripcion": "Cancelar la llamada modal a macrosubprograma",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 386,
+      "seccion": "7.1 Cancelar la llamada modal a macrosubprograma"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G68",
+    "descripcion": "Rotación de coordenadas",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 388,
+      "seccion": "7.1 Rotación de coordenadas"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 16. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G69",
+    "descripcion": "Cancelar la rotación G68",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 389,
+      "seccion": "7.1 Cancelar la rotación G68"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 16. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G70",
+    "descripcion": "Ciclo de acabado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "P",
+        "Q"
+      ],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 389,
+      "seccion": "7.1 Ciclo de acabado"
+    },
+    "estado": "verificado",
+    "notas": "NO modal: grupo 00 (pág. 389; «los códigos del grupo 00 no son modales», pág. 463). P y Q obligatorias: bloques inicial y final; exige G18; F, S y T de los bloques P a Q valen; al acabar vuelve en G00 a la posición guardada y sigue con el bloque posterior a G70 (pág. 390). Parámetros en ciclos.json."
+  },
+  {
+    "codigo": "G71",
+    "descripcion": "Ciclo de desbaste exterior e interior (OD/ID)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "P",
+        "Q"
+      ],
+      "opcionales": [
+        "D",
+        "F",
+        "I",
+        "K",
+        "S",
+        "T",
+        "U",
+        "W"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 391,
+      "seccion": "7.1 Ciclo de desbaste exterior e interior (OD/ID)"
+    },
+    "estado": "verificado",
+    "notas": "NO modal: grupo 00 (pág. 391; págs. 462-463). Desbaste exterior o interior; P y Q obligatorias; exige G18. Parámetros y reglas en ciclos.json (págs. 391-393). Notación de dos bloques: D-045."
+  },
+  {
+    "codigo": "G72",
+    "descripcion": "Ciclo de desbaste en la cara frontal",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "P",
+        "Q"
+      ],
+      "opcionales": [
+        "D",
+        "F",
+        "I",
+        "K",
+        "S",
+        "T",
+        "U",
+        "W",
+        "R"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 393,
+      "seccion": "7.1 Ciclo de desbaste en la cara frontal"
+    },
+    "estado": "verificado",
+    "notas": "NO modal: grupo 00 (pág. 393; págs. 462-463). Desbaste en la cara frontal; P y Q obligatorias; exige G18. Parámetros en ciclos.json (págs. 393-396). Selección del tipo: D-046."
+  },
+  {
+    "codigo": "G73",
+    "descripcion": "Ciclo de desbaste de trayectoria irregular",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "P",
+        "Q"
+      ],
+      "opcionales": [
+        "D",
+        "I",
+        "K",
+        "S",
+        "T",
+        "U",
+        "W",
+        "F"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 397,
+      "seccion": "7.1 Ciclo de desbaste de trayectoria irregular"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G74",
+    "descripcion": "Ciclo de ranurado en la cara frontal",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "D",
+        "F",
+        "I",
+        "K",
+        "U",
+        "W",
+        "X",
+        "Z"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 399,
+      "seccion": "7.1 Ciclo de ranurado en la cara frontal"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G75",
+    "descripcion": "Ciclo de ranurado exterior e interior (OD/ID)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "D",
+        "F",
+        "I",
+        "K",
+        "U",
+        "W",
+        "X",
+        "Z"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 402,
+      "seccion": "7.1 Ciclo de ranurado exterior e interior (OD/ID)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G76",
+    "descripcion": "Ciclo de roscado de pasadas múltiples",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "A",
+        "D",
+        "I",
+        "K",
+        "P",
+        "Q",
+        "U",
+        "W",
+        "X",
+        "Z",
+        "F"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 405,
+      "seccion": "7.1 Ciclo de roscado de pasadas múltiples"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G80",
+    "descripcion": "Cancelar el ciclo fijo",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 408,
+      "seccion": "7.1 Cancelar el ciclo fijo"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09: cancela los ciclos fijos de taladrado y roscado con macho (pág. 408). G00 y G01 también cancelan un ciclo fijo (pág. 463)."
+  },
+  {
+    "codigo": "G81",
+    "descripcion": "Ciclo fijo de taladrado",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "C",
+        "F",
+        "L",
+        "R",
+        "X",
+        "Y",
+        "Z"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 409,
+      "seccion": "7.1 Ciclo fijo de taladrado"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G82",
+    "descripcion": "Ciclo fijo de taladrado con temporización",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "C",
+        "F",
+        "L",
+        "P",
+        "R",
+        "X",
+        "Y",
+        "Z"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 409,
+      "seccion": "7.1 Ciclo fijo de taladrado con temporización"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G83",
+    "descripcion": "Ciclo fijo de taladrado con retirada para rotura de viruta",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "C",
+        "F",
+        "I",
+        "J",
+        "K",
+        "L",
+        "P",
+        "Q",
+        "R",
+        "X",
+        "Y",
+        "Z"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 411,
+      "seccion": "7.1 Ciclo fijo de taladrado con retirada para rotura de viruta"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G84",
+    "descripcion": "Ciclo fijo de roscado con macho",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "F",
+        "R",
+        "S",
+        "Q",
+        "X",
+        "Z",
+        "W"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 413,
+      "seccion": "7.1 Ciclo fijo de roscado con macho"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G85",
+    "descripcion": "Ciclo fijo de mandrinado (entrada y salida con avance)",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "F",
+        "L",
+        "R",
+        "X",
+        "Y",
+        "Z"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 416,
+      "seccion": "7.1 Ciclo fijo de mandrinado (entrada y salida con avance)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G86",
+    "descripcion": "Ciclo fijo de mandrinado con parada",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "F",
+        "L",
+        "R",
+        "X",
+        "Y",
+        "Z"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 417,
+      "seccion": "7.1 Ciclo fijo de mandrinado con parada"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G89",
+    "descripcion": "Ciclo fijo de mandrinado con temporización",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "F",
+        "L",
+        "P",
+        "R",
+        "X",
+        "Y",
+        "Z"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 418,
+      "seccion": "7.1 Ciclo fijo de mandrinado con temporización"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G90",
+    "descripcion": "Ciclo de torneado exterior e interior (OD/ID)",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "I",
+        "U",
+        "W",
+        "X",
+        "Z",
+        "F"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 418,
+      "seccion": "7.1 Ciclo de torneado exterior e interior (OD/ID)"
+    },
+    "estado": "verificado",
+    "notas": "CICLO DE TORNEADO (no es modo absoluto): grupo 01, modal; X y Z posición absoluta del objetivo, U y W distancia incremental, I conicidad (radio); varias pasadas dando solo X (págs. 418-419). No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G92",
+    "descripcion": "Ciclo de roscado",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "I",
+        "Q",
+        "U",
+        "W",
+        "X",
+        "Z",
+        "F"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 420,
+      "seccion": "7.1 Ciclo de roscado"
+    },
+    "estado": "verificado",
+    "notas": "CICLO DE ROSCADO (no es preselección de cotas): grupo 01 (págs. 420-421). No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G94",
+    "descripcion": "Ciclo de refrentado",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "K",
+        "U",
+        "W",
+        "X",
+        "Z",
+        "F"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 421,
+      "seccion": "7.1 Ciclo de refrentado"
+    },
+    "estado": "verificado",
+    "notas": "CICLO DE REFRENTADO (no es avance por minuto): grupo 01 (pág. 421). No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G95",
+    "descripcion": "Roscado rígido con macho y herramienta motorizada (cara)",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "C",
+        "F",
+        "R",
+        "S",
+        "W",
+        "X",
+        "Y",
+        "Q"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 422,
+      "seccion": "7.1 Roscado rígido con macho y herramienta motorizada (cara)"
+    },
+    "estado": "verificado",
+    "notas": "Roscado rígido con herramienta motorizada (grupo 09), no el avance por vuelta (pág. 422). No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G96",
+    "descripcion": "Velocidad de corte constante activada (CSS)",
+    "grupoModal": "velocidad",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 423,
+      "seccion": "7.1 Velocidad de corte constante activada (CSS)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 13). S es velocidad de corte (pies o metros por minuto según el ajuste 9); rpm = 3,82 x SFM / diámetro. Conviene limitar las rpm con G50 (pág. 423)."
+  },
+  {
+    "codigo": "G97",
+    "descripcion": "Velocidad de corte constante desactivada (rpm)",
+    "grupoModal": "velocidad",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 423,
+      "seccion": "7.1 Velocidad de corte constante desactivada (rpm)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 13): cancela G96; S vuelve a ser rpm (pág. 423)."
+  },
+  {
+    "codigo": "G98",
+    "descripcion": "Avance en unidades por minuto",
+    "grupoModal": "tipoAvance",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 424,
+      "seccion": "7.1 Avance en unidades por minuto"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 10): F es unidades por minuto (pág. 424). En el torno Haas NO es el plano de retroceso de los ciclos de la fresa."
+  },
+  {
+    "codigo": "G99",
+    "descripcion": "Avance en unidades por vuelta",
+    "grupoModal": "tipoAvance",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 424,
+      "seccion": "7.1 Avance en unidades por vuelta"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 10): F es unidades por vuelta del husillo (pág. 424). En el torno Haas NO es el plano de retroceso de los ciclos de la fresa."
+  },
+  {
+    "codigo": "G100",
+    "descripcion": "Desactivar la imagen espejo programable",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Z"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 424,
+      "seccion": "7.1 Desactivar la imagen espejo programable"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G101",
+    "descripcion": "Activar la imagen espejo programable",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Z"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 424,
+      "seccion": "7.1 Activar la imagen espejo programable"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G103",
+    "descripcion": "Limitar la anticipación de bloques",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 424,
+      "seccion": "7.1 Limitar la anticipación de bloques"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G105",
+    "descripcion": "Comando de barra servo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "I",
+        "J",
+        "K",
+        "P"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 425,
+      "seccion": "7.1 Comando de barra servo"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G107",
+    "descripcion": "Mapeado cilíndrico",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "Y",
+        "C",
+        "R",
+        "Q"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 427,
+      "seccion": "7.1 Mapeado cilíndrico"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G110",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 7 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 428,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 7 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G111",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 8 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 428,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 8 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G112",
+    "descripcion": "Interpolación XY a XC",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 428,
+      "seccion": "7.1 Interpolación XY a XC"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 04. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G113",
+    "descripcion": "Cancelar la interpolación XY a XC (G112)",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Cancelar la interpolación XY a XC (G112)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 04. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G114",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 9 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 9 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G115",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 10 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 10 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G116",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 11 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 11 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G117",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 12 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 12 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G118",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 13 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 13 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G119",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 14 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 14 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G120",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 15 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 15 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G121",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 16 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 16 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G122",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 17 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 17 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G123",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 18 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 18 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G124",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 19 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 19 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G125",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 20 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 20 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G126",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 21 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 21 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G127",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 22 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 22 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G128",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 23 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 23 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G129",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 24 (G110 a G129)",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 24 (G110 a G129)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G154",
+    "descripcion": "Seleccionar el sistema de coordenadas de trabajo P1 a P99",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 430,
+      "seccion": "7.1 Seleccionar el sistema de coordenadas de trabajo P1 a P99"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 12. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G156",
+    "descripcion": "Ciclo fijo de brochado",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 432,
+      "seccion": "7.1 Ciclo fijo de brochado"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G167",
+    "descripcion": "Modificar un ajuste",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 438,
+      "seccion": "7.1 Modificar un ajuste"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G170",
+    "descripcion": "Cancelar G171 y G172 (vuelve al ajuste 285)",
+    "grupoModal": "modoDiametro",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 439,
+      "seccion": "7.1 Cancelar G171 y G172 (vuelve al ajuste 285)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 20): vuelve a lo que fija el ajuste 285 (pág. 439). El estado no sabe cuál es: no cambia (límite del modelo; D-048)."
+  },
+  {
+    "codigo": "G171",
+    "descripcion": "Anular el ajuste 285: X programada en radios",
+    "grupoModal": "modoDiametro",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 439,
+      "seccion": "7.1 Anular el ajuste 285: X programada en radios"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 20): X se interpreta como radio, anula el ajuste 285. M02 y M30 restablecen el valor del ajuste 285; M00 y M01 no (pág. 439)."
+  },
+  {
+    "codigo": "G172",
+    "descripcion": "Anular el ajuste 285: X programada en diámetros",
+    "grupoModal": "modoDiametro",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 439,
+      "seccion": "7.1 Anular el ajuste 285: X programada en diámetros"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 20): X se interpreta como diámetro, anula el ajuste 285. M02 y M30 restablecen el valor del ajuste 285 (pág. 439)."
+  },
+  {
+    "codigo": "G184",
+    "descripcion": "Ciclo fijo de roscado con macho a izquierdas",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "F",
+        "R",
+        "S",
+        "W",
+        "X",
+        "Q",
+        "Z"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 439,
+      "seccion": "7.1 Ciclo fijo de roscado con macho a izquierdas"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G186",
+    "descripcion": "Roscado rígido con macho a izquierdas y herramienta motorizada",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "F",
+        "C",
+        "R",
+        "S",
+        "W",
+        "X",
+        "Y",
+        "Q",
+        "Z"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 440,
+      "seccion": "7.1 Roscado rígido con macho a izquierdas y herramienta motorizada"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G187",
+    "descripcion": "Control de precisión (suavidad y redondeo de esquinas)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 441,
+      "seccion": "7.1 Control de precisión (suavidad y redondeo de esquinas)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G195",
+    "descripcion": "Roscado radial con herramienta motorizada hacia delante (diámetro)",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 442,
+      "seccion": "7.1 Roscado radial con herramienta motorizada hacia delante (diámetro)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G196",
+    "descripcion": "Roscado radial con herramienta motorizada hacia atrás (diámetro)",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 442,
+      "seccion": "7.1 Roscado radial con herramienta motorizada hacia atrás (diámetro)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G198",
+    "descripcion": "Desactivar el control síncrono del husillo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 443,
+      "seccion": "7.1 Desactivar el control síncrono del husillo"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G199",
+    "descripcion": "Activar el control síncrono del husillo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 443,
+      "seccion": "7.1 Activar el control síncrono del husillo"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G200",
+    "descripcion": "Indexado sobre la marcha",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "U",
+        "W",
+        "X",
+        "Z",
+        "T"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 445,
+      "seccion": "7.1 Indexado sobre la marcha"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G211",
+    "descripcion": "Ajuste manual de herramienta",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 447,
+      "seccion": "7.1 Ajuste manual de herramienta"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G212",
+    "descripcion": "Ajuste automático de herramienta",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 447,
+      "seccion": "7.1 Ajuste automático de herramienta"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G234",
+    "descripcion": "Control del punto central de la herramienta (TCPC)",
+    "grupoModal": "compLongitud",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 448,
+      "seccion": "7.1 Control del punto central de la herramienta (TCPC)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 08. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G241",
+    "descripcion": "Ciclo fijo de taladrado radial",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 450,
+      "seccion": "7.1 Ciclo fijo de taladrado radial"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G242",
+    "descripcion": "Ciclo fijo de taladrado radial con temporización",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 451,
+      "seccion": "7.1 Ciclo fijo de taladrado radial con temporización"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G243",
+    "descripcion": "Ciclo fijo de taladrado radial con retirada para rotura de viruta",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 452,
+      "seccion": "7.1 Ciclo fijo de taladrado radial con retirada para rotura de viruta"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G245",
+    "descripcion": "Ciclo fijo de mandrinado radial",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 454,
+      "seccion": "7.1 Ciclo fijo de mandrinado radial"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G246",
+    "descripcion": "Ciclo fijo de mandrinado radial con parada",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 456,
+      "seccion": "7.1 Ciclo fijo de mandrinado radial con parada"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G249",
+    "descripcion": "Ciclo fijo de mandrinado radial con temporización",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 457,
+      "seccion": "7.1 Ciclo fijo de mandrinado radial con temporización"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G250",
+    "descripcion": "Cancelar el escalado",
+    "grupoModal": "escala",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 458,
+      "seccion": "7.1 Cancelar el escalado"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 11. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G251",
+    "descripcion": "Escalado",
+    "grupoModal": "escala",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 458,
+      "seccion": "7.1 Escalado"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 11. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G254",
+    "descripcion": "Desplazamiento dinámico de origen (DWO)",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 459,
+      "seccion": "7.1 Desplazamiento dinámico de origen (DWO)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 23. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G255",
+    "descripcion": "Cancelar el desplazamiento dinámico de origen (DWO)",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 460,
+      "seccion": "7.1 Cancelar el desplazamiento dinámico de origen (DWO)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 23. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G266",
+    "descripcion": "Movimiento lineal rápido de ejes visibles",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 460,
+      "seccion": "7.1 Movimiento lineal rápido de ejes visibles"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G268",
+    "descripcion": "Activar el sistema de coordenadas de una característica",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 461,
+      "seccion": "7.1 Activar el sistema de coordenadas de una característica"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 14. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G269",
+    "descripcion": "Desactivar el sistema de coordenadas de una característica",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 461,
+      "seccion": "7.1 Desactivar el sistema de coordenadas de una característica"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 14. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G280",
+    "descripcion": "Desactivar el modo de funcionamiento seguro",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 462,
+      "seccion": "7.1 Desactivar el modo de funcionamiento seguro"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G281",
+    "descripcion": "Activar el modo de funcionamiento seguro",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 462,
+      "seccion": "7.1 Activar el modo de funcionamiento seguro"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G390",
+    "descripcion": "Comandos de posición absoluta",
+    "grupoModal": "cotas",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 462,
+      "seccion": "7.1 Comandos de posición absoluta"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 03): las cotas de los ejes son posiciones respecto al origen en uso (pág. 462). X y Z son absolutas; U y W son siempre incrementales (apartado 5.26, pág. 219)."
+  },
+  {
+    "codigo": "G391",
+    "descripcion": "Comandos de posición incremental",
+    "grupoModal": "cotas",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 462,
+      "seccion": "7.1 Comandos de posición incremental"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 03): las cotas de los ejes son distancias desde el punto actual (pág. 462)."
+  },
+  {
+    "codigo": "M00",
+    "descripcion": "Parada del programa",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 468,
+      "seccion": "8.1 Parada del programa"
+    },
+    "estado": "verificado",
+    "notas": "Parada del programa; no modal (pág. 468)."
+  },
+  {
+    "codigo": "M01",
+    "descripcion": "Parada opcional del programa",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 469,
+      "seccion": "8.1 Parada opcional del programa"
+    },
+    "estado": "verificado",
+    "notas": "Como M00 pero solo si la parada opcional está activada (pág. 469)."
+  },
+  {
+    "codigo": "M02",
+    "descripcion": "Fin del programa",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 469,
+      "seccion": "8.1 Fin del programa"
+    },
+    "estado": "verificado",
+    "notas": "Finaliza el programa; lo habitual es M30 (pág. 469). Restablece G171 o G172 al valor del ajuste 285 (pág. 439).",
+    "finPrograma": true
+  },
+  {
+    "codigo": "M03",
+    "descripcion": "Giro del husillo en sentido horario",
+    "grupoModal": "cabezal",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 469,
+      "seccion": "8.1 Giro del husillo en sentido horario"
+    },
+    "estado": "verificado",
+    "notas": "Husillo hacia delante (horario) (pág. 469). La velocidad se programa con S, G96, G97 y G50."
+  },
+  {
+    "codigo": "M04",
+    "descripcion": "Giro del husillo en sentido antihorario",
+    "grupoModal": "cabezal",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 469,
+      "seccion": "8.1 Giro del husillo en sentido antihorario"
+    },
+    "estado": "verificado",
+    "notas": "Husillo en sentido inverso (pág. 469)."
+  },
+  {
+    "codigo": "M05",
+    "descripcion": "Parada del husillo",
+    "grupoModal": "cabezal",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 469,
+      "seccion": "8.1 Parada del husillo"
+    },
+    "estado": "verificado",
+    "notas": "Parada del husillo (pág. 469)."
+  },
+  {
+    "codigo": "M08",
+    "descripcion": "Refrigerante activado",
+    "grupoModal": "refrigerante",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 469,
+      "seccion": "8.1 Refrigerante activado"
+    },
+    "estado": "verificado",
+    "notas": "Refrigerante activado (pág. 469)."
+  },
+  {
+    "codigo": "M09",
+    "descripcion": "Refrigerante desactivado",
+    "grupoModal": "refrigerante",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 469,
+      "seccion": "8.1 Refrigerante desactivado"
+    },
+    "estado": "verificado",
+    "notas": "Refrigerante desactivado (pág. 469)."
+  },
+  {
+    "codigo": "M10",
+    "descripcion": "Cerrar el plato de garras",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 470,
+      "seccion": "8.1 Cerrar el plato de garras"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M11",
+    "descripcion": "Abrir el plato de garras",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 470,
+      "seccion": "8.1 Abrir el plato de garras"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M12",
+    "descripcion": "Chorro de aire automático activado (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 470,
+      "seccion": "8.1 Chorro de aire automático activado (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M13",
+    "descripcion": "Chorro de aire automático desactivado (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 470,
+      "seccion": "8.1 Chorro de aire automático desactivado (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M14",
+    "descripcion": "Freno del husillo principal activado (eje C, opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 470,
+      "seccion": "8.1 Freno del husillo principal activado (eje C, opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M15",
+    "descripcion": "Freno del husillo principal desactivado (eje C, opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 470,
+      "seccion": "8.1 Freno del husillo principal desactivado (eje C, opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M17",
+    "descripcion": "Giro de la torreta hacia delante",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 470,
+      "seccion": "8.1 Giro de la torreta hacia delante"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M18",
+    "descripcion": "Giro de la torreta hacia atrás",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 470,
+      "seccion": "8.1 Giro de la torreta hacia atrás"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M19",
+    "descripcion": "Orientación del husillo (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 471,
+      "seccion": "8.1 Orientación del husillo (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M21",
+    "descripcion": "Avance del contrapunto (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 471,
+      "seccion": "8.1 Avance del contrapunto (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M22",
+    "descripcion": "Retroceso del contrapunto (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 471,
+      "seccion": "8.1 Retroceso del contrapunto (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M23",
+    "descripcion": "Chaflán de salida de rosca activado (G76 y G92)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 472,
+      "seccion": "8.1 Chaflán de salida de rosca activado (G76 y G92)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M24",
+    "descripcion": "Chaflán de salida de rosca desactivado (G76 y G92)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 472,
+      "seccion": "8.1 Chaflán de salida de rosca desactivado (G76 y G92)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M30",
+    "descripcion": "Fin del programa y vuelta al principio",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 472,
+      "seccion": "8.1 Fin del programa y vuelta al principio"
+    },
+    "estado": "verificado",
+    "notas": "Detiene el programa, el husillo y el refrigerante y el cursor vuelve al principio (pág. 472). Ya no cancela las compensaciones de longitud (pág. 472). Restablece G171 o G172 al valor del ajuste 285 (pág. 439).",
+    "finPrograma": true
+  },
+  {
+    "codigo": "M31",
+    "descripcion": "Extractor de virutas hacia delante (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 472,
+      "seccion": "8.1 Extractor de virutas hacia delante (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M33",
+    "descripcion": "Parada del extractor de virutas (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 472,
+      "seccion": "8.1 Parada del extractor de virutas (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M35",
+    "descripcion": "Posición de descarga del recogepiezas",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 472,
+      "seccion": "8.1 Posición de descarga del recogepiezas"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M36",
+    "descripcion": "Recogepiezas activado (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 473,
+      "seccion": "8.1 Recogepiezas activado (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M37",
+    "descripcion": "Expulsor de piezas (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 473,
+      "seccion": "8.1 Expulsor de piezas (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M38",
+    "descripcion": "Variación de la velocidad del husillo activada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 473,
+      "seccion": "8.1 Variación de la velocidad del husillo activada"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M39",
+    "descripcion": "Variación de la velocidad del husillo desactivada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 473,
+      "seccion": "8.1 Variación de la velocidad del husillo desactivada"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M41",
+    "descripcion": "Gama baja del husillo (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 473,
+      "seccion": "8.1 Gama baja del husillo (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M42",
+    "descripcion": "Gama alta del husillo (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 473,
+      "seccion": "8.1 Gama alta del husillo (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M43",
+    "descripcion": "Desbloqueo de la torreta (solo servicio técnico)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 473,
+      "seccion": "8.1 Desbloqueo de la torreta (solo servicio técnico)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M44",
+    "descripcion": "Bloqueo de la torreta (solo servicio técnico)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 473,
+      "seccion": "8.1 Bloqueo de la torreta (solo servicio técnico)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M51",
+    "descripcion": "Activar el relé de código M integrado n.º 1 (M51 a M56)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 473,
+      "seccion": "8.1 Activar el relé de código M integrado n.º 1 (M51 a M56)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M52",
+    "descripcion": "Activar el relé de código M integrado n.º 2 (M51 a M56)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 473,
+      "seccion": "8.1 Activar el relé de código M integrado n.º 2 (M51 a M56)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M53",
+    "descripcion": "Activar el relé de código M integrado n.º 3 (M51 a M56)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 473,
+      "seccion": "8.1 Activar el relé de código M integrado n.º 3 (M51 a M56)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M54",
+    "descripcion": "Activar el relé de código M integrado n.º 4 (M51 a M56)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 473,
+      "seccion": "8.1 Activar el relé de código M integrado n.º 4 (M51 a M56)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M55",
+    "descripcion": "Activar el relé de código M integrado n.º 5 (M51 a M56)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 473,
+      "seccion": "8.1 Activar el relé de código M integrado n.º 5 (M51 a M56)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M56",
+    "descripcion": "Activar el relé de código M integrado n.º 6 (M51 a M56)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 473,
+      "seccion": "8.1 Activar el relé de código M integrado n.º 6 (M51 a M56)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M59",
+    "descripcion": "Activar relé de salida",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 473,
+      "seccion": "8.1 Activar relé de salida"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M61",
+    "descripcion": "Desactivar el relé de código M integrado n.º 1 (M61 a M66)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 474,
+      "seccion": "8.1 Desactivar el relé de código M integrado n.º 1 (M61 a M66)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M62",
+    "descripcion": "Desactivar el relé de código M integrado n.º 2 (M61 a M66)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 474,
+      "seccion": "8.1 Desactivar el relé de código M integrado n.º 2 (M61 a M66)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M63",
+    "descripcion": "Desactivar el relé de código M integrado n.º 3 (M61 a M66)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 474,
+      "seccion": "8.1 Desactivar el relé de código M integrado n.º 3 (M61 a M66)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M64",
+    "descripcion": "Desactivar el relé de código M integrado n.º 4 (M61 a M66)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 474,
+      "seccion": "8.1 Desactivar el relé de código M integrado n.º 4 (M61 a M66)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M65",
+    "descripcion": "Desactivar el relé de código M integrado n.º 5 (M61 a M66)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 474,
+      "seccion": "8.1 Desactivar el relé de código M integrado n.º 5 (M61 a M66)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M66",
+    "descripcion": "Desactivar el relé de código M integrado n.º 6 (M61 a M66)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 474,
+      "seccion": "8.1 Desactivar el relé de código M integrado n.º 6 (M61 a M66)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M69",
+    "descripcion": "Desactivar relé de salida",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 474,
+      "seccion": "8.1 Desactivar relé de salida"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M78",
+    "descripcion": "Alarma si se detecta señal de salto",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 475,
+      "seccion": "8.1 Alarma si se detecta señal de salto"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M79",
+    "descripcion": "Alarma si no se detecta señal de salto",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 475,
+      "seccion": "8.1 Alarma si no se detecta señal de salto"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M85",
+    "descripcion": "Apertura automática de la puerta (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 476,
+      "seccion": "8.1 Apertura automática de la puerta (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M86",
+    "descripcion": "Cierre automático de la puerta (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 476,
+      "seccion": "8.1 Cierre automático de la puerta (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M88",
+    "descripcion": "Refrigeración a alta presión activada (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 476,
+      "seccion": "8.1 Refrigeración a alta presión activada (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M89",
+    "descripcion": "Refrigeración a alta presión desactivada (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 476,
+      "seccion": "8.1 Refrigeración a alta presión desactivada (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M90",
+    "descripcion": "Entrada de la fijación de pieza activada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 476,
+      "seccion": "8.1 Entrada de la fijación de pieza activada"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M91",
+    "descripcion": "Entrada de la fijación de pieza desactivada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 476,
+      "seccion": "8.1 Entrada de la fijación de pieza desactivada"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M95",
+    "descripcion": "Modo de reposo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 476,
+      "seccion": "8.1 Modo de reposo"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M96",
+    "descripcion": "Saltar si no hay señal",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 477,
+      "seccion": "8.1 Saltar si no hay señal"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M97",
+    "descripcion": "Llamada a subprograma local",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 477,
+      "seccion": "8.1 Llamada a subprograma local"
+    },
+    "estado": "verificado",
+    "notas": "Llamada a un subprograma local por número de línea N (P obligatorio, L repite; pág. 477). No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M98",
+    "descripcion": "Llamada a subprograma",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 478,
+      "seccion": "8.1 Llamada a subprograma"
+    },
+    "estado": "verificado",
+    "notas": "Llamada a un subprograma en otro programa (P y L; pág. 478). No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M99",
+    "descripcion": "Retorno de subprograma o bucle",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 479,
+      "seccion": "8.1 Retorno de subprograma o bucle"
+    },
+    "estado": "verificado",
+    "notas": "Fin de subprograma o de bucle; con P salta al N correspondiente; en el programa principal vuelve al principio (pág. 479). No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M104",
+    "descripcion": "Extender el brazo de la sonda (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 479,
+      "seccion": "8.1 Extender el brazo de la sonda (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M105",
+    "descripcion": "Retraer el brazo de la sonda (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 479,
+      "seccion": "8.1 Retraer el brazo de la sonda (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M109",
+    "descripcion": "Entrada interactiva del usuario",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 480,
+      "seccion": "8.1 Entrada interactiva del usuario"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M110",
+    "descripcion": "Cerrar el plato del husillo secundario (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 482,
+      "seccion": "8.1 Cerrar el plato del husillo secundario (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M111",
+    "descripcion": "Abrir el plato del husillo secundario (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 482,
+      "seccion": "8.1 Abrir el plato del husillo secundario (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M112",
+    "descripcion": "Soplado de aire del husillo secundario activado (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 483,
+      "seccion": "8.1 Soplado de aire del husillo secundario activado (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M113",
+    "descripcion": "Soplado de aire del husillo secundario desactivado (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 483,
+      "seccion": "8.1 Soplado de aire del husillo secundario desactivado (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M114",
+    "descripcion": "Freno del husillo secundario activado (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 483,
+      "seccion": "8.1 Freno del husillo secundario activado (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M115",
+    "descripcion": "Freno del husillo secundario desactivado (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 483,
+      "seccion": "8.1 Freno del husillo secundario desactivado (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M119",
+    "descripcion": "Orientación del husillo secundario (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 483,
+      "seccion": "8.1 Orientación del husillo secundario (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M121",
+    "descripcion": "Relé de código M integrado con M-Fin n.º 1 (M121 a M126)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 483,
+      "seccion": "8.1 Relé de código M integrado con M-Fin n.º 1 (M121 a M126)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M122",
+    "descripcion": "Relé de código M integrado con M-Fin n.º 2 (M121 a M126)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 483,
+      "seccion": "8.1 Relé de código M integrado con M-Fin n.º 2 (M121 a M126)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M123",
+    "descripcion": "Relé de código M integrado con M-Fin n.º 3 (M121 a M126)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 483,
+      "seccion": "8.1 Relé de código M integrado con M-Fin n.º 3 (M121 a M126)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M124",
+    "descripcion": "Relé de código M integrado con M-Fin n.º 4 (M121 a M126)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 483,
+      "seccion": "8.1 Relé de código M integrado con M-Fin n.º 4 (M121 a M126)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M125",
+    "descripcion": "Relé de código M integrado con M-Fin n.º 5 (M121 a M126)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 483,
+      "seccion": "8.1 Relé de código M integrado con M-Fin n.º 5 (M121 a M126)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M126",
+    "descripcion": "Relé de código M integrado con M-Fin n.º 6 (M121 a M126)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 483,
+      "seccion": "8.1 Relé de código M integrado con M-Fin n.º 6 (M121 a M126)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M129",
+    "descripcion": "Activar relé de código M con M-Fin",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 483,
+      "seccion": "8.1 Activar relé de código M con M-Fin"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M130",
+    "descripcion": "Mostrar contenido multimedia",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 484,
+      "seccion": "8.1 Mostrar contenido multimedia"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M131",
+    "descripcion": "Cancelar el contenido multimedia",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 484,
+      "seccion": "8.1 Cancelar el contenido multimedia"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M133",
+    "descripcion": "Herramienta motorizada hacia delante (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 485,
+      "seccion": "8.1 Herramienta motorizada hacia delante (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M134",
+    "descripcion": "Herramienta motorizada hacia atrás (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 485,
+      "seccion": "8.1 Herramienta motorizada hacia atrás (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M135",
+    "descripcion": "Parada de la herramienta motorizada (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 485,
+      "seccion": "8.1 Parada de la herramienta motorizada (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M138",
+    "descripcion": "Variación de la velocidad del husillo activada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 486,
+      "seccion": "8.1 Variación de la velocidad del husillo activada"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M139",
+    "descripcion": "Variación de la velocidad del husillo desactivada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 486,
+      "seccion": "8.1 Variación de la velocidad del husillo desactivada"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M143",
+    "descripcion": "Husillo secundario hacia delante (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 486,
+      "seccion": "8.1 Husillo secundario hacia delante (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M144",
+    "descripcion": "Husillo secundario hacia atrás (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 486,
+      "seccion": "8.1 Husillo secundario hacia atrás (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M145",
+    "descripcion": "Parada del husillo secundario (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 486,
+      "seccion": "8.1 Parada del husillo secundario (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M146",
+    "descripcion": "Apoyo fijo: sujeción (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 486,
+      "seccion": "8.1 Apoyo fijo: sujeción (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M147",
+    "descripcion": "Apoyo fijo: liberación (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 486,
+      "seccion": "8.1 Apoyo fijo: liberación (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M158",
+    "descripcion": "Condensador de niebla activado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 487,
+      "seccion": "8.1 Condensador de niebla activado"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M159",
+    "descripcion": "Condensador de niebla desactivado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 487,
+      "seccion": "8.1 Condensador de niebla desactivado"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M170",
+    "descripcion": "Activar el freno del 4.º eje",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 487,
+      "seccion": "8.1 Activar el freno del 4.º eje"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M171",
+    "descripcion": "Liberar el freno del 4.º eje",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 487,
+      "seccion": "8.1 Liberar el freno del 4.º eje"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M174",
+    "descripcion": "Ajuste programable de la presión del plato principal",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 487,
+      "seccion": "8.1 Ajuste programable de la presión del plato principal"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M175",
+    "descripcion": "Ajuste programable de la presión del plato del subhusillo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 487,
+      "seccion": "8.1 Ajuste programable de la presión del plato del subhusillo"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M183",
+    "descripcion": "Chorro de aire automático activado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 488,
+      "seccion": "8.1 Chorro de aire automático activado"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M184",
+    "descripcion": "Chorro de aire automático desactivado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 488,
+      "seccion": "8.1 Chorro de aire automático desactivado"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M214",
+    "descripcion": "Freno de la herramienta motorizada activado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 489,
+      "seccion": "8.1 Freno de la herramienta motorizada activado"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M215",
+    "descripcion": "Freno de la herramienta motorizada desactivado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 489,
+      "seccion": "8.1 Freno de la herramienta motorizada desactivado"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M219",
+    "descripcion": "Orientación de la herramienta motorizada (opcional)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 489,
+      "seccion": "8.1 Orientación de la herramienta motorizada (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M299",
+    "descripcion": "Carga parcial de APL o fin de programa",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 489,
+      "seccion": "8.1 Carga parcial de APL o fin de programa"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M300",
+    "descripcion": "Secuencia personalizada de APL o robot",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 490,
+      "seccion": "8.1 Secuencia personalizada de APL o robot"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M321",
+    "descripcion": "Extensión del husillo del contrapunto",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 490,
+      "seccion": "8.1 Extensión del husillo del contrapunto"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M322",
+    "descripcion": "Retroceso del husillo del contrapunto",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 490,
+      "seccion": "8.1 Retroceso del husillo del contrapunto"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M334",
+    "descripcion": "Aumentar la presión del refrigerante (P-Cool)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 491,
+      "seccion": "8.1 Aumentar la presión del refrigerante (P-Cool)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M335",
+    "descripcion": "Disminuir la presión del refrigerante (P-Cool)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 491,
+      "seccion": "8.1 Disminuir la presión del refrigerante (P-Cool)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M373",
+    "descripcion": "Soplador de aire de la herramienta (TAB) activado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 492,
+      "seccion": "8.1 Soplador de aire de la herramienta (TAB) activado"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M374",
+    "descripcion": "Soplador de aire de la herramienta (TAB) desactivado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 492,
+      "seccion": "8.1 Soplador de aire de la herramienta (TAB) desactivado"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M388",
+    "descripcion": "Refrigeración por el husillo activada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 492,
+      "seccion": "8.1 Refrigeración por el husillo activada"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M389",
+    "descripcion": "Refrigeración por el husillo desactivada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 492,
+      "seccion": "8.1 Refrigeración por el husillo desactivada"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+  }
+]

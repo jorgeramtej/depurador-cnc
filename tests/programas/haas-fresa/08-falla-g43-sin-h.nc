@@ -1,0 +1,12 @@
+(SINTETICO)
+(Prueba: E113: G43 sin H no aplica ninguna longitud)
+G00 G90 G17 G21 G40 G49 G80 G54
+T1 M06
+S1000 M03
+G00 X20. Y15.
+G43 Z50.
+G00 Z2.
+G01 Z-3. F100.
+G00 Z50.
+M05
+M30

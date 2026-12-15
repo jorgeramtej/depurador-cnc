@@ -1,0 +1,11 @@
+{
+  "referenciaRpt": {
+    "manual": "8055M",
+    "pagina": 389,
+    "seccion": "14.4 Sentencias de control de flujo (GOTO y RPT)"
+  },
+  "gotoFinDeRpt": {
+    "idDuda": "D-028",
+    "detalle": "El GOTO es el último bloque de la parte de programa que repite un RPT y el manual no dice si ese paso cuenta como una repetición: se sigue el salto y la repetición no se cuenta (D-028). Comportamiento pendiente de validar en la máquina."
+  }
+}

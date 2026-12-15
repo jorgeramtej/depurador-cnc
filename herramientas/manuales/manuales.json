@@ -1,0 +1,274 @@
+[
+  {
+    "id": "8055T",
+    "pdf": "Manual-Fagor-CNC-8055T-Torno.pdf",
+    "paginas": [
+      224,
+      521
+    ],
+    "corte": "paginas",
+    "capitulos": [
+      {
+        "titulo": "Preliminares",
+        "pagina": 224
+      },
+      {
+        "titulo": "Índice",
+        "pagina": 226
+      },
+      {
+        "titulo": "Histórico de versiones (modelo torno)",
+        "pagina": 230
+      },
+      {
+        "titulo": "Introducción",
+        "pagina": 236
+      },
+      {
+        "titulo": "Generalidades",
+        "pagina": 243,
+        "num": 1
+      },
+      {
+        "titulo": "Construcción de un programa",
+        "pagina": 245,
+        "num": 2
+      },
+      {
+        "titulo": "Ejes y sistemas de coordenadas",
+        "pagina": 249,
+        "num": 3
+      },
+      {
+        "titulo": "Sistemas de referencia",
+        "pagina": 263,
+        "num": 4
+      },
+      {
+        "titulo": "Programación según código ISO",
+        "pagina": 273,
+        "num": 5
+      },
+      {
+        "titulo": "Control de trayectoria",
+        "pagina": 291,
+        "num": 6
+      },
+      {
+        "titulo": "Funciones preparatorias adicionales",
+        "pagina": 318,
+        "num": 7
+      },
+      {
+        "titulo": "Compensación de herramientas",
+        "pagina": 335,
+        "num": 8
+      },
+      {
+        "titulo": "Ciclos fijos",
+        "pagina": 351,
+        "num": 9
+      },
+      {
+        "titulo": "Trabajo con palpador",
+        "pagina": 418,
+        "num": 10
+      },
+      {
+        "titulo": "Programación en lenguaje de alto nivel",
+        "pagina": 437,
+        "num": 11
+      },
+      {
+        "titulo": "Sentencias de control de los programas",
+        "pagina": 473,
+        "num": 12
+      },
+      {
+        "titulo": "Apéndice A: Programación en código ISO",
+        "pagina": 494
+      },
+      {
+        "titulo": "Apéndice B: Variables internas del CNC",
+        "pagina": 496
+      },
+      {
+        "titulo": "Apéndice C: Programación en alto nivel",
+        "pagina": 501
+      },
+      {
+        "titulo": "Apéndice D: Códigos de tecla",
+        "pagina": 503
+      },
+      {
+        "titulo": "Apéndice E: Páginas del sistema de ayuda en programación",
+        "pagina": 508
+      },
+      {
+        "titulo": "Nuevas prestaciones",
+        "pagina": 511
+      },
+      {
+        "titulo": "Nuevas prestaciones: versión software 12.02",
+        "pagina": 513
+      },
+      {
+        "titulo": "Nuevas prestaciones: versión software 12.03",
+        "pagina": 520
+      }
+    ],
+    "nota": "Los marcadores de nivel 3 apuntan al índice (págs. 226-229), no al inicio real de cada capítulo; inicios verificados con el texto «Capítulo: N» de cada página. Incluye Nuevas prestaciones (software 12.02 y 12.03).",
+    "guionBlando": "borrar"
+  },
+  {
+    "id": "8055M",
+    "pdf": "Fagor-CNC-8055-Programming-Manual-Spanish.pdf",
+    "paginas": [
+      1,
+      468
+    ],
+    "corte": "marcadores",
+    "nivel": 2,
+    "nota": "Marcadores de nivel 2 verificados: la página de cada marcador empieza el capítulo correspondiente.",
+    "guionBlando": "borrar"
+  },
+  {
+    "id": "HAAS-FRESA",
+    "pdf": "Manual-Operario-Fresadora-HAAS.pdf",
+    "paginas": [
+      1,
+      588
+    ],
+    "corte": "titulos",
+    "patron": "^Cap[ií]tulo\\s+(\\d+)\\s*:\\s*(.+)$",
+    "tamano_min": 16,
+    "nota": "Fresadora 2025, sin marcadores; el título de capítulo es una línea «Capítulo N: Título» en cuerpo grande.",
+    "guionBlando": "guion"
+  },
+  {
+    "id": "HAAS-FRESA-2023",
+    "pdf": "Manual-Operario-Fresadora-HAAS-2.pdf",
+    "paginas": [
+      1,
+      187
+    ],
+    "corte": "paginas",
+    "capitulos": [
+      {
+        "titulo": "Introducción",
+        "pagina": 1,
+        "num": 1
+      },
+      {
+        "titulo": "Información legal",
+        "pagina": 12,
+        "num": 2
+      },
+      {
+        "titulo": "Seguridad",
+        "pagina": 17,
+        "num": 3
+      },
+      {
+        "titulo": "Control colgante",
+        "pagina": 31,
+        "num": 4
+      },
+      {
+        "titulo": "Pantalla de control",
+        "pagina": 43,
+        "num": 5
+      },
+      {
+        "titulo": "Administrador de dispositivos",
+        "pagina": 61,
+        "num": 6
+      },
+      {
+        "titulo": "Función de la pantalla táctil",
+        "pagina": 70,
+        "num": 7
+      },
+      {
+        "titulo": "Puesta a punto de pieza",
+        "pagina": 76,
+        "num": 8
+      },
+      {
+        "titulo": "Cambiador de herramientas de paraguas",
+        "pagina": 84,
+        "num": 9
+      },
+      {
+        "titulo": "SMTC",
+        "pagina": 87,
+        "num": 10
+      },
+      {
+        "titulo": "Funcionamiento",
+        "pagina": 95,
+        "num": 11
+      },
+      {
+        "titulo": "Programación",
+        "pagina": 102,
+        "num": 12
+      },
+      {
+        "titulo": "Macros",
+        "pagina": 114,
+        "num": 13
+      },
+      {
+        "titulo": "Iconos de control",
+        "pagina": 141,
+        "num": 14
+      },
+      {
+        "titulo": "Volante de avance remoto",
+        "pagina": 147,
+        "num": 15
+      },
+      {
+        "titulo": "Programación de opciones",
+        "pagina": 155,
+        "num": 16
+      },
+      {
+        "titulo": "Códigos G",
+        "pagina": 163,
+        "num": 17
+      },
+      {
+        "titulo": "Códigos M",
+        "pagina": 177,
+        "num": 18
+      },
+      {
+        "titulo": "Ajustes",
+        "pagina": 179,
+        "num": 19
+      },
+      {
+        "titulo": "Otros equipos",
+        "pagina": 187,
+        "num": 20
+      }
+    ],
+    "nota": "Sin marcadores; inicios tomados del índice de la portada (la página del PDF coincide con la impresa) y verificados con el encabezado «N.1 ...» de cada página.",
+    "guionBlando": "borrar"
+  },
+  {
+    "id": "HAAS-TORNO",
+    "pdf": "Manual-operacion-Torno-HAAS-TL-1.pdf",
+    "paginas": [
+      1,
+      592
+    ],
+    "corte": "titulos",
+    "patron": "^Cap[ií]tulo\\s+(\\d+)\\s*:\\s*(.+)$",
+    "tamano_min": 16,
+    "nota": "Torno 2025, sin marcadores; el título de capítulo es una línea «Capítulo N: Título» en cuerpo grande.",
+    "guionBlando": "guion"
+  }
+]

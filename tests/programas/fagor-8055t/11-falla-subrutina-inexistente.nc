@@ -1,0 +1,15 @@
+; SINTÉTICO
+; Prueba: E090, llamada a una subrutina que no existe
+G90 G71 G95 G40
+G54
+G92 S2500
+T1 D1
+G96 S180 M03
+G00 X54 Z2
+(CALL 5)
+G00 X100 Z100
+M05
+M30
+(SUB 1)
+G00 X54 Z2
+(RET)

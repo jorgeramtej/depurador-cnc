@@ -1,0 +1,13 @@
+(SINTETICO)
+(Prueba: G73 con Q5: picoteo de alta velocidad, avisos pendientes E112)
+G00 G90 G17 G21 G40 G49 G80 G54
+T1 M06
+S1000 M03
+G00 X20. Y15.
+G43 H01 Z50.
+G73 G99 Z-16. Q5. R2. F100.
+X50.
+G80
+G00 Z50.
+M05
+M30

@@ -1,0 +1,931 @@
+[
+  {
+    "codigo": "G73",
+    "nombre": "Taladrado con picoteo de alta velocidad",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "Z",
+        "significado": "Posición del eje Z en el fondo del agujero. Obligatorio (pág. 463). Con G90 es absoluto; con G91, incremental.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Plano R: posición Z sobre la pieza desde la que empieza el trabajo en avance (págs. 409 y 463). El listado de cada ciclo (págs. 409-418) lo marca como opcional, los ejemplos de las págs. 240-241 no lo llevan y la pág. 463 lo da como obligatorio (D-051).",
+        "obligatorio": true,
+        "idDuda": "D-051",
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance. Obligatoria (pág. 463). En G84 se calcula como rpm por paso de rosca (pág. 463).",
+        "obligatorio": true
+      },
+      {
+        "letra": "I",
+        "significado": "Profundidad del primer picoteo, positiva (págs. 403-404).",
+        "obligatorio": false,
+        "unidad": "mm",
+        "minimo": 0
+      },
+      {
+        "letra": "J",
+        "significado": "Cantidad que se reduce la profundidad de picoteo en cada pasada, positiva (págs. 403-404).",
+        "obligatorio": false,
+        "unidad": "mm",
+        "minimo": 0
+      },
+      {
+        "letra": "K",
+        "significado": "Profundidad mínima de picoteo; el control calcula el número de picoteos (págs. 403-404).",
+        "obligatorio": false,
+        "unidad": "mm",
+        "minimo": 0
+      },
+      {
+        "letra": "Q",
+        "significado": "Profundidad de picoteo, siempre incremental y positiva (págs. 403-404).",
+        "obligatorio": false,
+        "unidad": "mm",
+        "minimo": 0
+      },
+      {
+        "letra": "P",
+        "significado": "Pausa en el fondo del agujero, en segundos (pág. 403). Es modal.",
+        "obligatorio": false,
+        "unidad": "s",
+        "minimo": 0
+      },
+      {
+        "letra": "L",
+        "significado": "Número de agujeros con G91 (modo incremental). L0 en el bloque del ciclo impide que se ejecute en ese bloque (págs. 409 y 462).",
+        "obligatorio": false,
+        "unidad": "veces",
+        "minimo": 0
+      },
+      {
+        "letra": "X",
+        "significado": "Posición del agujero en X. Sin X ni Y el ciclo del bloque de definición solo se ejecuta si el ajuste 28 está activado (págs. 462 y 510).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Posición del agujero en Y (ver X).",
+        "obligatorio": false,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "modal",
+        "descripcion": "El ciclo es modal (grupo 09): permanece activo y se ejecuta en cada nueva posición X/Y hasta que lo cancela G80, G00 o G01 (págs. 463 y 409)."
+      },
+      {
+        "id": "zrfObligatorios",
+        "descripcion": "Z, R y F son datos obligatorios en todos los ciclos (pág. 463). Los listados de cada ciclo marcan R como opcional (D-051)."
+      },
+      {
+        "id": "definicionSinXY",
+        "descripcion": "Si el bloque de definición no lleva X ni Y, el ciclo se ejecuta ahí solo con el ajuste 28 activado (pág. 462 y pág. 510); L0 impide la ejecución en el bloque de definición."
+      },
+      {
+        "id": "posicionamientoRapido",
+        "descripcion": "El posicionamiento en X e Y dentro del ciclo se hace en rápido; con el ajuste 57 se añade una parada exacta antes de mover Z (págs. 462, 463 y 516)."
+      },
+      {
+        "id": "planoDeRetroceso",
+        "descripcion": "G98 vuelve al punto inicial (el Z anterior al ciclo) entre agujeros y G99 se queda en el plano R; se puede cambiar tras definir el ciclo y afecta a los siguientes (págs. 421, 422 y 463). Valor al encender: D-049."
+      },
+      {
+        "id": "husillo",
+        "descripcion": "Salvo que se diga lo contrario, usa el sentido de husillo vigente (M03, M04 o M05); si el programa no fijó ninguno, M03; con M05 el ciclo se ejecuta sin giro (pág. 409)."
+      },
+      {
+        "id": "incremental",
+        "descripcion": "Con G91 los X e Y son incrementales y L repite el ciclo en cada incremento (pág. 462)."
+      },
+      {
+        "id": "tresModos",
+        "descripcion": "Tres formas de programarlo: con I, J y K; con K y Q; o solo con Q (pág. 404). Con I, J y K el primer corte es I, cada uno siguiente se reduce en J y el mínimo es K. Con solo Q todos los picoteos valen Q y vuelve a R al acabar todos."
+      },
+      {
+        "id": "kYQ",
+        "descripcion": "Con K y Q juntos la herramienta vuelve al plano R cuando el total de pasadas alcanza K; el texto del manual no aclara si K es profundidad o número de pasadas (D-053)."
+      },
+      {
+        "id": "retrocesoAjuste22",
+        "descripcion": "La distancia que retrocede el eje Z para romper la viruta en G73 la fija el ajuste 22 (pág. 509)."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 403,
+      "seccion": "7.1.36 G73 Ciclo fijo de perforación intermitente de alta velocidad (Grupo 09)"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-053",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-FRESA",
+      "pagina": 421,
+      "seccion": "7.1.53 G98 y 7.1.54 G99: retorno al punto inicial o al plano R al acabar cada agujero (pág. 422 para G99)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "HAAS-FRESA",
+      "pagina": 463,
+      "seccion": "7.5 Cancelación de un ciclo enlatado: permanece activo hasta G80, G00 o G01"
+    }
+  },
+  {
+    "codigo": "G81",
+    "nombre": "Taladrado",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "Z",
+        "significado": "Posición del eje Z en el fondo del agujero. Obligatorio (pág. 463). Con G90 es absoluto; con G91, incremental.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Plano R: posición Z sobre la pieza desde la que empieza el trabajo en avance (págs. 409 y 463). El listado de cada ciclo (págs. 409-418) lo marca como opcional, los ejemplos de las págs. 240-241 no lo llevan y la pág. 463 lo da como obligatorio (D-051).",
+        "obligatorio": true,
+        "idDuda": "D-051",
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance. Obligatoria (pág. 463). En G84 se calcula como rpm por paso de rosca (pág. 463).",
+        "obligatorio": true
+      },
+      {
+        "letra": "E",
+        "significado": "Revoluciones de limpieza de virutas: el husillo invierte su sentido tras cada ciclo (págs. 409, 411, 412 y 415).",
+        "obligatorio": false
+      },
+      {
+        "letra": "L",
+        "significado": "Número de agujeros con G91 (modo incremental). L0 en el bloque del ciclo impide que se ejecute en ese bloque (págs. 409 y 462).",
+        "obligatorio": false,
+        "unidad": "veces",
+        "minimo": 0
+      },
+      {
+        "letra": "X",
+        "significado": "Posición del agujero en X. Sin X ni Y el ciclo del bloque de definición solo se ejecuta si el ajuste 28 está activado (págs. 462 y 510).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Posición del agujero en Y (ver X).",
+        "obligatorio": false,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "modal",
+        "descripcion": "El ciclo es modal (grupo 09): permanece activo y se ejecuta en cada nueva posición X/Y hasta que lo cancela G80, G00 o G01 (págs. 463 y 409)."
+      },
+      {
+        "id": "zrfObligatorios",
+        "descripcion": "Z, R y F son datos obligatorios en todos los ciclos (pág. 463). Los listados de cada ciclo marcan R como opcional (D-051)."
+      },
+      {
+        "id": "definicionSinXY",
+        "descripcion": "Si el bloque de definición no lleva X ni Y, el ciclo se ejecuta ahí solo con el ajuste 28 activado (pág. 462 y pág. 510); L0 impide la ejecución en el bloque de definición."
+      },
+      {
+        "id": "posicionamientoRapido",
+        "descripcion": "El posicionamiento en X e Y dentro del ciclo se hace en rápido; con el ajuste 57 se añade una parada exacta antes de mover Z (págs. 462, 463 y 516)."
+      },
+      {
+        "id": "planoDeRetroceso",
+        "descripcion": "G98 vuelve al punto inicial (el Z anterior al ciclo) entre agujeros y G99 se queda en el plano R; se puede cambiar tras definir el ciclo y afecta a los siguientes (págs. 421, 422 y 463). Valor al encender: D-049."
+      },
+      {
+        "id": "husillo",
+        "descripcion": "Salvo que se diga lo contrario, usa el sentido de husillo vigente (M03, M04 o M05); si el programa no fijó ninguno, M03; con M05 el ciclo se ejecuta sin giro (pág. 409)."
+      },
+      {
+        "id": "incremental",
+        "descripcion": "Con G91 los X e Y son incrementales y L repite el ciclo en cada incremento (pág. 462)."
+      },
+      {
+        "id": "secuencia",
+        "descripcion": "Rápido a X, Y y al plano R, avance hasta Z y retroceso al plano indicado por G98 o G99 (págs. 409-410 y 421-422)."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 409,
+      "seccion": "7.1.41 G81 Ciclo de perforación preprogramado (Grupo 09)"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-FRESA",
+      "pagina": 421,
+      "seccion": "7.1.53 G98 y 7.1.54 G99: retorno al punto inicial o al plano R al acabar cada agujero (pág. 422 para G99)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "HAAS-FRESA",
+      "pagina": 463,
+      "seccion": "7.5 Cancelación de un ciclo enlatado: permanece activo hasta G80, G00 o G01"
+    }
+  },
+  {
+    "codigo": "G82",
+    "nombre": "Taladrado con tiempo de espera en el fondo",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "Z",
+        "significado": "Posición del eje Z en el fondo del agujero. Obligatorio (pág. 463). Con G90 es absoluto; con G91, incremental.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Plano R: posición Z sobre la pieza desde la que empieza el trabajo en avance (págs. 409 y 463). El listado de cada ciclo (págs. 409-418) lo marca como opcional, los ejemplos de las págs. 240-241 no lo llevan y la pág. 463 lo da como obligatorio (D-051).",
+        "obligatorio": true,
+        "idDuda": "D-051",
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance. Obligatoria (pág. 463). En G84 se calcula como rpm por paso de rosca (pág. 463).",
+        "obligatorio": true
+      },
+      {
+        "letra": "E",
+        "significado": "Revoluciones de limpieza de virutas: el husillo invierte su sentido tras cada ciclo (págs. 409, 411, 412 y 415).",
+        "obligatorio": false
+      },
+      {
+        "letra": "L",
+        "significado": "Número de agujeros con G91 (modo incremental). L0 en el bloque del ciclo impide que se ejecute en ese bloque (págs. 409 y 462).",
+        "obligatorio": false,
+        "unidad": "veces",
+        "minimo": 0
+      },
+      {
+        "letra": "P",
+        "significado": "Tiempo de permanencia en el fondo del agujero, en segundos (pág. 411). Los valores P son modales: un G04 Pnn o un M97 Pnn anterior da el valor al ciclo.",
+        "obligatorio": false,
+        "unidad": "s",
+        "minimo": 0
+      },
+      {
+        "letra": "X",
+        "significado": "Posición del agujero en X. Sin X ni Y el ciclo del bloque de definición solo se ejecuta si el ajuste 28 está activado (págs. 462 y 510).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Posición del agujero en Y (ver X).",
+        "obligatorio": false,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "modal",
+        "descripcion": "El ciclo es modal (grupo 09): permanece activo y se ejecuta en cada nueva posición X/Y hasta que lo cancela G80, G00 o G01 (págs. 463 y 409)."
+      },
+      {
+        "id": "zrfObligatorios",
+        "descripcion": "Z, R y F son datos obligatorios en todos los ciclos (pág. 463). Los listados de cada ciclo marcan R como opcional (D-051)."
+      },
+      {
+        "id": "definicionSinXY",
+        "descripcion": "Si el bloque de definición no lleva X ni Y, el ciclo se ejecuta ahí solo con el ajuste 28 activado (pág. 462 y pág. 510); L0 impide la ejecución en el bloque de definición."
+      },
+      {
+        "id": "posicionamientoRapido",
+        "descripcion": "El posicionamiento en X e Y dentro del ciclo se hace en rápido; con el ajuste 57 se añade una parada exacta antes de mover Z (págs. 462, 463 y 516)."
+      },
+      {
+        "id": "planoDeRetroceso",
+        "descripcion": "G98 vuelve al punto inicial (el Z anterior al ciclo) entre agujeros y G99 se queda en el plano R; se puede cambiar tras definir el ciclo y afecta a los siguientes (págs. 421, 422 y 463). Valor al encender: D-049."
+      },
+      {
+        "id": "husillo",
+        "descripcion": "Salvo que se diga lo contrario, usa el sentido de husillo vigente (M03, M04 o M05); si el programa no fijó ninguno, M03; con M05 el ciclo se ejecuta sin giro (pág. 409)."
+      },
+      {
+        "id": "incremental",
+        "descripcion": "Con G91 los X e Y son incrementales y L repite el ciclo en cada incremento (pág. 462)."
+      },
+      {
+        "id": "comoG81",
+        "descripcion": "G82 es como G81 con la opción de programar un tiempo de permanencia P (pág. 411)."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 411,
+      "seccion": "7.1.42 G82 Ciclo de perforación puntual preprogramado (Grupo 09)"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-FRESA",
+      "pagina": 421,
+      "seccion": "7.1.53 G98 y 7.1.54 G99: retorno al punto inicial o al plano R al acabar cada agujero (pág. 422 para G99)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "HAAS-FRESA",
+      "pagina": 463,
+      "seccion": "7.5 Cancelación de un ciclo enlatado: permanece activo hasta G80, G00 o G01"
+    }
+  },
+  {
+    "codigo": "G83",
+    "nombre": "Taladrado con picoteo normal",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "Z",
+        "significado": "Posición del eje Z en el fondo del agujero. Obligatorio (pág. 463). Con G90 es absoluto; con G91, incremental.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Plano R: posición Z sobre la pieza desde la que empieza el trabajo en avance (págs. 409 y 463). El listado de cada ciclo (págs. 409-418) lo marca como opcional, los ejemplos de las págs. 240-241 no lo llevan y la pág. 463 lo da como obligatorio (D-051).",
+        "obligatorio": true,
+        "idDuda": "D-051",
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance. Obligatoria (pág. 463). En G84 se calcula como rpm por paso de rosca (pág. 463).",
+        "obligatorio": true
+      },
+      {
+        "letra": "E",
+        "significado": "Revoluciones de limpieza de virutas: el husillo invierte su sentido tras cada ciclo (págs. 409, 411, 412 y 415).",
+        "obligatorio": false
+      },
+      {
+        "letra": "I",
+        "significado": "Profundidad del primer picoteo (pág. 412).",
+        "obligatorio": false,
+        "unidad": "mm",
+        "minimo": 0
+      },
+      {
+        "letra": "J",
+        "significado": "Cantidad que se reduce la profundidad de picoteo en cada pasada (pág. 412).",
+        "obligatorio": false,
+        "unidad": "mm",
+        "minimo": 0
+      },
+      {
+        "letra": "K",
+        "significado": "Profundidad mínima de picoteo (pág. 412).",
+        "obligatorio": false,
+        "unidad": "mm",
+        "minimo": 0
+      },
+      {
+        "letra": "Q",
+        "significado": "Profundidad de picoteo, siempre incremental (pág. 412).",
+        "obligatorio": false,
+        "unidad": "mm",
+        "minimo": 0
+      },
+      {
+        "letra": "P",
+        "significado": "Pausa en el fondo del último picoteo, en segundos; se aplica también a los bloques siguientes que no indiquen otro (pág. 413).",
+        "obligatorio": false,
+        "unidad": "s",
+        "minimo": 0
+      },
+      {
+        "letra": "L",
+        "significado": "Número de agujeros con G91 (modo incremental). L0 en el bloque del ciclo impide que se ejecute en ese bloque (págs. 409 y 462).",
+        "obligatorio": false,
+        "unidad": "veces",
+        "minimo": 0
+      },
+      {
+        "letra": "X",
+        "significado": "Posición del agujero en X. Sin X ni Y el ciclo del bloque de definición solo se ejecuta si el ajuste 28 está activado (págs. 462 y 510).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Posición del agujero en Y (ver X).",
+        "obligatorio": false,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "modal",
+        "descripcion": "El ciclo es modal (grupo 09): permanece activo y se ejecuta en cada nueva posición X/Y hasta que lo cancela G80, G00 o G01 (págs. 463 y 409)."
+      },
+      {
+        "id": "zrfObligatorios",
+        "descripcion": "Z, R y F son datos obligatorios en todos los ciclos (pág. 463). Los listados de cada ciclo marcan R como opcional (D-051)."
+      },
+      {
+        "id": "definicionSinXY",
+        "descripcion": "Si el bloque de definición no lleva X ni Y, el ciclo se ejecuta ahí solo con el ajuste 28 activado (pág. 462 y pág. 510); L0 impide la ejecución en el bloque de definición."
+      },
+      {
+        "id": "posicionamientoRapido",
+        "descripcion": "El posicionamiento en X e Y dentro del ciclo se hace en rápido; con el ajuste 57 se añade una parada exacta antes de mover Z (págs. 462, 463 y 516)."
+      },
+      {
+        "id": "planoDeRetroceso",
+        "descripcion": "G98 vuelve al punto inicial (el Z anterior al ciclo) entre agujeros y G99 se queda en el plano R; se puede cambiar tras definir el ciclo y afecta a los siguientes (págs. 421, 422 y 463). Valor al encender: D-049."
+      },
+      {
+        "id": "husillo",
+        "descripcion": "Salvo que se diga lo contrario, usa el sentido de husillo vigente (M03, M04 o M05); si el programa no fijó ninguno, M03; con M05 el ciclo se ejecuta sin giro (pág. 409)."
+      },
+      {
+        "id": "incremental",
+        "descripcion": "Con G91 los X e Y son incrementales y L repite el ciclo en cada incremento (pág. 462)."
+      },
+      {
+        "id": "iJkOQ",
+        "descripcion": "Con I, J y K, el primer picoteo es I, cada siguiente se reduce en J y el mínimo es K; no se usa Q al programar con I, J y K (pág. 413)."
+      },
+      {
+        "id": "ajuste52",
+        "descripcion": "El ajuste 52 fija cuánto por encima de R sube la herramienta en el movimiento de evacuación de viruta; así el plano R puede estar más cerca de la pieza (págs. 413 y 515)."
+      },
+      {
+        "id": "ejemplo",
+        "descripcion": "Ejemplo del manual: G83 Z-0.62 F15. R0.1 Q0.175 P1.5 (pág. 413)."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 412,
+      "seccion": "7.1.43 G83 Ciclo de perforación normal por picoteo (Grupo 09)"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-FRESA",
+      "pagina": 421,
+      "seccion": "7.1.53 G98 y 7.1.54 G99: retorno al punto inicial o al plano R al acabar cada agujero (pág. 422 para G99)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "HAAS-FRESA",
+      "pagina": 463,
+      "seccion": "7.5 Cancelación de un ciclo enlatado: permanece activo hasta G80, G00 o G01"
+    }
+  },
+  {
+    "codigo": "G84",
+    "nombre": "Roscado con macho",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "Z",
+        "significado": "Posición del eje Z en el fondo del agujero. Obligatorio (pág. 463). Con G90 es absoluto; con G91, incremental.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Plano R: posición Z sobre la pieza desde la que empieza el trabajo en avance (págs. 409 y 463). El listado de cada ciclo (págs. 409-418) lo marca como opcional, los ejemplos de las págs. 240-241 no lo llevan y la pág. 463 lo da como obligatorio (D-051).",
+        "obligatorio": true,
+        "idDuda": "D-051",
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance. Obligatoria (pág. 463). En G84 se calcula como rpm por paso de rosca (pág. 463).",
+        "obligatorio": true
+      },
+      {
+        "letra": "E",
+        "significado": "Revoluciones de limpieza de virutas: el husillo invierte su sentido tras cada ciclo (págs. 409, 411, 412 y 415).",
+        "obligatorio": false
+      },
+      {
+        "letra": "J",
+        "significado": "Retracción múltiple: J2 retrae al doble de la velocidad de corte (pág. 415 y ajuste 130, pág. 525); si se programa, anula el ajuste 130 en el roscado rígido.",
+        "obligatorio": false
+      },
+      {
+        "letra": "Q",
+        "significado": "Profundidad de picoteo, siempre incremental (pág. 415).",
+        "obligatorio": false,
+        "unidad": "mm",
+        "minimo": 0
+      },
+      {
+        "letra": "S",
+        "significado": "Velocidad del husillo en rpm; debe estar definida dentro o antes del bloque del ciclo (págs. 415 y 463).",
+        "obligatorio": false
+      },
+      {
+        "letra": "L",
+        "significado": "Número de agujeros con G91 (modo incremental). L0 en el bloque del ciclo impide que se ejecute en ese bloque (págs. 409 y 462).",
+        "obligatorio": false,
+        "unidad": "veces",
+        "minimo": 0
+      },
+      {
+        "letra": "X",
+        "significado": "Posición del agujero en X. Sin X ni Y el ciclo del bloque de definición solo se ejecuta si el ajuste 28 está activado (págs. 462 y 510).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Posición del agujero en Y (ver X).",
+        "obligatorio": false,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "modal",
+        "descripcion": "El ciclo es modal (grupo 09): permanece activo y se ejecuta en cada nueva posición X/Y hasta que lo cancela G80, G00 o G01 (págs. 463 y 409)."
+      },
+      {
+        "id": "zrfObligatorios",
+        "descripcion": "Z, R y F son datos obligatorios en todos los ciclos (pág. 463). Los listados de cada ciclo marcan R como opcional (D-051)."
+      },
+      {
+        "id": "definicionSinXY",
+        "descripcion": "Si el bloque de definición no lleva X ni Y, el ciclo se ejecuta ahí solo con el ajuste 28 activado (pág. 462 y pág. 510); L0 impide la ejecución en el bloque de definición."
+      },
+      {
+        "id": "posicionamientoRapido",
+        "descripcion": "El posicionamiento en X e Y dentro del ciclo se hace en rápido; con el ajuste 57 se añade una parada exacta antes de mover Z (págs. 462, 463 y 516)."
+      },
+      {
+        "id": "planoDeRetroceso",
+        "descripcion": "G98 vuelve al punto inicial (el Z anterior al ciclo) entre agujeros y G99 se queda en el plano R; se puede cambiar tras definir el ciclo y afecta a los siguientes (págs. 421, 422 y 463). Valor al encender: D-049."
+      },
+      {
+        "id": "husillo",
+        "descripcion": "Salvo que se diga lo contrario, usa el sentido de husillo vigente (M03, M04 o M05); si el programa no fijó ninguno, M03; con M05 el ciclo se ejecuta sin giro (pág. 409)."
+      },
+      {
+        "id": "incremental",
+        "descripcion": "Con G91 los X e Y son incrementales y L repite el ciclo en cada incremento (pág. 462)."
+      },
+      {
+        "id": "husilloAutomatico",
+        "descripcion": "No hace falta M03 ni M04 antes de G84: el ciclo arranca y detiene el husillo según necesita (pág. 415)."
+      },
+      {
+        "id": "avanceDeRosca",
+        "descripcion": "Avance = rpm dividido por hilos por pulgada, o rpm por paso métrico, en avance por minuto (pág. 463). Ejemplo: 900 rpm entre 16 hilos por pulgada da F56.25 (pág. 416)."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 415,
+      "seccion": "7.1.44 G84 Ciclo de golpeteo enlatado (Grupo 09)"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-FRESA",
+      "pagina": 421,
+      "seccion": "7.1.53 G98 y 7.1.54 G99: retorno al punto inicial o al plano R al acabar cada agujero (pág. 422 para G99)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "HAAS-FRESA",
+      "pagina": 463,
+      "seccion": "7.5 Cancelación de un ciclo enlatado: permanece activo hasta G80, G00 o G01"
+    }
+  },
+  {
+    "codigo": "G85",
+    "nombre": "Mandrinado con entrada y salida en avance",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "Z",
+        "significado": "Posición del eje Z en el fondo del agujero. Obligatorio (pág. 463). Con G90 es absoluto; con G91, incremental.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Plano R: posición Z sobre la pieza desde la que empieza el trabajo en avance (págs. 409 y 463). El listado de cada ciclo (págs. 409-418) lo marca como opcional, los ejemplos de las págs. 240-241 no lo llevan y la pág. 463 lo da como obligatorio (D-051).",
+        "obligatorio": true,
+        "idDuda": "D-051",
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance. Obligatoria (pág. 463). En G84 se calcula como rpm por paso de rosca (pág. 463).",
+        "obligatorio": true
+      },
+      {
+        "letra": "L",
+        "significado": "Número de agujeros con G91 (modo incremental). L0 en el bloque del ciclo impide que se ejecute en ese bloque (págs. 409 y 462).",
+        "obligatorio": false,
+        "unidad": "veces",
+        "minimo": 0
+      },
+      {
+        "letra": "X",
+        "significado": "Posición del agujero en X. Sin X ni Y el ciclo del bloque de definición solo se ejecuta si el ajuste 28 está activado (págs. 462 y 510).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Posición del agujero en Y (ver X).",
+        "obligatorio": false,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "modal",
+        "descripcion": "El ciclo es modal (grupo 09): permanece activo y se ejecuta en cada nueva posición X/Y hasta que lo cancela G80, G00 o G01 (págs. 463 y 409)."
+      },
+      {
+        "id": "zrfObligatorios",
+        "descripcion": "Z, R y F son datos obligatorios en todos los ciclos (pág. 463). Los listados de cada ciclo marcan R como opcional (D-051)."
+      },
+      {
+        "id": "definicionSinXY",
+        "descripcion": "Si el bloque de definición no lleva X ni Y, el ciclo se ejecuta ahí solo con el ajuste 28 activado (pág. 462 y pág. 510); L0 impide la ejecución en el bloque de definición."
+      },
+      {
+        "id": "posicionamientoRapido",
+        "descripcion": "El posicionamiento en X e Y dentro del ciclo se hace en rápido; con el ajuste 57 se añade una parada exacta antes de mover Z (págs. 462, 463 y 516)."
+      },
+      {
+        "id": "planoDeRetroceso",
+        "descripcion": "G98 vuelve al punto inicial (el Z anterior al ciclo) entre agujeros y G99 se queda en el plano R; se puede cambiar tras definir el ciclo y afecta a los siguientes (págs. 421, 422 y 463). Valor al encender: D-049."
+      },
+      {
+        "id": "husillo",
+        "descripcion": "Salvo que se diga lo contrario, usa el sentido de husillo vigente (M03, M04 o M05); si el programa no fijó ninguno, M03; con M05 el ciclo se ejecuta sin giro (pág. 409)."
+      },
+      {
+        "id": "incremental",
+        "descripcion": "Con G91 los X e Y son incrementales y L repite el ciclo en cada incremento (pág. 462)."
+      },
+      {
+        "id": "recorridoSalida",
+        "descripcion": "El recorrido de salida solo se ve en la figura F7.31, que no sobrevive en el texto (pág. 416, D-052)."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 416,
+      "seccion": "7.1.45 G85 Ciclo enlatado de perforación de entrada y salida (Grupo 09)"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-052",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-FRESA",
+      "pagina": 421,
+      "seccion": "7.1.53 G98 y 7.1.54 G99: retorno al punto inicial o al plano R al acabar cada agujero (pág. 422 para G99)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "HAAS-FRESA",
+      "pagina": 463,
+      "seccion": "7.5 Cancelación de un ciclo enlatado: permanece activo hasta G80, G00 o G01"
+    }
+  },
+  {
+    "codigo": "G86",
+    "nombre": "Mandrinado con parada del husillo",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "Z",
+        "significado": "Posición del eje Z en el fondo del agujero. Obligatorio (pág. 463). Con G90 es absoluto; con G91, incremental.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Plano R: posición Z sobre la pieza desde la que empieza el trabajo en avance (págs. 409 y 463). El listado de cada ciclo (págs. 409-418) lo marca como opcional, los ejemplos de las págs. 240-241 no lo llevan y la pág. 463 lo da como obligatorio (D-051).",
+        "obligatorio": true,
+        "idDuda": "D-051",
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance. Obligatoria (pág. 463). En G84 se calcula como rpm por paso de rosca (pág. 463).",
+        "obligatorio": true
+      },
+      {
+        "letra": "L",
+        "significado": "Número de agujeros con G91 (modo incremental). L0 en el bloque del ciclo impide que se ejecute en ese bloque (págs. 409 y 462).",
+        "obligatorio": false,
+        "unidad": "veces",
+        "minimo": 0
+      },
+      {
+        "letra": "X",
+        "significado": "Posición del agujero en X. Sin X ni Y el ciclo del bloque de definición solo se ejecuta si el ajuste 28 está activado (págs. 462 y 510).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Posición del agujero en Y (ver X).",
+        "obligatorio": false,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "modal",
+        "descripcion": "El ciclo es modal (grupo 09): permanece activo y se ejecuta en cada nueva posición X/Y hasta que lo cancela G80, G00 o G01 (págs. 463 y 409)."
+      },
+      {
+        "id": "zrfObligatorios",
+        "descripcion": "Z, R y F son datos obligatorios en todos los ciclos (pág. 463). Los listados de cada ciclo marcan R como opcional (D-051)."
+      },
+      {
+        "id": "definicionSinXY",
+        "descripcion": "Si el bloque de definición no lleva X ni Y, el ciclo se ejecuta ahí solo con el ajuste 28 activado (pág. 462 y pág. 510); L0 impide la ejecución en el bloque de definición."
+      },
+      {
+        "id": "posicionamientoRapido",
+        "descripcion": "El posicionamiento en X e Y dentro del ciclo se hace en rápido; con el ajuste 57 se añade una parada exacta antes de mover Z (págs. 462, 463 y 516)."
+      },
+      {
+        "id": "planoDeRetroceso",
+        "descripcion": "G98 vuelve al punto inicial (el Z anterior al ciclo) entre agujeros y G99 se queda en el plano R; se puede cambiar tras definir el ciclo y afecta a los siguientes (págs. 421, 422 y 463). Valor al encender: D-049."
+      },
+      {
+        "id": "husillo",
+        "descripcion": "Salvo que se diga lo contrario, usa el sentido de husillo vigente (M03, M04 o M05); si el programa no fijó ninguno, M03; con M05 el ciclo se ejecuta sin giro (pág. 409)."
+      },
+      {
+        "id": "incremental",
+        "descripcion": "Con G91 los X e Y son incrementales y L repite el ciclo en cada incremento (pág. 462)."
+      },
+      {
+        "id": "paradaEnElFondo",
+        "descripcion": "El husillo se detiene cuando la herramienta alcanza el fondo y la herramienta se retrae una vez parado (pág. 417). No se aclara si la salida es en rápido o en avance (D-052)."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 417,
+      "seccion": "7.1.46 G86 Ciclo de perforación y parada enlatado (Grupo 09)"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-052",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-FRESA",
+      "pagina": 421,
+      "seccion": "7.1.53 G98 y 7.1.54 G99: retorno al punto inicial o al plano R al acabar cada agujero (pág. 422 para G99)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "HAAS-FRESA",
+      "pagina": 463,
+      "seccion": "7.5 Cancelación de un ciclo enlatado: permanece activo hasta G80, G00 o G01"
+    }
+  },
+  {
+    "codigo": "G89",
+    "nombre": "Mandrinado con entrada, espera en el fondo y salida",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "Z",
+        "significado": "Posición del eje Z en el fondo del agujero. Obligatorio (pág. 463). Con G90 es absoluto; con G91, incremental.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Plano R: posición Z sobre la pieza desde la que empieza el trabajo en avance (págs. 409 y 463). El listado de cada ciclo (págs. 409-418) lo marca como opcional, los ejemplos de las págs. 240-241 no lo llevan y la pág. 463 lo da como obligatorio (D-051).",
+        "obligatorio": true,
+        "idDuda": "D-051",
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance. Obligatoria (pág. 463). En G84 se calcula como rpm por paso de rosca (pág. 463).",
+        "obligatorio": true
+      },
+      {
+        "letra": "L",
+        "significado": "Número de agujeros con G91 (modo incremental). L0 en el bloque del ciclo impide que se ejecute en ese bloque (págs. 409 y 462).",
+        "obligatorio": false,
+        "unidad": "veces",
+        "minimo": 0
+      },
+      {
+        "letra": "P",
+        "significado": "Tiempo de permanencia en el fondo del agujero, en segundos (pág. 418). El texto extraído no distingue si es opcional (D-051). Es modal.",
+        "obligatorio": false,
+        "unidad": "s",
+        "minimo": 0
+      },
+      {
+        "letra": "X",
+        "significado": "Posición del agujero en X. Sin X ni Y el ciclo del bloque de definición solo se ejecuta si el ajuste 28 está activado (págs. 462 y 510).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Posición del agujero en Y (ver X).",
+        "obligatorio": false,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "modal",
+        "descripcion": "El ciclo es modal (grupo 09): permanece activo y se ejecuta en cada nueva posición X/Y hasta que lo cancela G80, G00 o G01 (págs. 463 y 409)."
+      },
+      {
+        "id": "zrfObligatorios",
+        "descripcion": "Z, R y F son datos obligatorios en todos los ciclos (pág. 463). Los listados de cada ciclo marcan R como opcional (D-051)."
+      },
+      {
+        "id": "definicionSinXY",
+        "descripcion": "Si el bloque de definición no lleva X ni Y, el ciclo se ejecuta ahí solo con el ajuste 28 activado (pág. 462 y pág. 510); L0 impide la ejecución en el bloque de definición."
+      },
+      {
+        "id": "posicionamientoRapido",
+        "descripcion": "El posicionamiento en X e Y dentro del ciclo se hace en rápido; con el ajuste 57 se añade una parada exacta antes de mover Z (págs. 462, 463 y 516)."
+      },
+      {
+        "id": "planoDeRetroceso",
+        "descripcion": "G98 vuelve al punto inicial (el Z anterior al ciclo) entre agujeros y G99 se queda en el plano R; se puede cambiar tras definir el ciclo y afecta a los siguientes (págs. 421, 422 y 463). Valor al encender: D-049."
+      },
+      {
+        "id": "husillo",
+        "descripcion": "Salvo que se diga lo contrario, usa el sentido de husillo vigente (M03, M04 o M05); si el programa no fijó ninguno, M03; con M05 el ciclo se ejecuta sin giro (pág. 409)."
+      },
+      {
+        "id": "incremental",
+        "descripcion": "Con G91 los X e Y son incrementales y L repite el ciclo en cada incremento (pág. 462)."
+      },
+      {
+        "id": "recorridoSalida",
+        "descripcion": "El recorrido de salida solo se ve en la figura F7.33, que no sobrevive en el texto (pág. 418, D-052)."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 418,
+      "seccion": "7.1.47 G89 Ciclo fijo de perforación, reposo y salida (Grupo 09)"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-052",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-FRESA",
+      "pagina": 421,
+      "seccion": "7.1.53 G98 y 7.1.54 G99: retorno al punto inicial o al plano R al acabar cada agujero (pág. 422 para G99)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "HAAS-FRESA",
+      "pagina": 463,
+      "seccion": "7.5 Cancelación de un ciclo enlatado: permanece activo hasta G80, G00 o G01"
+    }
+  }
+]

@@ -1,0 +1,810 @@
+{
+  "_ayuda": "Correcciones hechas a mano tras cruzar indice.py con la lista de funciones G y M de cada manual. indice.py las fusiona en cada ejecución. Claves por control: G, M, S (sentencias) = {codigo: {descripcion, titulo (nº de sección, resuelve fichero y página), fichero, pagina, ciclo (true/false), nota}}. Si el código no existe en la parte automática se añade como fila nueva. G_extra, M_extra, S_extra = lista de filas adicionales con código repetido o duplicado (mismos campos más codigo). Una entrada con solo «nota» cuenta como anotada, no como corregida.",
+  "8055T": {
+    "G": {
+      "G68": {
+        "nota": "El parámetro D (retirada a 45° frente a retirada siguiendo el perfil) solo se ve bien en el dibujo: leer la pág. 359 del PDF. Usar el PDF (CALIDAD.md): los dibujos del ciclo (qué significan C, D, L, M, I sobre el perfil) y las figuras de funcionamiento no están en el Markdown; la sintaxis escrita sí. Figuras: pp. 352-383 según el ciclo."
+      },
+      "G83": {
+        "descripcion": "Ciclo fijo de taladrado axial / roscado con macho",
+        "nota": "El título de la sección (9.6) incluye el roscado con macho, que la tabla de funciones omite. El parámetro H5.5 queda dentro de una celda de tabla en pp. 384-385."
+      },
+      "G86": {
+        "nota": "La fórmula de las profundizaciones (B, B√2, B√3...) se perdió en la conversión: leer la pág. 395 del PDF. Usar el PDF (CALIDAD.md): también las figuras de entrada de rosca (A, L>0/L<0), pp. 394-396."
+      },
+      "G87": {
+        "nota": "La fórmula de las profundizaciones (B, B√2, B√3...) se perdió en la conversión: leer la pág. 398 del PDF. Usar el PDF (CALIDAD.md): el funcionamiento básico y las roscas de varias entradas tienen ejemplos aplanados (pp. 396-402)."
+      },
+      "G66": {
+        "nota": "Usar el PDF (CALIDAD.md): los dibujos del ciclo (qué significan C, D, L, M, I sobre el perfil) y las figuras de funcionamiento no están en el Markdown; la sintaxis escrita sí. Figuras: pp. 352-383 según el ciclo."
+      },
+      "G69": {
+        "nota": "Usar el PDF (CALIDAD.md): los dibujos del ciclo (qué significan C, D, L, M, I sobre el perfil) y las figuras de funcionamiento no están en el Markdown; la sintaxis escrita sí. Figuras: pp. 352-383 según el ciclo."
+      },
+      "G81": {
+        "nota": "Usar el PDF (CALIDAD.md): los dibujos del ciclo (qué significan C, D, L, M, I sobre el perfil) y las figuras de funcionamiento no están en el Markdown; la sintaxis escrita sí. Figuras: pp. 352-383 según el ciclo."
+      },
+      "G82": {
+        "nota": "Usar el PDF (CALIDAD.md): los dibujos del ciclo (qué significan C, D, L, M, I sobre el perfil) y las figuras de funcionamiento no están en el Markdown; la sintaxis escrita sí. Figuras: pp. 352-383 según el ciclo."
+      },
+      "G84": {
+        "nota": "Usar el PDF (CALIDAD.md): los dibujos del centro del arco (I/K) y las figuras de funcionamiento se perdieron (pp. 386-393)."
+      },
+      "G85": {
+        "nota": "Usar el PDF (CALIDAD.md): los dibujos del centro del arco (I/K) y las figuras de funcionamiento se perdieron (pp. 386-393)."
+      }
+    },
+    "M": {
+      "M06": {
+        "descripcion": "Código de cambio de herramienta"
+      },
+      "M41": {
+        "descripcion": "Gama de cabezal 1 (velocidad máxima limitada por MAXGEAR1)",
+        "nota": "Descripción propia del código: el manual la da junta con M42, M43, M44 (título «M41, M42, M43, M44. Cambio de gamas del cabezal» y su texto sobre las 4 gamas y MAXGEAR1-4)."
+      },
+      "M42": {
+        "descripcion": "Gama de cabezal 2 (velocidad máxima limitada por MAXGEAR2)",
+        "nota": "Descripción propia del código: el manual la da junta con M41, M43, M44 (título «M41, M42, M43, M44. Cambio de gamas del cabezal» y su texto sobre las 4 gamas y MAXGEAR1-4)."
+      },
+      "M43": {
+        "descripcion": "Gama de cabezal 3 (velocidad máxima limitada por MAXGEAR3)",
+        "nota": "Descripción propia del código: el manual la da junta con M41, M42, M44 (título «M41, M42, M43, M44. Cambio de gamas del cabezal» y su texto sobre las 4 gamas y MAXGEAR1-4)."
+      },
+      "M44": {
+        "descripcion": "Gama de cabezal 4 (velocidad máxima limitada por MAXGEAR4)",
+        "nota": "Descripción propia del código: el manual la da junta con M41, M42, M43 (título «M41, M42, M43, M44. Cambio de gamas del cabezal» y su texto sobre las 4 gamas y MAXGEAR1-4)."
+      }
+    }
+  },
+  "8055M": {
+    "G": {
+      "G67": {
+        "ciclo": true,
+        "nota": "Operación de desbaste dentro del ciclo de cajeras con islas (G66). Usar el PDF (CALIDAD.md): casi toda la explicación de las cajeras con islas es gráfica (contornos, islas, cotas; pp. 219-280)."
+      },
+      "G68": {
+        "ciclo": true,
+        "nota": "Operación de acabado dentro del ciclo de cajeras con islas (G66). Usar el PDF (CALIDAD.md): casi toda la explicación de las cajeras con islas es gráfica (contornos, islas, cotas; pp. 219-280)."
+      },
+      "G83": {
+        "nota": "El parámetro J y el retroceso fijo de 1 mm entre pasos solo están en el dibujo: leer la pág. 165 del PDF."
+      },
+      "G87": {
+        "nota": "El signo de J (sentido de mecanizado) solo está en el dibujo: leer la pág. 179 del PDF."
+      },
+      "G94": {
+        "nota": "Usar el PDF (CALIDAD.md): las fórmulas de Fx, Fy, Fc (pág. 66) quedaron ilegibles."
+      },
+      "G69": {
+        "nota": "Usar el PDF (CALIDAD.md): las figuras de geometría del ciclo (pp. 146-199 del cap. 9) no están en el Markdown; los parámetros escritos sí."
+      },
+      "G81": {
+        "nota": "Usar el PDF (CALIDAD.md): las figuras de geometría del ciclo (pp. 146-199 del cap. 9) no están en el Markdown; los parámetros escritos sí."
+      },
+      "G82": {
+        "nota": "Usar el PDF (CALIDAD.md): las figuras de geometría del ciclo (pp. 146-199 del cap. 9) no están en el Markdown; los parámetros escritos sí."
+      },
+      "G84": {
+        "nota": "Usar el PDF (CALIDAD.md): las figuras de geometría del ciclo (pp. 146-199 del cap. 9) no están en el Markdown; los parámetros escritos sí."
+      },
+      "G85": {
+        "nota": "Usar el PDF (CALIDAD.md): las figuras de geometría del ciclo (pp. 146-199 del cap. 9) no están en el Markdown; los parámetros escritos sí."
+      },
+      "G86": {
+        "nota": "Usar el PDF (CALIDAD.md): las figuras de geometría del ciclo (pp. 146-199 del cap. 9) no están en el Markdown; los parámetros escritos sí."
+      },
+      "G88": {
+        "nota": "Usar el PDF (CALIDAD.md): las figuras de geometría del ciclo (pp. 146-199 del cap. 9) no están en el Markdown; los parámetros escritos sí."
+      },
+      "G89": {
+        "nota": "Usar el PDF (CALIDAD.md): las figuras de geometría del ciclo (pp. 146-199 del cap. 9) no están en el Markdown; los parámetros escritos sí."
+      },
+      "G66": {
+        "nota": "Usar el PDF (CALIDAD.md): casi toda la explicación de las cajeras con islas es gráfica (contornos, islas, cotas; pp. 219-280)."
+      },
+      "G60": {
+        "nota": "Figuras de los mecanizados múltiples (pp. 201-218) perdidas: leer el PDF para la geometría."
+      },
+      "G61": {
+        "nota": "Figuras de los mecanizados múltiples (pp. 201-218) perdidas: leer el PDF para la geometría."
+      },
+      "G62": {
+        "nota": "Figuras de los mecanizados múltiples (pp. 201-218) perdidas: leer el PDF para la geometría."
+      },
+      "G63": {
+        "nota": "Figuras de los mecanizados múltiples (pp. 201-218) perdidas: leer el PDF para la geometría."
+      },
+      "G64": {
+        "nota": "Figuras de los mecanizados múltiples (pp. 201-218) perdidas: leer el PDF para la geometría."
+      },
+      "G65": {
+        "nota": "Figuras de los mecanizados múltiples (pp. 201-218) perdidas: leer el PDF para la geometría."
+      },
+      "G77": {
+        "nota": "En la tabla de la pág. 63 las columnas D y V están fusionadas; los indicadores son los del apéndice A (pág. 438)."
+      },
+      "G78": {
+        "nota": "En la tabla de la pág. 63 las columnas D y V están fusionadas; los indicadores son los del apéndice A (pág. 438)."
+      }
+    },
+    "M": {
+      "M41": {
+        "descripcion": "Gama de cabezal 1 (velocidad máxima limitada por MAXGEAR1)",
+        "nota": "Descripción propia del código: el manual la da junta con M42, M43, M44 (título 5.7.8 «M41, M42, M43, M44. Cambio de gamas del cabezal» y su texto sobre las 4 gamas y MAXGEAR1-4)."
+      },
+      "M42": {
+        "descripcion": "Gama de cabezal 2 (velocidad máxima limitada por MAXGEAR2)",
+        "nota": "Descripción propia del código: el manual la da junta con M41, M43, M44 (título 5.7.8 «M41, M42, M43, M44. Cambio de gamas del cabezal» y su texto sobre las 4 gamas y MAXGEAR1-4)."
+      },
+      "M43": {
+        "descripcion": "Gama de cabezal 3 (velocidad máxima limitada por MAXGEAR3)",
+        "nota": "Descripción propia del código: el manual la da junta con M41, M42, M44 (título 5.7.8 «M41, M42, M43, M44. Cambio de gamas del cabezal» y su texto sobre las 4 gamas y MAXGEAR1-4)."
+      },
+      "M44": {
+        "descripcion": "Gama de cabezal 4 (velocidad máxima limitada por MAXGEAR4)",
+        "nota": "Descripción propia del código: el manual la da junta con M41, M42, M43 (título 5.7.8 «M41, M42, M43, M44. Cambio de gamas del cabezal» y su texto sobre las 4 gamas y MAXGEAR1-4)."
+      },
+      "M03": {
+        "descripcion": "Arranque del cabezal a derechas (sentido horario)",
+        "nota": "Descripción propia del código: el manual la da junta con M04, M05 (título 5.7.5 «M03, M4, M5. Arranque y parada de cabezal» y los subtítulos M03/M04/M05)."
+      },
+      "M04": {
+        "descripcion": "Arranque del cabezal a izquierdas (sentido anti-horario)",
+        "nota": "Descripción propia del código: el manual la da junta con M03, M05 (título 5.7.5 «M03, M4, M5. Arranque y parada de cabezal» y los subtítulos M03/M04/M05)."
+      },
+      "M05": {
+        "descripcion": "Parada del cabezal",
+        "nota": "Descripción propia del código: el manual la da junta con M03, M04 (título 5.7.5 «M03, M4, M5. Arranque y parada de cabezal» y los subtítulos M03/M04/M05)."
+      }
+    },
+    "S": {
+      "Operadores y funciones": {
+        "fichero": "14-programacion-en-lenguaje-de-alto-nivel.md",
+        "pagina": 381,
+        "nota": "Apartado 13.4 (sin título propio en el Markdown: aparece como línea en negrita en la pág. 381)."
+      }
+    }
+  },
+  "HAAS-TORNO": {
+    "G": {
+      "G12": {
+        "ciclo": true,
+        "nota": "Fresado de cavidad circular con herramienta motorizada (eje C)."
+      },
+      "G13": {
+        "ciclo": true,
+        "nota": "Fresado de cavidad circular con herramienta motorizada (eje C)."
+      },
+      "G50": {
+        "nota": "G50 sale dos veces en la lista del manual: esta fila es el límite de velocidad del husillo (7.1.19); la otra, el desplazamiento de coordenadas globales (7.1.20). Ambos títulos están en la misma página PDF."
+      },
+      "G98": {
+        "nota": "En este torno G98/G99 son avance por minuto/por revolución, no el retorno de plano de los ciclos fijos del fresado.",
+        "ciclo": false
+      },
+      "G99": {
+        "nota": "En este torno G98/G99 son avance por minuto/por revolución, no el retorno de plano de los ciclos fijos del fresado.",
+        "ciclo": false
+      },
+      "G212": {
+        "descripcion": "Configuración automática de la herramienta",
+        "titulo": "7.1.74",
+        "nota": "No está en la lista del manual (solo G211); se define en la misma sección 7.1.74 que G211."
+      },
+      "G66": {
+        "descripcion": "Llamada a subprograma macro modal",
+        "nota": "Descripción propia del código: el manual la da junta con G67 (título «G66 ... modal / Modal G67 ... Cancelar»)."
+      },
+      "G67": {
+        "descripcion": "Cancelar la llamada modal a subprograma macro",
+        "nota": "Descripción propia del código: el manual la da junta con G66 (título «G66 ... modal / Modal G67 ... Cancelar»)."
+      },
+      "G71": {
+        "nota": "Usar el PDF (CALIDAD.md): el signo de U, W, I, K en cada cuadrante del plano ZX (relaciones de direcciones, pp. 392 y 399) solo está en el dibujo."
+      },
+      "G74": {
+        "nota": "Usar el PDF (CALIDAD.md): para saber qué parámetros son obligatorios: los asteriscos de «opcional» no se conservan de forma fiable (pp. 399-401)."
+      },
+      "G75": {
+        "nota": "Usar el PDF (CALIDAD.md): para saber qué parámetros son opcionales: los asteriscos no se conservan de forma fiable (pp. 402-404); dibujos perdidos."
+      },
+      "G70": {
+        "nota": "El ejemplo de programa (pp. 389-390) está aplanado en una línea: reconstruir los bloques con el PDF."
+      },
+      "G72": {
+        "nota": "El ejemplo de dos bloques y los dibujos (pp. 393-396) están aplanados o perdidos: leer el PDF."
+      },
+      "G76": {
+        "nota": "Las figuras F7.35/F7.36 (profundidades, ángulo A/2) tienen rótulos mal traducidos: leer el PDF."
+      },
+      "G80": {
+        "ciclo": false
+      },
+      "G105": {
+        "ciclo": false,
+        "nota": "Comando de barra servo (grupo 09 en la lista del manual): no es un ciclo de mecanizado."
+      }
+    },
+    "G_extra": [
+      {
+        "codigo": "G50",
+        "descripcion": "Establecer desplazamiento de coordenadas globales FANUC",
+        "titulo": "7.1.20",
+        "nota": "Segunda fila G50 de la lista del manual (la 1.ª es el límite de velocidad del husillo)."
+      }
+    ],
+    "M": {
+      "M112": {
+        "descripcion": "Soplado de aire del husillo secundario activado (opcional)",
+        "nota": "Descripción propia del código: el manual la da junta con M113 (lista de códigos M y título de su sección)."
+      },
+      "M113": {
+        "descripcion": "Soplado de aire del husillo secundario desactivado (opcional)",
+        "nota": "Descripción propia del código: el manual la da junta con M112 (lista de códigos M y título de su sección)."
+      },
+      "M114": {
+        "descripcion": "Freno del husillo secundario activado (opcional)",
+        "nota": "Descripción propia del código: el manual la da junta con M115 (lista de códigos M y título de su sección)."
+      },
+      "M115": {
+        "descripcion": "Freno del husillo secundario desactivado (opcional)",
+        "nota": "Descripción propia del código: el manual la da junta con M114 (lista de códigos M y título de su sección)."
+      },
+      "M130": {
+        "descripcion": "Mostrar medios de visualización",
+        "nota": "Descripción propia del código: el manual la da junta con M131 (lista de códigos M y título de su sección)."
+      },
+      "M131": {
+        "descripcion": "Cancelar medios de visualización",
+        "nota": "Descripción propia del código: el manual la da junta con M130 (lista de códigos M y título de su sección)."
+      },
+      "M138": {
+        "descripcion": "Variación de la velocidad del husillo activada"
+      },
+      "M146": {
+        "descripcion": "Abrazadera de apoyo fijo (opcional)"
+      },
+      "M147": {
+        "descripcion": "Desbloqueo de la abrazadera de apoyo fijo (opcional)",
+        "titulo": "8.1.45",
+        "nota": "Falta en el análisis automático: en la lista del manual el código sale partido («M146 / M1» y «47»)."
+      },
+      "M158": {
+        "descripcion": "Condensador de niebla encendido",
+        "nota": "Descripción propia del código: el manual la da junta con M159 (lista de códigos M y título de su sección)."
+      },
+      "M159": {
+        "descripcion": "Condensador de niebla apagado",
+        "nota": "Descripción propia del código: el manual la da junta con M158 (lista de códigos M y título de su sección)."
+      },
+      "M170": {
+        "descripcion": "Activar el freno del 4.º eje"
+      },
+      "M171": {
+        "descripcion": "Liberar el freno del 4.º eje"
+      },
+      "M174": {
+        "descripcion": "Ajuste programable de la presión del mandril principal"
+      },
+      "M175": {
+        "descripcion": "Ajuste programable de la presión del mandril del subhusillo"
+      },
+      "M183": {
+        "descripcion": "Chorro de aire automático activado",
+        "nota": "Descripción propia del código: el manual la da junta con M184 (lista de códigos M y título de su sección)."
+      },
+      "M184": {
+        "descripcion": "Chorro de aire automático desactivado",
+        "nota": "Descripción propia del código: el manual la da junta con M183 (lista de códigos M y título de su sección)."
+      },
+      "M214": {
+        "descripcion": "Freno de herramienta motorizada activado",
+        "nota": "Descripción propia del código: el manual la da junta con M215 (lista de códigos M y título de su sección)."
+      },
+      "M215": {
+        "descripcion": "Freno de herramienta motorizada desactivado",
+        "nota": "Descripción propia del código: el manual la da junta con M214 (lista de códigos M y título de su sección)."
+      },
+      "M00": {
+        "descripcion": "Detener el programa",
+        "nota": "Descripción propia del código: el manual la da junta con M01 (lista de códigos M y título de su sección)."
+      },
+      "M01": {
+        "descripcion": "Parada opcional del programa",
+        "nota": "Descripción propia del código: el manual la da junta con M00 (lista de códigos M y título de su sección)."
+      },
+      "M08": {
+        "descripcion": "Refrigerante activado",
+        "nota": "Descripción propia del código: el manual la da junta con M09 (lista de códigos M y título de su sección)."
+      },
+      "M09": {
+        "descripcion": "Refrigerante desactivado",
+        "nota": "Descripción propia del código: el manual la da junta con M08 (lista de códigos M y título de su sección)."
+      },
+      "M10": {
+        "descripcion": "Sujetar el mandril (abrazadera de mandril)",
+        "nota": "Descripción propia del código: el manual la da junta con M11 (lista de códigos M y título de su sección)."
+      },
+      "M11": {
+        "descripcion": "Soltar el mandril (abrazadera de liberación)",
+        "nota": "Descripción propia del código: el manual la da junta con M10 (lista de códigos M y título de su sección)."
+      },
+      "M12": {
+        "descripcion": "Chorro de aire automático activado (opcional)",
+        "nota": "Descripción propia del código: el manual la da junta con M13 (lista de códigos M y título de su sección)."
+      },
+      "M13": {
+        "descripcion": "Chorro de aire automático desactivado (opcional)",
+        "nota": "Descripción propia del código: el manual la da junta con M12 (lista de códigos M y título de su sección)."
+      },
+      "M14": {
+        "descripcion": "Freno del husillo principal activado (eje C opcional)",
+        "nota": "Descripción propia del código: el manual la da junta con M15 (lista de códigos M y título de su sección)."
+      },
+      "M15": {
+        "descripcion": "Freno del husillo principal desactivado (eje C opcional)",
+        "nota": "Descripción propia del código: el manual la da junta con M14 (lista de códigos M y título de su sección)."
+      },
+      "M38": {
+        "descripcion": "Variación de velocidad del husillo activada",
+        "nota": "Descripción propia del código: el manual la da junta con M39 (lista de códigos M y título de su sección)."
+      },
+      "M39": {
+        "descripcion": "Variación de velocidad del husillo desactivada",
+        "nota": "Descripción propia del código: el manual la da junta con M38 (lista de códigos M y título de su sección)."
+      },
+      "M41": {
+        "descripcion": "Marcha baja (opcional)",
+        "nota": "Descripción propia del código: el manual la da junta con M42 (lista de códigos M y título de su sección)."
+      },
+      "M42": {
+        "descripcion": "Marcha alta (opcional)",
+        "nota": "Descripción propia del código: el manual la da junta con M41 (lista de códigos M y título de su sección)."
+      },
+      "M85": {
+        "descripcion": "Apertura automática de la puerta (opcional)",
+        "nota": "Descripción propia del código: el manual la da junta con M86 (lista de códigos M y título de su sección)."
+      },
+      "M86": {
+        "descripcion": "Cierre automático de la puerta (opcional)",
+        "nota": "Descripción propia del código: el manual la da junta con M85 (lista de códigos M y título de su sección)."
+      },
+      "M88": {
+        "descripcion": "Refrigeración de alta presión activada (opcional)",
+        "nota": "Descripción propia del código: el manual la da junta con M89 (lista de códigos M y título de su sección)."
+      },
+      "M89": {
+        "descripcion": "Refrigeración de alta presión desactivada (opcional)",
+        "nota": "Descripción propia del código: el manual la da junta con M88 (lista de códigos M y título de su sección)."
+      },
+      "M90": {
+        "descripcion": "Entrada de abrazadera de fijación activada",
+        "nota": "Descripción propia del código: el manual la da junta con M91 (lista de códigos M y título de su sección)."
+      },
+      "M91": {
+        "descripcion": "Entrada de abrazadera de fijación desactivada",
+        "nota": "Descripción propia del código: el manual la da junta con M90 (lista de códigos M y título de su sección)."
+      },
+      "M104": {
+        "descripcion": "Extensión del brazo de la sonda (opcional)",
+        "nota": "Descripción propia del código: el manual la da junta con M105 (lista de códigos M y título de su sección)."
+      },
+      "M105": {
+        "descripcion": "Retracción del brazo de la sonda (opcional)",
+        "nota": "Descripción propia del código: el manual la da junta con M104 (lista de códigos M y título de su sección)."
+      },
+      "M321": {
+        "descripcion": "Extensión del husillo del contrapunto",
+        "nota": "Descripción propia del código: el manual la da junta con M322 (lista de códigos M y título de su sección)."
+      },
+      "M322": {
+        "descripcion": "Retracción del husillo del contrapunto",
+        "nota": "Descripción propia del código: el manual la da junta con M321 (lista de códigos M y título de su sección)."
+      },
+      "M334": {
+        "descripcion": "Incremento de P-Cool",
+        "nota": "Descripción propia del código: el manual la da junta con M335 (lista de códigos M y título de su sección)."
+      },
+      "M335": {
+        "descripcion": "Decremento de P-Cool",
+        "nota": "Descripción propia del código: el manual la da junta con M334 (lista de códigos M y título de su sección)."
+      },
+      "M373": {
+        "descripcion": "Soplador de aire de la herramienta (TAB) activado",
+        "nota": "Descripción propia del código: el manual la da junta con M374 (lista de códigos M y título de su sección)."
+      },
+      "M374": {
+        "descripcion": "Soplador de aire de la herramienta (TAB) desactivado",
+        "nota": "Descripción propia del código: el manual la da junta con M373 (lista de códigos M y título de su sección)."
+      },
+      "M388": {
+        "descripcion": "Refrigeración a través del husillo activada",
+        "nota": "Descripción propia del código: el manual la da junta con M389 (lista de códigos M y título de su sección)."
+      },
+      "M389": {
+        "descripcion": "Refrigeración a través del husillo desactivada",
+        "nota": "Descripción propia del código: el manual la da junta con M388 (lista de códigos M y título de su sección)."
+      },
+      "M51": {
+        "descripcion": "Activar el relé con código M integrado n.º 1 (de M51-M56)",
+        "nota": "Descripción propia del código: el manual la da junta con M52, M53, M54, M55, M56 (rango M51-M56 de la lista; el manual no los distingue más)."
+      },
+      "M52": {
+        "descripcion": "Activar el relé con código M integrado n.º 2 (de M51-M56)",
+        "nota": "Descripción propia del código: el manual la da junta con M51, M53, M54, M55, M56 (rango M51-M56 de la lista; el manual no los distingue más)."
+      },
+      "M53": {
+        "descripcion": "Activar el relé con código M integrado n.º 3 (de M51-M56)",
+        "nota": "Descripción propia del código: el manual la da junta con M51, M52, M54, M55, M56 (rango M51-M56 de la lista; el manual no los distingue más)."
+      },
+      "M54": {
+        "descripcion": "Activar el relé con código M integrado n.º 4 (de M51-M56)",
+        "nota": "Descripción propia del código: el manual la da junta con M51, M52, M53, M55, M56 (rango M51-M56 de la lista; el manual no los distingue más)."
+      },
+      "M55": {
+        "descripcion": "Activar el relé con código M integrado n.º 5 (de M51-M56)",
+        "nota": "Descripción propia del código: el manual la da junta con M51, M52, M53, M54, M56 (rango M51-M56 de la lista; el manual no los distingue más)."
+      },
+      "M56": {
+        "descripcion": "Activar el relé con código M integrado n.º 6 (de M51-M56)",
+        "nota": "Descripción propia del código: el manual la da junta con M51, M52, M53, M54, M55 (rango M51-M56 de la lista; el manual no los distingue más)."
+      },
+      "M61": {
+        "descripcion": "Desactivar el relé con código M integrado n.º 1 (de M61-M66)",
+        "nota": "Descripción propia del código: el manual la da junta con M62, M63, M64, M65, M66 (rango M61-M66 de la lista; el manual no los distingue más)."
+      },
+      "M62": {
+        "descripcion": "Desactivar el relé con código M integrado n.º 2 (de M61-M66)",
+        "nota": "Descripción propia del código: el manual la da junta con M61, M63, M64, M65, M66 (rango M61-M66 de la lista; el manual no los distingue más)."
+      },
+      "M63": {
+        "descripcion": "Desactivar el relé con código M integrado n.º 3 (de M61-M66)",
+        "nota": "Descripción propia del código: el manual la da junta con M61, M62, M64, M65, M66 (rango M61-M66 de la lista; el manual no los distingue más)."
+      },
+      "M64": {
+        "descripcion": "Desactivar el relé con código M integrado n.º 4 (de M61-M66)",
+        "nota": "Descripción propia del código: el manual la da junta con M61, M62, M63, M65, M66 (rango M61-M66 de la lista; el manual no los distingue más)."
+      },
+      "M65": {
+        "descripcion": "Desactivar el relé con código M integrado n.º 5 (de M61-M66)",
+        "nota": "Descripción propia del código: el manual la da junta con M61, M62, M63, M64, M66 (rango M61-M66 de la lista; el manual no los distingue más)."
+      },
+      "M66": {
+        "descripcion": "Desactivar el relé con código M integrado n.º 6 (de M61-M66)",
+        "nota": "Descripción propia del código: el manual la da junta con M61, M62, M63, M64, M65 (rango M61-M66 de la lista; el manual no los distingue más)."
+      },
+      "M121": {
+        "descripcion": "Relé con código M integrado y M-Fin n.º 1 (de M121-M126)",
+        "nota": "Descripción propia del código: el manual la da junta con M122, M123, M124, M125, M126 (rango M121-M126 de la lista; el manual no los distingue más)."
+      },
+      "M122": {
+        "descripcion": "Relé con código M integrado y M-Fin n.º 2 (de M121-M126)",
+        "nota": "Descripción propia del código: el manual la da junta con M121, M123, M124, M125, M126 (rango M121-M126 de la lista; el manual no los distingue más)."
+      },
+      "M123": {
+        "descripcion": "Relé con código M integrado y M-Fin n.º 3 (de M121-M126)",
+        "nota": "Descripción propia del código: el manual la da junta con M121, M122, M124, M125, M126 (rango M121-M126 de la lista; el manual no los distingue más)."
+      },
+      "M124": {
+        "descripcion": "Relé con código M integrado y M-Fin n.º 4 (de M121-M126)",
+        "nota": "Descripción propia del código: el manual la da junta con M121, M122, M123, M125, M126 (rango M121-M126 de la lista; el manual no los distingue más)."
+      },
+      "M125": {
+        "descripcion": "Relé con código M integrado y M-Fin n.º 5 (de M121-M126)",
+        "nota": "Descripción propia del código: el manual la da junta con M121, M122, M123, M124, M126 (rango M121-M126 de la lista; el manual no los distingue más)."
+      },
+      "M126": {
+        "descripcion": "Relé con código M integrado y M-Fin n.º 6 (de M121-M126)",
+        "nota": "Descripción propia del código: el manual la da junta con M121, M122, M123, M124, M125 (rango M121-M126 de la lista; el manual no los distingue más)."
+      },
+      "M23": {
+        "descripcion": "Chaflán al final de las roscas activado (G76/G92)",
+        "nota": "Texto de la sección 8.1.12 (pág. 472): «M23 / M24 Chaflán fuera de rosca Activado/Desactivado»; M23 realiza el chaflán y M24 no lo realiza."
+      },
+      "M24": {
+        "descripcion": "Chaflán al final de las roscas desactivado (G76/G92)",
+        "nota": "Texto de la sección 8.1.12 (pág. 472): «M23 / M24 Chaflán fuera de rosca Activado/Desactivado»; M23 realiza el chaflán y M24 no lo realiza."
+      }
+    }
+  },
+  "HAAS-FRESA": {
+    "G": {
+      "G12": {
+        "ciclo": true,
+        "nota": "Fresado de cavidad circular. La lista del manual da la página impresa «5» (error del manual)."
+      },
+      "G13": {
+        "ciclo": true,
+        "nota": "Fresado de cavidad circular. La lista del manual da la página impresa «5» (error del manual)."
+      },
+      "G70": {
+        "ciclo": true,
+        "nota": "Círculo de agujeros: se combina con un ciclo fijo activo."
+      },
+      "G71": {
+        "ciclo": true,
+        "nota": "Arco de agujeros: se combina con un ciclo fijo activo."
+      },
+      "G72": {
+        "ciclo": true,
+        "nota": "Agujeros a lo largo de un ángulo: se combina con un ciclo fijo activo."
+      },
+      "G83": {
+        "nota": "En el Markdown la lista de parámetros F/I/J/K sale desordenada (pp. 412-413): leer el PDF."
+      },
+      "G150": {
+        "ciclo": true,
+        "nota": "Fresado de cavidades de uso general. En el Markdown X/Y de posición inicial salen mezclados (pág. 433): leer el PDF."
+      },
+      "G174": {
+        "ciclo": true,
+        "nota": "«Grifo rígido» = roscado rígido con macho."
+      },
+      "G184": {
+        "ciclo": true,
+        "nota": "«Grifo rígido» = roscado rígido con macho."
+      },
+      "G66": {
+        "descripcion": "Llamada a subprograma macro modal",
+        "nota": "Descripción propia del código: el manual la da junta con G67 (título «G66 ... modal / Modal G67 ... Cancelar»)."
+      },
+      "G67": {
+        "descripcion": "Cancelar la llamada modal a subprograma macro",
+        "nota": "Descripción propia del código: el manual la da junta con G66 (título «G66 ... modal / Modal G67 ... Cancelar»)."
+      },
+      "G73": {
+        "nota": "Los dibujos de G73 (I/J/K frente a Q, pág. 404) tienen rótulos mal traducidos: leer el PDF."
+      },
+      "G81": {
+        "nota": "El programa de ejemplo (pág. 410) está aplanado en una línea: reconstruir los bloques con el PDF."
+      },
+      "G84": {
+        "nota": "La lista de parámetros tiene viñetas vacías y J partido, y el ejemplo está aplanado (pp. 415-416): leer el PDF."
+      },
+      "G80": {
+        "ciclo": false
+      },
+      "G98": {
+        "ciclo": false
+      },
+      "G99": {
+        "ciclo": false
+      }
+    },
+    "M": {
+      "M48": {
+        "descripcion": "Validar que el programa actual sea apropiado para el palé cargado",
+        "nota": "La lista del manual mezcla la página impresa (444) con la descripción."
+      },
+      "M104": {
+        "descripcion": "Extensión del brazo de la sonda"
+      },
+      "M105": {
+        "descripcion": "Retracción del brazo de la sonda"
+      },
+      "M116": {
+        "descripcion": "Mordaza de aire con chorro de virutas encendido",
+        "nota": "Descripción propia del código: el manual la da junta con M117 (lista de códigos M y título de su sección)."
+      },
+      "M117": {
+        "descripcion": "Mordaza de aire con chorro de virutas apagado",
+        "nota": "Descripción propia del código: el manual la da junta con M116 (lista de códigos M y título de su sección)."
+      },
+      "M130": {
+        "descripcion": "Mostrar medios de visualización",
+        "nota": "Descripción propia del código: el manual la da junta con M131 (lista de códigos M y título de su sección)."
+      },
+      "M131": {
+        "descripcion": "Cancelar medios de visualización",
+        "nota": "Descripción propia del código: el manual la da junta con M130 (lista de códigos M y título de su sección)."
+      },
+      "M138": {
+        "descripcion": "Variación de velocidad del husillo activada"
+      },
+      "M139": {
+        "descripcion": "Variación de velocidad del husillo desactivada"
+      },
+      "M158": {
+        "descripcion": "Condensador de niebla encendido",
+        "nota": "Descripción propia del código: el manual la da junta con M159 (lista de códigos M y título de su sección)."
+      },
+      "M159": {
+        "descripcion": "Condensador de niebla apagado",
+        "nota": "Descripción propia del código: el manual la da junta con M158 (lista de códigos M y título de su sección)."
+      },
+      "M180": {
+        "descripcion": "Apertura automática de ventanas",
+        "nota": "Descripción propia del código: el manual la da junta con M181 (lista de códigos M y título de su sección)."
+      },
+      "M181": {
+        "descripcion": "Cierre automático de ventanas",
+        "nota": "Descripción propia del código: el manual la da junta con M180 (lista de códigos M y título de su sección)."
+      },
+      "M56": {
+        "descripcion": "Activar el relé con código M incorporado n.º 6 (de M51-M56)",
+        "titulo": "8.1.23",
+        "nota": "Falta en el análisis automático: la lista solo recoge M51-M55 pero el título 8.1.23 cita M51-M56. Descripción propia del código: el manual la da junta con M51, M52, M53, M54, M55 (rango M51-M56 (título 8.1.23); el manual no los distingue más)."
+      },
+      "M66": {
+        "descripcion": "Desactivar el relé con código M integrado n.º 6 (de M61-M66)",
+        "titulo": "8.1.25",
+        "nota": "Falta en el análisis automático: la lista solo recoge M61-M65 pero el título 8.1.25 cita M61-M66. Descripción propia del código: el manual la da junta con M61, M62, M63, M64, M65 (rango M61-M66 (título 8.1.25); el manual no los distingue más)."
+      },
+      "M140": {
+        "descripcion": "MQL en modo continuo",
+        "titulo": "8.1.48",
+        "nota": "Falta en el análisis automático: no está en la lista de códigos M del manual, solo en el título 8.1.48."
+      },
+      "M141": {
+        "descripcion": "MQL en modo de chorro único",
+        "titulo": "8.1.48",
+        "nota": "Falta en el análisis automático: no está en la lista de códigos M del manual, solo en el título 8.1.48."
+      },
+      "M142": {
+        "descripcion": "Detener MQL",
+        "titulo": "8.1.48",
+        "nota": "Falta en el análisis automático: no está en la lista de códigos M del manual, solo en el título 8.1.48."
+      },
+      "M03": {
+        "descripcion": "Husillo en avance (sentido de avance)",
+        "nota": "Descripción propia del código: el manual la da junta con M04, M05 (lista de códigos M y título de su sección)."
+      },
+      "M04": {
+        "descripcion": "Husillo en retroceso (sentido inverso)",
+        "nota": "Descripción propia del código: el manual la da junta con M03, M05 (lista de códigos M y título de su sección)."
+      },
+      "M05": {
+        "descripcion": "Parada del husillo",
+        "nota": "Descripción propia del código: el manual la da junta con M03, M04 (lista de códigos M y título de su sección)."
+      },
+      "M08": {
+        "descripcion": "Refrigerante activado",
+        "nota": "Descripción propia del código: el manual la da junta con M09 (lista de códigos M y título de su sección)."
+      },
+      "M09": {
+        "descripcion": "Refrigerante desactivado",
+        "nota": "Descripción propia del código: el manual la da junta con M08 (lista de códigos M y título de su sección)."
+      },
+      "M10": {
+        "descripcion": "Activar el freno del 4.º eje",
+        "nota": "Descripción propia del código: el manual la da junta con M11 (lista de códigos M y título de su sección)."
+      },
+      "M11": {
+        "descripcion": "Liberar el freno del 4.º eje",
+        "nota": "Descripción propia del código: el manual la da junta con M10 (lista de códigos M y título de su sección)."
+      },
+      "M12": {
+        "descripcion": "Activar el freno del 5.º eje",
+        "nota": "Descripción propia del código: el manual la da junta con M13 (lista de códigos M y título de su sección)."
+      },
+      "M13": {
+        "descripcion": "Liberar el freno del 5.º eje",
+        "nota": "Descripción propia del código: el manual la da junta con M12 (lista de códigos M y título de su sección)."
+      },
+      "M41": {
+        "descripcion": "Anulación de marcha baja",
+        "nota": "Descripción propia del código: el manual la da junta con M42 (lista de códigos M y título de su sección)."
+      },
+      "M42": {
+        "descripcion": "Anulación de marcha alta",
+        "nota": "Descripción propia del código: el manual la da junta con M41 (lista de códigos M y título de su sección)."
+      },
+      "M70": {
+        "descripcion": "Sujeción de la pieza (abrazadera de sujeción)",
+        "nota": "Descripción propia del código: el manual la da junta con M71 (lista de códigos M y título de su sección)."
+      },
+      "M71": {
+        "descripcion": "Liberación de la sujeción de la pieza",
+        "nota": "Descripción propia del código: el manual la da junta con M70 (lista de códigos M y título de su sección)."
+      },
+      "M73": {
+        "descripcion": "Chorro de aire de la herramienta (TAB) encendido",
+        "nota": "Descripción propia del código: el manual la da junta con M74 (lista de códigos M y título de su sección)."
+      },
+      "M74": {
+        "descripcion": "Chorro de aire de la herramienta (TAB) apagado",
+        "nota": "Descripción propia del código: el manual la da junta con M73 (lista de códigos M y título de su sección)."
+      },
+      "M80": {
+        "descripcion": "Apertura automática de la puerta",
+        "nota": "Descripción propia del código: el manual la da junta con M81 (lista de códigos M y título de su sección)."
+      },
+      "M81": {
+        "descripcion": "Cierre automático de la puerta",
+        "nota": "Descripción propia del código: el manual la da junta con M80 (lista de códigos M y título de su sección)."
+      },
+      "M83": {
+        "descripcion": "Pistola de aire comprimido automática encendida",
+        "nota": "Descripción propia del código: el manual la da junta con M84 (lista de códigos M y título de su sección)."
+      },
+      "M84": {
+        "descripcion": "Pistola de aire comprimido automática apagada",
+        "nota": "Descripción propia del código: el manual la da junta con M83 (lista de códigos M y título de su sección)."
+      },
+      "M88": {
+        "descripcion": "Refrigeración a través del husillo activada",
+        "nota": "Descripción propia del código: el manual la da junta con M89 (lista de códigos M y título de su sección)."
+      },
+      "M89": {
+        "descripcion": "Refrigeración a través del husillo desactivada",
+        "nota": "Descripción propia del código: el manual la da junta con M88 (lista de códigos M y título de su sección)."
+      },
+      "M90": {
+        "descripcion": "Entrada de abrazadera de fijación activada",
+        "nota": "Descripción propia del código: el manual la da junta con M91 (lista de códigos M y título de su sección)."
+      },
+      "M91": {
+        "descripcion": "Entrada de abrazadera de fijación desactivada",
+        "nota": "Descripción propia del código: el manual la da junta con M90 (lista de códigos M y título de su sección)."
+      },
+      "M183": {
+        "descripcion": "Boquilla de aire automática encendida",
+        "nota": "Descripción propia del código: el manual la da junta con M184 (lista de códigos M y título de su sección)."
+      },
+      "M184": {
+        "descripcion": "Boquilla de aire automática apagada",
+        "nota": "Descripción propia del código: el manual la da junta con M183 (lista de códigos M y título de su sección)."
+      },
+      "M21": {
+        "descripcion": "Función M de usuario opcional con M-Fin n.º 1 (de M21-M25)",
+        "nota": "Descripción propia del código: el manual la da junta con M22, M23, M24, M25 (rango M21-M25 de la lista; el manual no los distingue más)."
+      },
+      "M22": {
+        "descripcion": "Función M de usuario opcional con M-Fin n.º 2 (de M21-M25)",
+        "nota": "Descripción propia del código: el manual la da junta con M21, M23, M24, M25 (rango M21-M25 de la lista; el manual no los distingue más)."
+      },
+      "M23": {
+        "descripcion": "Función M de usuario opcional con M-Fin n.º 3 (de M21-M25)",
+        "nota": "Descripción propia del código: el manual la da junta con M21, M22, M24, M25 (rango M21-M25 de la lista; el manual no los distingue más)."
+      },
+      "M24": {
+        "descripcion": "Función M de usuario opcional con M-Fin n.º 4 (de M21-M25)",
+        "nota": "Descripción propia del código: el manual la da junta con M21, M22, M23, M25 (rango M21-M25 de la lista; el manual no los distingue más)."
+      },
+      "M25": {
+        "descripcion": "Función M de usuario opcional con M-Fin n.º 5 (de M21-M25)",
+        "nota": "Descripción propia del código: el manual la da junta con M21, M22, M23, M24 (rango M21-M25 de la lista; el manual no los distingue más)."
+      },
+      "M51": {
+        "descripcion": "Activar el relé con código M incorporado n.º 1 (de M51-M56)",
+        "nota": "Descripción propia del código: el manual la da junta con M52, M53, M54, M55, M56 (rango M51-M56 (título 8.1.23); el manual no los distingue más)."
+      },
+      "M52": {
+        "descripcion": "Activar el relé con código M incorporado n.º 2 (de M51-M56)",
+        "nota": "Descripción propia del código: el manual la da junta con M51, M53, M54, M55, M56 (rango M51-M56 (título 8.1.23); el manual no los distingue más)."
+      },
+      "M53": {
+        "descripcion": "Activar el relé con código M incorporado n.º 3 (de M51-M56)",
+        "nota": "Descripción propia del código: el manual la da junta con M51, M52, M54, M55, M56 (rango M51-M56 (título 8.1.23); el manual no los distingue más)."
+      },
+      "M54": {
+        "descripcion": "Activar el relé con código M incorporado n.º 4 (de M51-M56)",
+        "nota": "Descripción propia del código: el manual la da junta con M51, M52, M53, M55, M56 (rango M51-M56 (título 8.1.23); el manual no los distingue más)."
+      },
+      "M55": {
+        "descripcion": "Activar el relé con código M incorporado n.º 5 (de M51-M56)",
+        "nota": "Descripción propia del código: el manual la da junta con M51, M52, M53, M54, M56 (rango M51-M56 (título 8.1.23); el manual no los distingue más)."
+      },
+      "M61": {
+        "descripcion": "Desactivar el relé con código M integrado n.º 1 (de M61-M66)",
+        "nota": "Descripción propia del código: el manual la da junta con M62, M63, M64, M65, M66 (rango M61-M66 (título 8.1.25); el manual no los distingue más)."
+      },
+      "M62": {
+        "descripcion": "Desactivar el relé con código M integrado n.º 2 (de M61-M66)",
+        "nota": "Descripción propia del código: el manual la da junta con M61, M63, M64, M65, M66 (rango M61-M66 (título 8.1.25); el manual no los distingue más)."
+      },
+      "M63": {
+        "descripcion": "Desactivar el relé con código M integrado n.º 3 (de M61-M66)",
+        "nota": "Descripción propia del código: el manual la da junta con M61, M62, M64, M65, M66 (rango M61-M66 (título 8.1.25); el manual no los distingue más)."
+      },
+      "M64": {
+        "descripcion": "Desactivar el relé con código M integrado n.º 4 (de M61-M66)",
+        "nota": "Descripción propia del código: el manual la da junta con M61, M62, M63, M65, M66 (rango M61-M66 (título 8.1.25); el manual no los distingue más)."
+      },
+      "M65": {
+        "descripcion": "Desactivar el relé con código M integrado n.º 5 (de M61-M66)",
+        "nota": "Descripción propia del código: el manual la da junta con M61, M62, M63, M64, M66 (rango M61-M66 (título 8.1.25); el manual no los distingue más)."
+      }
+    }
+  }
+}

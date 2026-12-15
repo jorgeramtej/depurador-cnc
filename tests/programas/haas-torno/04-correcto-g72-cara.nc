@@ -1,0 +1,17 @@
+(SINTETICO)
+(Prueba: G72 desbasta en la cara, dos avisos pendientes E112 - D-046 y D-054)
+T101
+G00 G18 G21 G40 G80 G99
+G54
+G97 S800 M03
+G00 X32. Z2.
+G72 P10 Q20 D1. U0.2 W0.1 F0.25
+N10 G01 Z-3. F0.1
+G01 X20.
+X16. Z-1.
+G01 Z0.
+N20 X0.
+G70 P10 Q20
+G00 X100. Z50.
+M05
+M30

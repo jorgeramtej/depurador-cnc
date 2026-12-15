@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-usb/
+__pycache__/
+.venv/
+.superpowers/
+
+# Material con derechos de autor de los fabricantes: se queda en el disco, no se publica
+docs/manuales/*.pdf
+docs/manuales/md/
+tests/programas/manuales-haas/

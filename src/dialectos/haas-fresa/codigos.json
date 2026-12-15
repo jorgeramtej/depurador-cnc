@@ -1,0 +1,4577 @@
+[
+  {
+    "codigo": "G00",
+    "descripcion": "Posicionamiento rápido",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "A",
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 356,
+      "seccion": "7.1.1 G00 Posicionamiento de movimiento rápido (Grupo 01)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 01). Cancela un ciclo fijo activo, igual que G80 (pág. 356). E: velocidad del rápido como porcentaje.",
+    "trayectoria": "rapido"
+  },
+  {
+    "codigo": "G01",
+    "descripcion": "Interpolación lineal",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "A",
+        "B",
+        "C",
+        "F"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 357,
+      "seccion": "7.1.2 G01 Interpolación lineal de movimiento (Grupo 01)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 01); permanece hasta G00, G02 o G03 (pág. 357). Cancela un ciclo fijo activo (pág. 463). El manual lista F sin asterisco de opcional. Admite ,R (redondeo) y ,C (chaflán), que no se simulan.",
+    "trayectoria": "lineal"
+  },
+  {
+    "codigo": "G02",
+    "descripcion": "Interpolación circular en sentido horario",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "A",
+        "I",
+        "J",
+        "K",
+        "R",
+        "F"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 359,
+      "seccion": "7.1.3 Movimiento de interpolación circular G02 CW / G03 CCW (Grupo 01)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 01). Centro con I, J, K desde el punto de partida (incrementales) o radio R: positivo hasta 180 grados, negativo más de 180 (pág. 359). Un círculo completo exige I, J o K y no lleva punto final.",
+    "trayectoria": "arcoHorario"
+  },
+  {
+    "codigo": "G03",
+    "descripcion": "Interpolación circular en sentido antihorario",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "A",
+        "I",
+        "J",
+        "K",
+        "R",
+        "F"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 359,
+      "seccion": "7.1.3 Movimiento de interpolación circular G02 CW / G03 CCW (Grupo 01)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 01). Igual que G02 en sentido contrario (pág. 359).",
+    "trayectoria": "arcoAntihorario"
+  },
+  {
+    "codigo": "G04",
+    "descripcion": "Temporización (tiempo de espera)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "P"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 366,
+      "seccion": "7.1.4 G04 Tiempo de permanencia (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). P: tiempo de espera en segundos o milisegundos (pág. 366). Los valores P son modales: sirven también a un ciclo fijo activo."
+  },
+  {
+    "codigo": "G09",
+    "descripcion": "Parada exacta",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 366,
+      "seccion": "7.1.5 G09 Parada exacta (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). Afecta solo al bloque donde se programa (pág. 366)."
+  },
+  {
+    "codigo": "G10",
+    "descripcion": "Programar valores de los desplazamientos (offsets)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 367,
+      "seccion": "7.1.6 Desplazamientos de conjunto G10 (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G12",
+    "descripcion": "Fresado de cajera circular en sentido horario",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "D",
+        "F",
+        "I",
+        "K",
+        "Q",
+        "L",
+        "Z"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 368,
+      "seccion": "7.1.7 Fresado de cavidades circulares G12 en sentido horario / Fresado de cavidades circulares"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). Usa el plano XY (G17) y la compensación de radio sin programar G41 o G42; D es el desplazamiento del radio o diámetro de la herramienta (pág. 368). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G13",
+    "descripcion": "Fresado de cajera circular en sentido antihorario",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "D",
+        "F",
+        "I",
+        "K",
+        "Q",
+        "L",
+        "Z"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 368,
+      "seccion": "7.1 Fresado de cajera circular en sentido antihorario"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). Igual que G12 en sentido contrario (pág. 368). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G17",
+    "descripcion": "Selección del plano XY",
+    "grupoModal": "plano",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 371,
+      "seccion": "7.1.8 Selección de plano G17 XY / G18 XZ / G19 YZ (Grupo 02)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 02). Plano de G02, G03, G12 y G13; con G41 o G42 el movimiento circular debe ser en el plano XY (pág. 371)."
+  },
+  {
+    "codigo": "G18",
+    "descripcion": "Selección del plano XZ",
+    "grupoModal": "plano",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 371,
+      "seccion": "7.1.8 Selección de plano G17 XY / G18 XZ / G19 YZ (Grupo 02)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 02) (pág. 371)."
+  },
+  {
+    "codigo": "G19",
+    "descripcion": "Selección del plano YZ",
+    "grupoModal": "plano",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 371,
+      "seccion": "7.1.8 Selección de plano G17 XY / G18 XZ / G19 YZ (Grupo 02)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 02) (pág. 371)."
+  },
+  {
+    "codigo": "G20",
+    "descripcion": "Seleccionar pulgadas",
+    "grupoModal": "unidades",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 371,
+      "seccion": "7.1.9 G20 Seleccionar pulgadas / G21 Seleccionar sistema métrico (Grupo 06)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 06). El ajuste 9 elige pulgadas o milímetros; G20 da alarma si el ajuste 9 no está en pulgadas (pág. 371). Valor al encender: D-049."
+  },
+  {
+    "codigo": "G21",
+    "descripcion": "Seleccionar milímetros",
+    "grupoModal": "unidades",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 371,
+      "seccion": "7.1.9 G20 Seleccionar pulgadas / G21 Seleccionar sistema métrico (Grupo 06)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 06) (pág. 371). Valor al encender: D-049."
+  },
+  {
+    "codigo": "G28",
+    "descripcion": "Retorno al cero de máquina",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "A",
+        "B"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 371,
+      "seccion": "7.1.10 G28 Regreso al punto cero de la máquina (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). Sin ejes, devuelve todos al cero de máquina; con ejes, va a esas posiciones y después al cero, que guarda como punto de referencia de G29 (pág. 371). No se simula: se desconoce el cero máquina.",
+    "suprimeMovimiento": "destinoDesconocido",
+    "sinEjes": "todos"
+  },
+  {
+    "codigo": "G29",
+    "descripcion": "Retorno desde el punto de referencia",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "A",
+        "B"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 372,
+      "seccion": "7.1.11 G29 Retorno desde el punto de referencia (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). Mueve los ejes al punto de referencia guardado por G28 y después a la posición programada (pág. 372). No se simula: se desconoce el punto de referencia.",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G31",
+    "descripcion": "Avance hasta salto del palpador",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "A",
+        "B",
+        "C",
+        "F"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 372,
+      "seccion": "7.1.12 G31 Alimentación hasta omitir (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). Opción con palpador (pág. 372). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G35",
+    "descripcion": "Medición automática del diámetro de la herramienta",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 374,
+      "seccion": "7.1.13 G35 Medición automática del diámetro de la herramienta (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). Opción con palpador (pág. 374). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G36",
+    "descripcion": "Medición automática del desplazamiento de trabajo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 376,
+      "seccion": "7.1.14 G36 Medición automática de la compensación de trabajo (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). Opción con palpador (pág. 376). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G37",
+    "descripcion": "Medición automática del desplazamiento de herramienta",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 378,
+      "seccion": "7.1.15 G37 Medición automática de la compensación de herramientas (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). Opción con palpador (pág. 378). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G40",
+    "descripcion": "Cancelar la compensación de radio de herramienta",
+    "grupoModal": "compRadio",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "porDefecto": true,
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 379,
+      "seccion": "7.1.16 Cancelación de la compensación de corte G40 (Grupo 07)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 07). Es la configuración al encender la máquina (pág. 249, compensación de la herramienta de corte)."
+  },
+  {
+    "codigo": "G41",
+    "descripcion": "Compensación de radio de herramienta a la izquierda (2D)",
+    "grupoModal": "compRadio",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "D"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 379,
+      "seccion": "7.1.17 G41 Compensación de cortador 2D izquierda / G42 Compensación de cortador 2D."
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 07). La herramienta va a la izquierda de la trayectoria programada; el desplazamiento se elige con la dirección D (el texto extraído dice «AD»); con valor negativo actúa como G42 (pág. 379)."
+  },
+  {
+    "codigo": "G42",
+    "descripcion": "Compensación de radio de herramienta a la derecha (2D)",
+    "grupoModal": "compRadio",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "D"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 379,
+      "seccion": "7.1.17 G41 Compensación de cortador 2D izquierda / G42 Compensación de cortador 2D."
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 07). A la derecha de la trayectoria programada (pág. 379)."
+  },
+  {
+    "codigo": "G43",
+    "descripcion": "Compensación de longitud de herramienta positiva",
+    "grupoModal": "compLongitud",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "H"
+      ],
+      "opcionales": [
+        "Z"
+      ]
+    },
+    "incompatibleCon": [
+      "G44"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 380,
+      "seccion": "7.1.18 G43 Compensación de longitud de herramienta + (Agregar) / G44"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 08). Suma la longitud de la página de desplazamientos a la posición del eje; H distinto de cero elige la entrada (pág. 380). El corrector va en H (no en D). Persistencia con M30 y G49: D-050."
+  },
+  {
+    "codigo": "G44",
+    "descripcion": "Compensación de longitud de herramienta negativa",
+    "grupoModal": "compLongitud",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "H"
+      ],
+      "opcionales": [
+        "Z"
+      ]
+    },
+    "incompatibleCon": [
+      "G43"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 380,
+      "seccion": "7.1.18 G43 Compensación de longitud de herramienta + (Agregar) / G44"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 08). Resta la longitud (pág. 380). Persistencia: D-050."
+  },
+  {
+    "codigo": "G47",
+    "descripcion": "Grabado de texto",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 381,
+      "seccion": "7.1.19 G47 Grabado de texto (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). Solo en el plano G17 en fresadoras (pág. 381). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G49",
+    "descripcion": "Cancelar la compensación de longitud de herramienta",
+    "grupoModal": "compLongitud",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 387,
+      "seccion": "7.1.20 G49 Cancelación de compensación de longitud de herramienta (Grupo 08)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 08). Cancela G43, G44 y G143 (pág. 387). El manual dice que H0, M30 y RESET también la cancelan; otra página dice que M30 ya no lo hace (D-050)."
+  },
+  {
+    "codigo": "G50",
+    "descripcion": "Cancelar el escalado",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 387,
+      "seccion": "7.1.21 G50 Cancelar escalado (Grupo 11)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 11 (pág. 387). Opción de escalado. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G51",
+    "descripcion": "Escalado",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 387,
+      "seccion": "7.1.22 Escala G51 (Grupo 11)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 11 (pág. 387). Opción de escalado. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G52",
+    "descripcion": "Establecer el sistema de coordenadas de trabajo local",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 392,
+      "seccion": "7.1.23 G52 Establecer sistema de coordenadas de trabajo (Grupo 00 o 12)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00 o 12 según el ajuste 33 (con FANUC, grupo 00) (pág. 392). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G53",
+    "descripcion": "Selección de coordenadas de máquina (no modal)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 392,
+      "seccion": "7.1.24 G53 Selección de coordenadas de máquina no modal (Grupo"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). Coordenadas de máquina (pág. 392). No se simula: se desconoce el cero máquina.",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G54",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 1",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 393,
+      "seccion": "7.1.25 G54-G59 Seleccionar sistema de coordenadas de trabajo n.° 1 - n.° 6 (Grupo"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12): sistema de coordenadas de trabajo (pág. 393). El valor del desplazamiento no está en el programa."
+  },
+  {
+    "codigo": "G55",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 2",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 393,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 2"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12): sistema de coordenadas de trabajo (pág. 393). El valor del desplazamiento no está en el programa."
+  },
+  {
+    "codigo": "G56",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 3",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 393,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 3"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12): sistema de coordenadas de trabajo (pág. 393). El valor del desplazamiento no está en el programa."
+  },
+  {
+    "codigo": "G57",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 4",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 393,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 4"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12): sistema de coordenadas de trabajo (pág. 393). El valor del desplazamiento no está en el programa."
+  },
+  {
+    "codigo": "G58",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 5",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 393,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 5"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12): sistema de coordenadas de trabajo (pág. 393). El valor del desplazamiento no está en el programa."
+  },
+  {
+    "codigo": "G59",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 6",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 393,
+      "seccion": "7.1.25 G54-G59 Seleccionar sistema de coordenadas de trabajo n.° 1 - n.° 6 (Grupo"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12): sistema de coordenadas de trabajo (pág. 393). El valor del desplazamiento no está en el programa."
+  },
+  {
+    "codigo": "G60",
+    "descripcion": "Posicionamiento unidireccional",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 393,
+      "seccion": "7.1.26 Posicionamiento unidireccional G60 (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). Solo para compatibilidad con sistemas antiguos (pág. 393). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G61",
+    "descripcion": "Modo de parada exacta",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 393,
+      "seccion": "7.1.27 Modo de parada exacta G61 (Grupo 15)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 15: modal; los ejes se detienen exactamente al final de cada movimiento (pág. 393). Sin campo en el estado. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G64",
+    "descripcion": "Cancelar la parada exacta (G61)",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 393,
+      "seccion": "7.1.28 G64 Cancela el modo de parada exacta (Grupo 15)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 15 (pág. 393). Sin campo en el estado. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G65",
+    "descripcion": "Llamada a macrosubprograma con argumentos",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 393,
+      "seccion": "7.1.29 Opción de llamada a subprograma macro G65 (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G66",
+    "descripcion": "Llamada modal a macrosubprograma",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 395,
+      "seccion": "7.1.30 Opción de llamada a subprograma macro modal G66 / Modal G67 Llamada a subprograma macro Cancelar(Grupo "
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00 en la lista del manual, pero modal hasta G67 (pág. 395). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G67",
+    "descripcion": "Cancelar la llamada modal a macrosubprograma",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 395,
+      "seccion": "7.1.30 Opción de llamada a subprograma macro modal G66 / Modal G67 Llamada a subprograma macro Cancelar(Grupo "
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G68",
+    "descripcion": "Rotación",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 397,
+      "seccion": "7.1.31 Rotación G68 (Grupo 16)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 16 (pág. 397). Opción de rotación y escalado. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G69",
+    "descripcion": "Cancelar la rotación G68",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 401,
+      "seccion": "7.1.32 G69 Cancelar rotación (Grupo 16)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 16 (pág. 401). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G70",
+    "descripcion": "Círculo de agujeros para pernos",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "I",
+        "L"
+      ],
+      "opcionales": [
+        "J"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 401,
+      "seccion": "7.1.33 Círculo de orificios para pernos G70 (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). NO es un ciclo de torno aquí: reparte L agujeros por un círculo de radio I desde el ángulo J (grados antihorarios desde las 3 en punto). Exige un ciclo fijo activo (G73, G74, G76, G77 o G81 a G89) que se ejecuta en cada posición; se usa con L0 en el ciclo para no taladrar en el centro (págs. 401 y 462). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G71",
+    "descripcion": "Arco de agujeros para pernos",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "I",
+        "K",
+        "L"
+      ],
+      "opcionales": [
+        "J"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 402,
+      "seccion": "7.1.34 Arco del orificio del perno G71 (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). Como G70 pero a lo largo de un arco: K es el espaciado angular (+ o −) (pág. 402). Exige un ciclo fijo activo. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G72",
+    "descripcion": "Agujeros para pernos a lo largo de un ángulo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "I",
+        "L"
+      ],
+      "opcionales": [
+        "J"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 402,
+      "seccion": "7.1.35 Agujeros para pernos G72 en ángulo (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). Reparte L agujeros en línea recta con distancia I y ángulo J (pág. 402). Exige un ciclo fijo activo. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G73",
+    "descripcion": "Taladrado con picoteo de alta velocidad",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "Z",
+        "R",
+        "F"
+      ],
+      "opcionales": [
+        "I",
+        "J",
+        "K",
+        "L",
+        "P",
+        "Q",
+        "X",
+        "Y"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 403,
+      "seccion": "7.1.36 G73 Ciclo fijo de perforación intermitente de alta velocidad (Grupo 09)"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-053",
+    "notas": "Modal (grupo 09): permanece activo hasta G80, G00 o G01 (pág. 463). Tres modos: I, J y K; K y Q; o solo Q. I, J, K y Q son siempre positivos; el retroceso entre picoteos lo da el ajuste 22 (págs. 403-404 y 509). El modo K y Q no está claro (D-053)."
+  },
+  {
+    "codigo": "G74",
+    "descripcion": "Roscado con macho a izquierdas (ciclo inverso)",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "F",
+        "J",
+        "L",
+        "R",
+        "X",
+        "Y",
+        "Q",
+        "Z"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 405,
+      "seccion": "7.1.37 G74 Ciclo enlatado de grifo inverso (Grupo 09)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 09) (pág. 405). Solo se reconoce: el manual no lo presenta como G84 con el husillo invertido (G174 y G184 son otros ciclos de roscado rígido). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G76",
+    "descripcion": "Mandrinado fino",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "F",
+        "I",
+        "J",
+        "L",
+        "P",
+        "Q",
+        "R",
+        "X",
+        "Y",
+        "Z"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 405,
+      "seccion": "7.1.38 G76 Ciclo fijo de mandrinado fino (Grupo 09)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 09) (pág. 405). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G77",
+    "descripcion": "Mandrinado inverso",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "F",
+        "I",
+        "J",
+        "L",
+        "Q",
+        "R",
+        "X",
+        "Y",
+        "Z"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 407,
+      "seccion": "7.1.39 G77 Ciclo enlatado de perforación posterior (Grupo 09)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 09) (pág. 407). Vuelve al punto inicial sin G98 (pág. 409). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G80",
+    "descripcion": "Cancelar ciclo fijo",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 409,
+      "seccion": "7.1.40 G80 Cancelación de ciclo enlatado (Grupo 09)"
+    },
+    "estado": "verificado",
+    "notas": "Cancela todos los ciclos fijos activos; G00 y G01 también los cancelan (pág. 409 y apartado 7.5, pág. 463)."
+  },
+  {
+    "codigo": "G81",
+    "descripcion": "Taladrado",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "Z",
+        "R",
+        "F"
+      ],
+      "opcionales": [
+        "E",
+        "L",
+        "X",
+        "Y"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 409,
+      "seccion": "7.1.41 Ciclo de perforación preprogramado G81 (Grupo 09)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 09): permanece activo hasta G80, G00 o G01 (pág. 463). Z, R y F son obligatorios en todos los ciclos (pág. 463; el listado de G81 marca R como opcional, D-051). Usa el sentido del husillo vigente (M03, M04 o M05) y M03 si no hay ninguno (pág. 409)."
+  },
+  {
+    "codigo": "G82",
+    "descripcion": "Taladrado con tiempo de espera en el fondo",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "Z",
+        "R",
+        "F"
+      ],
+      "opcionales": [
+        "E",
+        "L",
+        "P",
+        "X",
+        "Y"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 411,
+      "seccion": "7.1.42 G82 Ciclo de perforación puntual preprogramado (Grupo 09)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 09): permanece activo hasta G80, G00 o G01 (pág. 463). Como G81 con permanencia P en el fondo (pág. 411). P es modal."
+  },
+  {
+    "codigo": "G83",
+    "descripcion": "Taladrado con picoteo normal",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "Z",
+        "R",
+        "F"
+      ],
+      "opcionales": [
+        "E",
+        "I",
+        "J",
+        "K",
+        "L",
+        "P",
+        "Q",
+        "X",
+        "Y"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 412,
+      "seccion": "7.1.43 G83 Ciclo de perforación normal por picoteo (Grupo 09)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 09): permanece activo hasta G80, G00 o G01 (pág. 463). Q es la profundidad de picoteo, siempre incremental; I, J y K son la alternativa y no se usa Q con ellas. El ajuste 52 da la distancia por encima de R a la que sube para evacuar viruta (págs. 412-413 y 515)."
+  },
+  {
+    "codigo": "G84",
+    "descripcion": "Roscado con macho",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "Z",
+        "R",
+        "F"
+      ],
+      "opcionales": [
+        "E",
+        "J",
+        "L",
+        "Q",
+        "S",
+        "X",
+        "Y"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 415,
+      "seccion": "7.1.44 G84 Ciclo de golpeteo enlatado (Grupo 09)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 09): permanece activo hasta G80, G00 o G01 (pág. 463). No hace falta M03 ni M04 antes: el ciclo arranca y para el husillo. F = velocidad de husillo por paso (págs. 415 y 463); J multiplica la velocidad de retroceso (ajuste 130, pág. 525); Q es profundidad de picoteo."
+  },
+  {
+    "codigo": "G85",
+    "descripcion": "Mandrinado con entrada y salida en avance",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "Z",
+        "R",
+        "F"
+      ],
+      "opcionales": [
+        "L",
+        "X",
+        "Y"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 416,
+      "seccion": "7.1.45 G85 Ciclo enlatado de perforación de entrada y salida (Grupo 09)"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-052",
+    "notas": "Modal (grupo 09): permanece activo hasta G80, G00 o G01 (pág. 463). Recorrido de salida solo en la figura (pág. 416, D-052)."
+  },
+  {
+    "codigo": "G86",
+    "descripcion": "Mandrinado con parada del husillo",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "Z",
+        "R",
+        "F"
+      ],
+      "opcionales": [
+        "L",
+        "X",
+        "Y"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 417,
+      "seccion": "7.1.46 G86 Ciclo de perforación y parada enlatado (Grupo 09)"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-052",
+    "notas": "Modal (grupo 09): permanece activo hasta G80, G00 o G01 (pág. 463). El husillo se detiene en el fondo y la herramienta se retrae cuando ha parado (pág. 417). Salida en rápido o avance sin aclarar (D-052)."
+  },
+  {
+    "codigo": "G89",
+    "descripcion": "Mandrinado con entrada, espera en el fondo y salida",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "Z",
+        "R",
+        "F"
+      ],
+      "opcionales": [
+        "L",
+        "P",
+        "X",
+        "Y"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 418,
+      "seccion": "7.1.47 G89 Ciclo fijo de perforación, reposo y salida (Grupo 09)"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-052",
+    "notas": "Modal (grupo 09): permanece activo hasta G80, G00 o G01 (pág. 463). Espera P en el fondo; recorrido de salida solo en la figura (pág. 418, D-052)."
+  },
+  {
+    "codigo": "G90",
+    "descripcion": "Posición absoluta",
+    "grupoModal": "cotas",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G91"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 419,
+      "seccion": "7.1.48 Comandos de posición absoluta G90 / incremental G91 (Grupo 03)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 03): las cotas son coordenadas de máquina o de trabajo activas (pág. 419). Valor al encender: D-049."
+  },
+  {
+    "codigo": "G91",
+    "descripcion": "Posición incremental",
+    "grupoModal": "cotas",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G90"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 419,
+      "seccion": "7.1.48 Comandos de posición absoluta G90 / incremental G91 (Grupo 03)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 03): los ejes se mueven esa distancia desde el punto actual (pág. 419). No es compatible con G143. En los ciclos fijos, L repite el ciclo con cada incremento (pág. 462)."
+  },
+  {
+    "codigo": "G92",
+    "descripcion": "Establecer valores de desplazamiento de las coordenadas de trabajo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "A",
+        "B"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 419,
+      "seccion": "7.1.49 G92 Establecer valores de cambio de sistemas de coordenadas de trabajo (grupo) 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). No mueve los ejes: desplaza todos los sistemas de trabajo para que la posición ordenada sea la actual; cambia con el ajuste 33 (pág. 419). No se simula.",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G93",
+    "descripcion": "Avance en tiempo inverso",
+    "grupoModal": "tipoAvance",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 420,
+      "seccion": "7.1.50 G93 Modo de alimentación de tiempo inverso (Grupo 05)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 05): F son carreras por minuto, para 4 y 5 ejes (pág. 420). RESET vuelve a G94. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G94",
+    "descripcion": "Avance por minuto",
+    "grupoModal": "tipoAvance",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 420,
+      "seccion": "7.1.51 Modo de alimentación por minuto G94 (Grupo 05)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 05) (pág. 420). Valor al encender: D-049."
+  },
+  {
+    "codigo": "G95",
+    "descripcion": "Avance por revolución",
+    "grupoModal": "tipoAvance",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 420,
+      "seccion": "7.1.52 G95 Avance por revolución (Grupo 05)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 05): F en unidades por revolución del husillo según el ajuste 9 (pág. 420)."
+  },
+  {
+    "codigo": "G98",
+    "descripcion": "Retorno al punto inicial al acabar cada agujero del ciclo fijo",
+    "grupoModal": "planoRetroceso",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G99"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 421,
+      "seccion": "7.1.53 G98 Retorno del punto inicial del ciclo enlatado (Grupo 10)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 10). Entre posiciones X/Y el eje Z vuelve a su posición inicial, la de Z antes del ciclo (pág. 421). En la fresa NO es un avance: es el plano de retroceso. Valor al encender: D-049."
+  },
+  {
+    "codigo": "G99",
+    "descripcion": "Retorno al plano R al acabar cada agujero del ciclo fijo",
+    "grupoModal": "planoRetroceso",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G98"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 422,
+      "seccion": "7.1.54 G99 Ciclo enlatado R Retorno del avión (Grupo 10)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 10). Entre posiciones X/Y el eje Z permanece en el plano R (pág. 422). Cambiarlo tras definir el ciclo afecta a los ciclos siguientes (pág. 463)."
+  },
+  {
+    "codigo": "G100",
+    "descripcion": "Cancelar la imagen especular",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 423,
+      "seccion": "7.1.55 G100 Deshabilitar / G101 Habilitar Imagen especular (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G101",
+    "descripcion": "Activar la imagen especular",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 423,
+      "seccion": "7.1.55 G100 Deshabilitar / G101 Habilitar Imagen especular (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G103",
+    "descripcion": "Limitar el almacenamiento de bloques en el búfer",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 424,
+      "seccion": "7.1.56 G103 Bloque de límite con anticipación (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G107",
+    "descripcion": "Mapeado cilíndrico",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 425,
+      "seccion": "7.1.57 G107 Mapeo cilíndrico (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G110",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 7",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1.58 Sistema de coordenadas G110-G129 #7-26 (Grupo 12)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G111",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 8",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 8"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G112",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 9",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 9"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G113",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 10",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 10"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G114",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 11",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 11"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G115",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 12",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 12"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G116",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 13",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 13"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G117",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 14",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 14"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G118",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 15",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 15"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G119",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 16",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 16"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G120",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 17",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 17"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G121",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 18",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 18"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G122",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 19",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 19"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G123",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 20",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 20"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G124",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 21",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 21"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G125",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 22",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 22"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G126",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 23",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 23"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G127",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 24",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 24"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G128",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 25",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1 Sistema de coordenadas de trabajo n.º 25"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G129",
+    "descripcion": "Sistema de coordenadas de trabajo n.º 26",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1.58 Sistema de coordenadas G110-G129 #7-26 (Grupo 12)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 426). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G136",
+    "descripcion": "Medición automática del centro del desplazamiento de trabajo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 426,
+      "seccion": "7.1.59 G136 Medición automática del centro de compensación de trabajo"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). Opción con palpador. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G141",
+    "descripcion": "Compensación de corte 3D+",
+    "grupoModal": "compRadio",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 428,
+      "seccion": "7.1.60 G141 Compensación de la fresa 3D+ (Grupo 07)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 07 (pág. 428). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G143",
+    "descripcion": "Compensación de longitud de herramienta de 5 ejes positiva",
+    "grupoModal": "compLongitud",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 431,
+      "seccion": "7.1.61 G143 Compensación de longitud de herramienta de 5 ejes + (Grupo 08)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 08 (pág. 431). No es compatible con G91 (pág. 419). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G150",
+    "descripcion": "Fresado de cajera de uso general",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 433,
+      "seccion": "7.1.62 G150 Fresado de cavidades de uso general (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G154",
+    "descripcion": "Seleccionar coordenadas de trabajo P1 a P99",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "P"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 441,
+      "seccion": "7.1.63 G154 Seleccionar coordenadas de trabajo P1-P99 (Grupo 12)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 12) (pág. 441). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G156",
+    "descripcion": "Brochado",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 443,
+      "seccion": "7.1.64 G156 Ciclo de brochado enlatado (Grupo 09)"
+    },
+    "estado": "verificado",
+    "notas": "Modal (grupo 09) (pág. 443). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G167",
+    "descripcion": "Modificar configuración",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 446,
+      "seccion": "7.1.65 G167 - Modificar configuración (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G174",
+    "descripcion": "Roscado rígido no vertical a izquierdas",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 447,
+      "seccion": "7.1.66 G174 CCW / G184 CW Macho de roscar rígido no vertical (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G184",
+    "descripcion": "Roscado rígido no vertical a derechas",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 447,
+      "seccion": "7.1.66 G174 CCW / G184 CW Macho de roscar rígido no vertical (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G187",
+    "descripcion": "Nivel de suavidad",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 447,
+      "seccion": "7.1.67 Control de precisión G187 (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G234",
+    "descripcion": "Control del punto central de la herramienta (TCPC)",
+    "grupoModal": "compLongitud",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 448,
+      "seccion": "7.1.68 G234 Control del punto central de la herramienta (TCPC) (Grupo 08)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 08 (pág. 448). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G253",
+    "descripcion": "Orientar el husillo perpendicular al sistema de coordenadas de la característica",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 453,
+      "seccion": "7.1.69 G253 Orientar el husillo perpendicularmente a la coordenada de la característica"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G254",
+    "descripcion": "Compensación dinámica de trabajo (DWO)",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 453,
+      "seccion": "7.1.70 G254 Desplazamiento dinámico del trabajo (DWO) (Grupo 23)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 23 (pág. 453). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G255",
+    "descripcion": "Cancelar la compensación dinámica de trabajo (DWO)",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 457,
+      "seccion": "7.1.71 G255 Cancelar compensación dinámica de trabajo (DWO) (Grupo 23)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 23 (pág. 457). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G266",
+    "descripcion": "Movimiento lineal rápido en ejes visibles",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 458,
+      "seccion": "7.1.72 G266 Ejes visibles Movimiento lineal rápido % (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G268",
+    "descripcion": "Activar el sistema de coordenadas de la característica",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 458,
+      "seccion": "7.1.73 Sistema de coordenadas de características G268 / G269 (Grupo 14)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 14 (pág. 458). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G269",
+    "descripcion": "Desactivar el sistema de coordenadas de la característica",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 458,
+      "seccion": "7.1.73 Sistema de coordenadas de características G268 / G269 (Grupo 14)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 14 (pág. 458). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G280",
+    "descripcion": "Desactivar el modo seguro",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 460,
+      "seccion": "7.1.74 G281 Habilitar / G280 Deshabilitar Ejecución segura (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00 (pág. 460). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "G281",
+    "descripcion": "Activar el modo seguro",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 460,
+      "seccion": "7.1.74 G281 Habilitar / G280 Deshabilitar Ejecución segura (Grupo 00)"
+    },
+    "estado": "verificado",
+    "notas": "Grupo 00 (pág. 460). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M00",
+    "descripcion": "Parada del programa",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 470,
+      "seccion": "8.1.1 Programa de parada M00"
+    },
+    "estado": "verificado",
+    "notas": "Detiene ejes, husillo y refrigerante (pág. 470)."
+  },
+  {
+    "codigo": "M01",
+    "descripcion": "Parada opcional del programa",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 470,
+      "seccion": "8.1.2 M01 Parada de programa opcional"
+    },
+    "estado": "verificado",
+    "notas": "Como M00 si la parada opcional está activada (pág. 470)."
+  },
+  {
+    "codigo": "M02",
+    "descripcion": "Fin del programa",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 470,
+      "seccion": "8.1.3 Fin del programa M02"
+    },
+    "estado": "verificado",
+    "notas": "Finaliza el programa; lo habitual es M30 (pág. 470).",
+    "finPrograma": true
+  },
+  {
+    "codigo": "M03",
+    "descripcion": "Giro del husillo en sentido horario",
+    "grupoModal": "cabezal",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "S"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 470,
+      "seccion": "8.1.4 M03 Avance del husillo / M04 Retroceso del husillo / M05 Parada del husillo"
+    },
+    "estado": "verificado",
+    "notas": "La velocidad se programa con S (pág. 470)."
+  },
+  {
+    "codigo": "M04",
+    "descripcion": "Giro del husillo en sentido antihorario",
+    "grupoModal": "cabezal",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "S"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 470,
+      "seccion": "8.1.4 M03 Avance del husillo / M04 Retroceso del husillo / M05 Parada del husillo"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 470."
+  },
+  {
+    "codigo": "M05",
+    "descripcion": "Parada del husillo",
+    "grupoModal": "cabezal",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 470,
+      "seccion": "8.1.4 M03 Avance del husillo / M04 Retroceso del husillo / M05 Parada del husillo"
+    },
+    "estado": "verificado",
+    "notas": "Detiene el husillo y espera a que pare (pág. 470)."
+  },
+  {
+    "codigo": "M06",
+    "descripcion": "Cambio de herramienta",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "T"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 471,
+      "seccion": "8.1.5 Cambio de herramienta M06"
+    },
+    "estado": "verificado",
+    "notas": "Detiene husillo y refrigerante, lleva Z a la posición de cambio y orienta el husillo, sin que el programa lo pida (pág. 471)."
+  },
+  {
+    "codigo": "M07",
+    "descripcion": "Refrigerante de ducha activado",
+    "grupoModal": "refrigerante",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 472,
+      "seccion": "8.1.6 M07 Refrigerante de ducha activado"
+    },
+    "estado": "verificado",
+    "notas": "M09 lo detiene (pág. 472). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M08",
+    "descripcion": "Refrigerante activado",
+    "grupoModal": "refrigerante",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 472,
+      "seccion": "8.1.7 M08 Refrigerante activado / M09 Refrigerante desactivado"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 472."
+  },
+  {
+    "codigo": "M09",
+    "descripcion": "Refrigerante desactivado",
+    "grupoModal": "refrigerante",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 472,
+      "seccion": "8.1.7 M08 Refrigerante activado / M09 Refrigerante desactivado"
+    },
+    "estado": "verificado",
+    "notas": "Detiene también el de ducha (pág. 472)."
+  },
+  {
+    "codigo": "M10",
+    "descripcion": "Activar el freno del 4.º eje",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 473,
+      "seccion": "8.1.8 M10 Activar el freno del 4.º eje / M11 Liberar el 4.º eje Freno"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 473. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M11",
+    "descripcion": "Liberar el freno del 4.º eje",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 473,
+      "seccion": "8.1.8 M10 Activar el freno del 4.º eje / M11 Liberar el 4.º eje Freno"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 473. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M12",
+    "descripcion": "Activar el freno del 5.º eje",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 473,
+      "seccion": "8.1.9 M12 Activar el freno del 5.º eje / M13 Liberar el 5.º eje Freno"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 473. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M13",
+    "descripcion": "Liberar el freno del 5.º eje",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 473,
+      "seccion": "8.1.9 M12 Activar el freno del 5.º eje / M13 Liberar el 5.º eje Freno"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 473. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M16",
+    "descripcion": "Cambio de herramienta",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 473,
+      "seccion": "8.1.10 Cambio de herramienta M16"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 473. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M19",
+    "descripcion": "Orientar el husillo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 473,
+      "seccion": "8.1.11 M19 Orientar husillo (valores P y R opcionales)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 473. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M21",
+    "descripcion": "Función M de usuario opcional n.º 1 (M21 a M25)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 474,
+      "seccion": "8.1.12 M21-M25 Función M de usuario opcional con M-Fin"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 474. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M22",
+    "descripcion": "Función M de usuario opcional n.º 2 (M21 a M25)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 474,
+      "seccion": "8.1 Función M de usuario opcional n.º 2 (M21 a M25)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 474. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M23",
+    "descripcion": "Función M de usuario opcional n.º 3 (M21 a M25)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 474,
+      "seccion": "8.1 Función M de usuario opcional n.º 3 (M21 a M25)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 474. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M24",
+    "descripcion": "Función M de usuario opcional n.º 4 (M21 a M25)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 474,
+      "seccion": "8.1 Función M de usuario opcional n.º 4 (M21 a M25)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 474. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M25",
+    "descripcion": "Función M de usuario opcional n.º 5 (M21 a M25)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 474,
+      "seccion": "8.1.12 M21-M25 Función M de usuario opcional con M-Fin"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 474. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M29",
+    "descripcion": "Activar relé de salida y esperar M-Fin",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 476,
+      "seccion": "8.1.13 M29 Relés de salida de ajuste con M-Fin"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 476. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M30",
+    "descripcion": "Fin del programa y vuelta al principio",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 476,
+      "seccion": "8.1.14 M30 Fin del programa y reinicio"
+    },
+    "estado": "verificado",
+    "notas": "Detiene programa, husillo y refrigerante y devuelve el cursor al inicio (pág. 476). Con el ajuste 56 restablece los códigos G modales a sus valores predeterminados (pág. 515). Desde una versión de software ya no cancela las compensaciones de longitud (D-050).",
+    "finPrograma": true
+  },
+  {
+    "codigo": "M31",
+    "descripcion": "Avance del transportador de virutas",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 476,
+      "seccion": "8.1.15 M31 Avance de la cinta transportadora de virutas / M33 Parada de la cinta transportadora de virutas"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 476. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M33",
+    "descripcion": "Parada del transportador de virutas",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 476,
+      "seccion": "8.1.15 M31 Avance de la cinta transportadora de virutas / M33 Parada de la cinta transportadora de virutas"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 476. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M34",
+    "descripcion": "Aumentar el caudal de refrigerante",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 476,
+      "seccion": "8.1.16 M34 Incremento de refrigerante / M35 Decremento de refrigerante"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 476. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M35",
+    "descripcion": "Disminuir el caudal de refrigerante",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 476,
+      "seccion": "8.1.16 M34 Incremento de refrigerante / M35 Decremento de refrigerante"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 476. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M36",
+    "descripcion": "Pieza de palé lista",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 477,
+      "seccion": "8.1.17 Pieza de palé M36 lista"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 477. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M39",
+    "descripcion": "Girar la torreta de herramientas",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 478,
+      "seccion": "8.1.18 M39 Torreta de herramientas giratoria"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 478. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M41",
+    "descripcion": "Forzar la gama baja del husillo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 478,
+      "seccion": "8.1.19 M41 Anulación de marcha baja / M42 Anulación de marcha alta"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 478. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M42",
+    "descripcion": "Forzar la gama alta del husillo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 478,
+      "seccion": "8.1.19 M41 Anulación de marcha baja / M42 Anulación de marcha alta"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 478. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M46",
+    "descripcion": "Salto a una línea según el palé",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 478,
+      "seccion": "8.1.20 M46 Qn Pmm Saltar a la línea"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 478. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M48",
+    "descripcion": "Validar que el programa corresponde al palé cargado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 478,
+      "seccion": "8.1.21 M48 Validar que el programa actual sea apropiado para palés cargados."
+    },
+    "estado": "verificado",
+    "notas": "Pág. 478. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M50",
+    "descripcion": "Secuencia de cambio de palé",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 479,
+      "seccion": "8.1.22 Secuencia de cambio de palé M50"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 479. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M51",
+    "descripcion": "Activar el relé con código M integrado n.º 1 (M51 a M56)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 479,
+      "seccion": "8.1.23 M51-M56 Activar relé con código M incorporado"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 479. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M52",
+    "descripcion": "Activar el relé con código M integrado n.º 2 (M51 a M56)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 479,
+      "seccion": "8.1 Activar el relé con código M integrado n.º 2 (M51 a M56)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 479. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M53",
+    "descripcion": "Activar el relé con código M integrado n.º 3 (M51 a M56)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 479,
+      "seccion": "8.1 Activar el relé con código M integrado n.º 3 (M51 a M56)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 479. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M54",
+    "descripcion": "Activar el relé con código M integrado n.º 4 (M51 a M56)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 479,
+      "seccion": "8.1 Activar el relé con código M integrado n.º 4 (M51 a M56)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 479. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M55",
+    "descripcion": "Activar el relé con código M integrado n.º 5 (M51 a M56)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 479,
+      "seccion": "8.1 Activar el relé con código M integrado n.º 5 (M51 a M56)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 479. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M56",
+    "descripcion": "Activar el relé con código M integrado n.º 6 (M51 a M56)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 479,
+      "seccion": "8.1.23 M51-M56 Activar relé con código M incorporado"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 479. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M59",
+    "descripcion": "Activar un relé de salida",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 479,
+      "seccion": "8.1.24 M59 Relé de activación de salida"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 479. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M61",
+    "descripcion": "Desactivar el relé con código M integrado n.º 1 (M61 a M66)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 480,
+      "seccion": "8.1.25 M61-M66 Desactivar el relé con código M integrado"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 480. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M62",
+    "descripcion": "Desactivar el relé con código M integrado n.º 2 (M61 a M66)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 480,
+      "seccion": "8.1 Desactivar el relé con código M integrado n.º 2 (M61 a M66)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 480. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M63",
+    "descripcion": "Desactivar el relé con código M integrado n.º 3 (M61 a M66)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 480,
+      "seccion": "8.1 Desactivar el relé con código M integrado n.º 3 (M61 a M66)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 480. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M64",
+    "descripcion": "Desactivar el relé con código M integrado n.º 4 (M61 a M66)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 480,
+      "seccion": "8.1 Desactivar el relé con código M integrado n.º 4 (M61 a M66)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 480. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M65",
+    "descripcion": "Desactivar el relé con código M integrado n.º 5 (M61 a M66)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 480,
+      "seccion": "8.1 Desactivar el relé con código M integrado n.º 5 (M61 a M66)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 480. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M66",
+    "descripcion": "Desactivar el relé con código M integrado n.º 6 (M61 a M66)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 480,
+      "seccion": "8.1.25 M61-M66 Desactivar el relé con código M integrado"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 480. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M69",
+    "descripcion": "Desactivar un relé de salida",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 480,
+      "seccion": "8.1.26 M69 Relé de salida de apagado"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 480. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M70",
+    "descripcion": "Sujetar la pieza (mordaza)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 481,
+      "seccion": "8.1.27 Abrazadera de sujeción M70 / Liberador de sujeción M71"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 481. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M71",
+    "descripcion": "Liberar la pieza (mordaza)",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 481,
+      "seccion": "8.1.27 Abrazadera de sujeción M70 / Liberador de sujeción M71"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 481. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M73",
+    "descripcion": "Soplado de aire por la herramienta activado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 481,
+      "seccion": "8.1 Soplado de aire por la herramienta activado"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 481. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M74",
+    "descripcion": "Soplado de aire por la herramienta desactivado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 481,
+      "seccion": "8.1 Soplado de aire por la herramienta desactivado"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 481. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M75",
+    "descripcion": "Fijar el punto de referencia de G35 o G136",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 482,
+      "seccion": "8.1.29 M75 Establecer punto de referencia G35 o G136"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 482. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M78",
+    "descripcion": "Alarma si hay señal de salto",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 482,
+      "seccion": "8.1.30 Alarma M78 si se detecta señal de salto"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 482. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M79",
+    "descripcion": "Alarma si no hay señal de salto",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 482,
+      "seccion": "8.1.31 M79 Alarma si no se encuentra la señal de salto."
+    },
+    "estado": "verificado",
+    "notas": "Pág. 482. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M80",
+    "descripcion": "Apertura automática de la puerta",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 482,
+      "seccion": "8.1.32 M80 Apertura automática de puerta / M81 Cierre automático de puerta"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 482. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M81",
+    "descripcion": "Cierre automático de la puerta",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 482,
+      "seccion": "8.1.32 M80 Apertura automática de puerta / M81 Cierre automático de puerta"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 482. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M82",
+    "descripcion": "Soltar la herramienta",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 482,
+      "seccion": "8.1.33 M82 Herramienta de desbloqueo"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 482. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M83",
+    "descripcion": "Pistola de aire automática activada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 483,
+      "seccion": "8.1 Pistola de aire automática activada"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 483. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M84",
+    "descripcion": "Pistola de aire automática desactivada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 483,
+      "seccion": "8.1 Pistola de aire automática desactivada"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 483. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M86",
+    "descripcion": "Sujetar la herramienta",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 483,
+      "seccion": "8.1.35 Abrazadera para herramientas M86"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 483. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M88",
+    "descripcion": "Refrigerante por el husillo activado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 483,
+      "seccion": "8.1.36 M88 Refrigeración a través del husillo activada / M89 Refrigeración a través"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 483. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M89",
+    "descripcion": "Refrigerante por el husillo desactivado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 483,
+      "seccion": "8.1.36 M88 Refrigeración a través del husillo activada / M89 Refrigeración a través"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 483. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M90",
+    "descripcion": "Entrada de mordaza activada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 484,
+      "seccion": "8.1.37 Entrada de abrazadera de fijación M90 ENCENDIDA / Entrada de abrazadera de fijación M91"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 484. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M91",
+    "descripcion": "Entrada de mordaza desactivada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 484,
+      "seccion": "8.1.37 Entrada de abrazadera de fijación M90 ENCENDIDA / Entrada de abrazadera de fijación M91"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 484. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M95",
+    "descripcion": "Modo de reposo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 484,
+      "seccion": "8.1.38 M95 Modo de suspensión"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 484. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M96",
+    "descripcion": "Salto si no hay entrada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 484,
+      "seccion": "8.1.39 M96 Saltar si no hay entrada"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 484. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M97",
+    "descripcion": "Llamada a subprograma local",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 486,
+      "seccion": "8.1.40 Llamada al subprograma local M97"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 486. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M98",
+    "descripcion": "Llamada a subprograma",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 486,
+      "seccion": "8.1.41 Llamada al subprograma M98"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 486. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M99",
+    "descripcion": "Retorno de subprograma o bucle",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 487,
+      "seccion": "8.1.42 M99 Retorno o bucle de subprograma"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 487. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M104",
+    "descripcion": "Extender el brazo de la sonda",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 488,
+      "seccion": "8.1.43 Extensión/retracción del brazo de la sonda M104/M105 (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 488. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M105",
+    "descripcion": "Retraer el brazo de la sonda",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 488,
+      "seccion": "8.1.43 Extensión/retracción del brazo de la sonda M104/M105 (opcional)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 488. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M109",
+    "descripcion": "Entrada interactiva del usuario",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 488,
+      "seccion": "8.1.44 M109 Entrada interactiva del usuario"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 488. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M116",
+    "descripcion": "Mordaza de aire con soplado de virutas activada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 491,
+      "seccion": "8.1.45 M116 Mordaza con chorro de aire para virutas / M117 Mordaza con chorro de aire para virutas"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 491. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M117",
+    "descripcion": "Mordaza de aire con soplado de virutas desactivada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 491,
+      "seccion": "8.1.45 M116 Mordaza con chorro de aire para virutas / M117 Mordaza con chorro de aire para virutas"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 491. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M130",
+    "descripcion": "Mostrar contenido multimedia",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 491,
+      "seccion": "8.1 Mostrar contenido multimedia"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 491. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M131",
+    "descripcion": "Cancelar el contenido multimedia",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 491,
+      "seccion": "8.1 Cancelar el contenido multimedia"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 491. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M138",
+    "descripcion": "Variación de la velocidad del husillo activada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 492,
+      "seccion": "8.1.47 Variación de velocidad del husillo M138 / M139 Activado/Desactivado"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 492. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M139",
+    "descripcion": "Variación de la velocidad del husillo desactivada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 492,
+      "seccion": "8.1.47 Variación de velocidad del husillo M138 / M139 Activado/Desactivado"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 492. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M140",
+    "descripcion": "MQL en modo continuo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 493,
+      "seccion": "8.1.48 M140 MQL en modo continuo / M141 MQL en modo de chorro único / M142 Detener MQL"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 493. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M141",
+    "descripcion": "MQL en modo de chorro único",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 493,
+      "seccion": "8.1.48 M140 MQL en modo continuo / M141 MQL en modo de chorro único / M142 Detener MQL"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 493. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M142",
+    "descripcion": "Detener el MQL",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 493,
+      "seccion": "8.1.48 M140 MQL en modo continuo / M141 MQL en modo de chorro único / M142 Detener MQL"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 493. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M158",
+    "descripcion": "Condensador de niebla activado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 493,
+      "seccion": "8.1.49 M158 Condensador de niebla encendido / M159 Condensador de niebla apagado"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 493. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M159",
+    "descripcion": "Condensador de niebla desactivado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 493,
+      "seccion": "8.1.49 M158 Condensador de niebla encendido / M159 Condensador de niebla apagado"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 493. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M160",
+    "descripcion": "Cancelar el PulseJet activo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 493,
+      "seccion": "8.1.50 M160 Cancelar PulseJet activo"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 493. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M161",
+    "descripcion": "PulseJet en modo continuo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 494,
+      "seccion": "8.1.51 M161 Modo continuo de chorro pulsante"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 494. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M162",
+    "descripcion": "PulseJet en modo de evento único",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 494,
+      "seccion": "8.1.52 Modo de evento único PulseJet M162"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 494. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M163",
+    "descripcion": "PulseJet en modo modal",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 494,
+      "seccion": "8.1.53 Modo modal del motor PulseJet M163"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 494. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M180",
+    "descripcion": "Apertura automática de ventanas",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 495,
+      "seccion": "8.1.54 M180 / M181 Apertura/cierre automático de ventanillas"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 495. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M181",
+    "descripcion": "Cierre automático de ventanas",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 495,
+      "seccion": "8.1.54 M180 / M181 Apertura/cierre automático de ventanillas"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 495. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M183",
+    "descripcion": "Boquilla de aire automática activada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 495,
+      "seccion": "8.1.55 M183 Chorro de aire automático activado / M184 Chorro de aire automático"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 495. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M184",
+    "descripcion": "Boquilla de aire automática desactivada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 495,
+      "seccion": "8.1.55 M183 Chorro de aire automático activado / M184 Chorro de aire automático"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 495. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M199",
+    "descripcion": "Carga parcial de palé o fin del programa",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 496,
+      "seccion": "8.1.56 M199 Palé / Carga parcial o Fin del programa"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 496. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  },
+  {
+    "codigo": "M300",
+    "descripcion": "Secuencia personalizada de APL o robot",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 496,
+      "seccion": "8.1.57 M300 - Secuencia personalizada APL/Robot"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 496. No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+  }
+]

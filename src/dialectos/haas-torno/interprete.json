@@ -1,0 +1,22 @@
+{
+  "referenciaRpt": {
+    "manual": "HAAS-TORNO",
+    "pagina": 334,
+    "seccion": "Macros: GOTO y GOTO calculado (el torno Haas no tiene RPT)"
+  },
+  "gotoFinDeRpt": {
+    "idDuda": "D-028",
+    "detalle": "El torno Haas no tiene RPT: este dato no se usa. Comportamiento pendiente de validar en la máquina."
+  },
+  "cotasIncrementales": {
+    "letras": {
+      "U": "x",
+      "W": "z"
+    },
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 219,
+      "seccion": "5.26 Programación absoluta e incremental: X y Z son absolutas; U y W, incrementales (U sigue la programación de X, en diámetro si el ajuste 285 o G172 lo piden)"
+    }
+  }
+}

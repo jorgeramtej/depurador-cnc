@@ -1,0 +1,104 @@
+[
+  {
+    "clave": "plano",
+    "descripcion": "Plano de trabajo al encender y tras M02, M30, emergencia o reset (parámetro máquina general «IPLANE»).",
+    "valores": [
+      "G17",
+      "G18",
+      "G19"
+    ],
+    "porDefecto": "G17",
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 41,
+      "seccion": "3.2 Selección de planos (G16, G17, G18, G19)"
+    },
+    "estado": "supuesto",
+    "idDuda": "D-029",
+    "notas": "Pág. 41: el CNC asume el plano de IPLANE; la tabla marca G17 y G18 con «?» (pág. 62). El manual no fija un valor estándar: se asume G17 (plano XY, longitudinal Z), el que describe en los ciclos fijos (pág. 150) hasta adaptarlo a la máquina del aula (D-029)."
+  },
+  {
+    "clave": "unidades",
+    "descripcion": "Sistema de unidades al encender y tras M02, M30, emergencia o reset (parámetro máquina general «INCHES»).",
+    "valores": [
+      "G71",
+      "G70"
+    ],
+    "porDefecto": "G71",
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 42,
+      "seccion": "3.3 Milímetros (G71) o pulgadas (G70)"
+    },
+    "estado": "supuesto",
+    "idDuda": "D-029",
+    "notas": "Pág. 42: el manual no fija un valor estándar de INCHES; se asume G71 (D-029)."
+  },
+  {
+    "clave": "cotas",
+    "descripcion": "Programación absoluta (G90) o incremental (G91) al encender y tras M02, M30, emergencia o reset (parámetro máquina general «ISYSTEM»).",
+    "valores": [
+      "G90",
+      "G91"
+    ],
+    "porDefecto": "G90",
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 43,
+      "seccion": "3.4 Programación absoluta/incremental (G90, G91)"
+    },
+    "estado": "supuesto",
+    "idDuda": "D-029",
+    "notas": "Pág. 43: el manual no fija un valor estándar de ISYSTEM; se asume G90 (D-029)."
+  },
+  {
+    "clave": "tipoAvance",
+    "descripcion": "Avance en mm/min (G94) o en mm/revolución (G95) al encender y tras M02, M30, emergencia o reset (parámetro máquina general «IFEED»).",
+    "valores": [
+      "G94",
+      "G95"
+    ],
+    "porDefecto": "G94",
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 66,
+      "seccion": "5.2.1 Avance en mm/min o pulgadas/minuto (G94)"
+    },
+    "estado": "supuesto",
+    "idDuda": "D-029",
+    "notas": "Págs. 66-67: el manual no fija un valor estándar de IFEED; se asume G94 (D-029)."
+  },
+  {
+    "clave": "movimientoInicial",
+    "descripcion": "Función de movimiento (G00 o G01) al encender y tras M02, M30, emergencia o reset (parámetro máquina general «IMOVE»).",
+    "valores": [
+      "G00",
+      "G01"
+    ],
+    "porDefecto": "G00",
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 81,
+      "seccion": "6.1 Posicionamiento rápido (G00)"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-029",
+    "notas": "Págs. 81-82: el manual remite a IMOVE y no da un valor estándar. El campo porDefecto es solo un marcador del esquema: mientras el alumno no elija un valor, no se aplica ninguno (D-029)."
+  },
+  {
+    "clave": "cambioGamaAutomatico",
+    "descripcion": "Cambio de gama del cabezal automático (parámetro máquina del cabezal «AUTOGEAR»): si no lo es, el programador debe elegir M41-M44.",
+    "valores": [
+      "no",
+      "si"
+    ],
+    "porDefecto": "no",
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 79,
+      "seccion": "5.7.8 M41, M42, M43, M44. Cambio de gamas del cabezal"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 79: con AUTOGEAR el CNC gobierna M41-M44; si no, las elige el programador."
+  }
+]

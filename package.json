@@ -1,0 +1,34 @@
+{
+  "name": "depurador-cnc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Depurador pedagógico de programas de control numérico (CNC)",
+  "type": "module",
+  "engines": { "node": "^20.19.0 || >=22.12.0" },
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:usb": "tsc --noEmit && vite build --mode usb",
+    "preview": "vite preview",
+    "licencias": "node herramientas/licencias.mjs",
+    "reglas": "node herramientas/catalogo-reglas.mjs"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.2",
+    "@lezer/highlight": "^1.2.5",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}

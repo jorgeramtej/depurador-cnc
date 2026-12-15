@@ -1,0 +1,13 @@
+(SINTETICO)
+(Prueba: E060: G00 a X20 Z-5, dentro del material que queda)
+T101
+G00 G18 G21 G40 G80 G99
+G54
+G97 S800 M03
+G00 X32. Z2.
+G00 X26.
+G01 Z-10. F0.2
+G00 X20. Z-5.
+G00 X100. Z50.
+M05
+M30

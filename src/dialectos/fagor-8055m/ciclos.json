@@ -1,0 +1,886 @@
+[
+  {
+    "codigo": "G81",
+    "nombre": "Ciclo fijo de taladrado",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto de mecanizado (opcional; cartesianas o polares, en absolutas o incrementales según G90/G91). Si no se programa, el ciclo se hace donde está la herramienta (pág. 158).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Cota Y del punto de mecanizado (opcional; ver X, pág. 158).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Plano de referencia, absoluto o incremental respecto al plano de partida. Si no se programa, es la posición que ocupa la herramienta (pág. 158).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "I",
+        "significado": "Profundidad total de taladrado, absoluta o incremental respecto al plano de referencia (pág. 158).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Tiempo de espera en centésimas de segundo (si no se programa, K0) (pág. 158).",
+        "obligatorio": false,
+        "unidad": "cs",
+        "minimo": 0
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "movimientoNoLineal",
+        "descripcion": "No se puede definir un ciclo fijo en un bloque con G02, G03, G08, G09, G33 o G34, ni ejecutarlo con G02, G03, G33 o G34 activas: el CNC da error. Una vez definido, en los bloques siguientes sí se pueden programar G02, G03, G08 y G09 (pág. 144)."
+      },
+      {
+        "id": "ejeProfundizacion",
+        "descripcion": "La profundización es según el eje longitudinal de G15 o, si no, el eje perpendicular al plano activo: Z con G17, Y con G18, X con G19. El formato del bloque no depende del plano (págs. 143 y 151)."
+      },
+      {
+        "id": "zonaInfluencia",
+        "descripcion": "El ciclo es modal: cada bloque con movimiento de ejes ejecuta el desplazamiento y después el mecanizado; con N se repite N veces; con N0 solo se desplaza; un bloque sin movimiento no mecaniza, salvo el de llamada (pág. 145)."
+      },
+      {
+        "id": "anulacion",
+        "descripcion": "Lo anulan G80, la definición de otro ciclo, M02, M30, emergencia, reset, G74 y G16, G17, G18, G19 (pág. 148)."
+      },
+      {
+        "id": "efectosGenerales",
+        "descripcion": "Ejecutar un ciclo equivale a G40 (anula la compensación de radio), no altera la historia de las funciones G, no cambia el sentido de giro del cabezal (si estaba parado arranca a derechas, M03) y altera el parámetro global P299 (pág. 149)."
+      },
+      {
+        "id": "compLongitud",
+        "descripcion": "Si se usa G43, debe programarse en el mismo bloque de definición del ciclo o en uno anterior (pág. 149)."
+      },
+      {
+        "id": "retroceso",
+        "descripcion": "G98 retrocede hasta el plano de partida y G99 hasta el plano de referencia; se pueden programar en el bloque de definición y en los de la zona de influencia (pág. 150)."
+      },
+      {
+        "id": "profundidadSinDefecto",
+        "descripcion": "El manual no da valor por defecto para I y la describe como la profundidad total: se trata como obligatoria (D-034)."
+      },
+      {
+        "id": "secuencia",
+        "descripcion": "Rápido al plano de referencia, taladrado en avance hasta I, espera K y retroceso en rápido hasta el plano de partida (G98) o de referencia (G99) (pág. 159)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 158,
+      "seccion": "9.7 G81. Ciclo fijo de taladrado"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055M",
+      "pagina": 150,
+      "seccion": "9.5 Ciclos fijos de mecanizado (funcionamiento general, paso 5)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "8055M",
+      "pagina": 145,
+      "seccion": "9.2 Zona de influencia de ciclo fijo"
+    }
+  },
+  {
+    "codigo": "G82",
+    "nombre": "Ciclo fijo de taladrado con temporización",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto de mecanizado (opcional; cartesianas o polares, en absolutas o incrementales según G90/G91). Si no se programa, el ciclo se hace donde está la herramienta (pág. 161).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Cota Y del punto de mecanizado (opcional; ver X, pág. 161).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Plano de referencia, absoluto o incremental respecto al plano de partida. Si no se programa, es la posición que ocupa la herramienta (pág. 161).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "I",
+        "significado": "Profundidad total de taladrado, absoluta o incremental respecto al plano de referencia (pág. 161).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Tiempo de espera en centésimas de segundo (obligatorio: sin temporización se programa K0) (pág. 161).",
+        "obligatorio": true,
+        "unidad": "cs",
+        "minimo": 0
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "movimientoNoLineal",
+        "descripcion": "No se puede definir un ciclo fijo en un bloque con G02, G03, G08, G09, G33 o G34, ni ejecutarlo con G02, G03, G33 o G34 activas: el CNC da error. Una vez definido, en los bloques siguientes sí se pueden programar G02, G03, G08 y G09 (pág. 144)."
+      },
+      {
+        "id": "ejeProfundizacion",
+        "descripcion": "La profundización es según el eje longitudinal de G15 o, si no, el eje perpendicular al plano activo: Z con G17, Y con G18, X con G19. El formato del bloque no depende del plano (págs. 143 y 151)."
+      },
+      {
+        "id": "zonaInfluencia",
+        "descripcion": "El ciclo es modal: cada bloque con movimiento de ejes ejecuta el desplazamiento y después el mecanizado; con N se repite N veces; con N0 solo se desplaza; un bloque sin movimiento no mecaniza, salvo el de llamada (pág. 145)."
+      },
+      {
+        "id": "anulacion",
+        "descripcion": "Lo anulan G80, la definición de otro ciclo, M02, M30, emergencia, reset, G74 y G16, G17, G18, G19 (pág. 148)."
+      },
+      {
+        "id": "efectosGenerales",
+        "descripcion": "Ejecutar un ciclo equivale a G40 (anula la compensación de radio), no altera la historia de las funciones G, no cambia el sentido de giro del cabezal (si estaba parado arranca a derechas, M03) y altera el parámetro global P299 (pág. 149)."
+      },
+      {
+        "id": "compLongitud",
+        "descripcion": "Si se usa G43, debe programarse en el mismo bloque de definición del ciclo o en uno anterior (pág. 149)."
+      },
+      {
+        "id": "retroceso",
+        "descripcion": "G98 retrocede hasta el plano de partida y G99 hasta el plano de referencia; se pueden programar en el bloque de definición y en los de la zona de influencia (pág. 150)."
+      },
+      {
+        "id": "esperaObligatoria",
+        "descripcion": "K es obligatorio; si no se desea temporización se programa K0 (pág. 161)."
+      },
+      {
+        "id": "profundidadSinDefecto",
+        "descripcion": "El manual no da valor por defecto para I: se trata como obligatoria (D-034)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 161,
+      "seccion": "9.8 G82. Ciclo fijo de taladrado con temporización"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055M",
+      "pagina": 150,
+      "seccion": "9.5 Ciclos fijos de mecanizado (funcionamiento general, paso 5)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "8055M",
+      "pagina": 145,
+      "seccion": "9.2 Zona de influencia de ciclo fijo"
+    }
+  },
+  {
+    "codigo": "G83",
+    "nombre": "Ciclo fijo de taladrado profundo con paso constante",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto de mecanizado (opcional; cartesianas o polares, en absolutas o incrementales según G90/G91). Si no se programa, el ciclo se hace donde está la herramienta (pág. 164).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Cota Y del punto de mecanizado (opcional; ver X, pág. 164).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Plano de referencia, absoluto o incremental respecto al plano de partida. Si no se programa, es la posición que ocupa la herramienta (pág. 164).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "I",
+        "significado": "Profundidad de cada paso de taladrado, según el eje longitudinal (pág. 164).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "J",
+        "significado": "Número de pasos de taladrado, de 1 a 9999 (pág. 165).",
+        "obligatorio": true,
+        "unidad": "veces",
+        "minimo": 1,
+        "maximo": 9999
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "movimientoNoLineal",
+        "descripcion": "No se puede definir un ciclo fijo en un bloque con G02, G03, G08, G09, G33 o G34, ni ejecutarlo con G02, G03, G33 o G34 activas: el CNC da error. Una vez definido, en los bloques siguientes sí se pueden programar G02, G03, G08 y G09 (pág. 144)."
+      },
+      {
+        "id": "ejeProfundizacion",
+        "descripcion": "La profundización es según el eje longitudinal de G15 o, si no, el eje perpendicular al plano activo: Z con G17, Y con G18, X con G19. El formato del bloque no depende del plano (págs. 143 y 151)."
+      },
+      {
+        "id": "zonaInfluencia",
+        "descripcion": "El ciclo es modal: cada bloque con movimiento de ejes ejecuta el desplazamiento y después el mecanizado; con N se repite N veces; con N0 solo se desplaza; un bloque sin movimiento no mecaniza, salvo el de llamada (pág. 145)."
+      },
+      {
+        "id": "anulacion",
+        "descripcion": "Lo anulan G80, la definición de otro ciclo, M02, M30, emergencia, reset, G74 y G16, G17, G18, G19 (pág. 148)."
+      },
+      {
+        "id": "efectosGenerales",
+        "descripcion": "Ejecutar un ciclo equivale a G40 (anula la compensación de radio), no altera la historia de las funciones G, no cambia el sentido de giro del cabezal (si estaba parado arranca a derechas, M03) y altera el parámetro global P299 (pág. 149)."
+      },
+      {
+        "id": "compLongitud",
+        "descripcion": "Si se usa G43, debe programarse en el mismo bloque de definición del ciclo o en uno anterior (pág. 149)."
+      },
+      {
+        "id": "retroceso",
+        "descripcion": "G98 retrocede hasta el plano de partida y G99 hasta el plano de referencia; se pueden programar en el bloque de definición y en los de la zona de influencia (pág. 150)."
+      },
+      {
+        "id": "pasos",
+        "descripcion": "J admite valores de 1 a 9999 (pág. 165)."
+      },
+      {
+        "id": "retrocesoYAproximacion",
+        "descripcion": "Tras cada paso retrocede en rápido al plano de referencia y se aproxima en rápido hasta 1 mm del paso anterior, o hasta el doble de INPOSW2, según INPOSW1 e INPOSW2 (pág. 166). Comportamiento pendiente de validar en la máquina (D-030)."
+      },
+      {
+        "id": "sinDefecto",
+        "descripcion": "El manual no da valor por defecto para I ni J: se tratan como obligatorios (D-034)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 164,
+      "seccion": "9.9 G83. Ciclo fijo de taladrado profundo con paso constante"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-030",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055M",
+      "pagina": 150,
+      "seccion": "9.5 Ciclos fijos de mecanizado (funcionamiento general, paso 5)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "8055M",
+      "pagina": 145,
+      "seccion": "9.2 Zona de influencia de ciclo fijo"
+    }
+  },
+  {
+    "codigo": "G69",
+    "nombre": "Ciclo fijo de taladrado profundo con paso variable",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto de mecanizado (opcional; cartesianas o polares, en absolutas o incrementales según G90/G91). Si no se programa, el ciclo se hace donde está la herramienta (pág. 153).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Cota Y del punto de mecanizado (opcional; ver X, pág. 153).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Plano de referencia, absoluto o incremental respecto al plano de partida. Si no se programa, es la posición que ocupa la herramienta (pág. 153).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "I",
+        "significado": "Profundidad total de taladrado, absoluta o incremental respecto a la superficie de la pieza (pág. 153).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "B",
+        "significado": "Paso de taladrado según el eje longitudinal (pág. 153).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "C",
+        "significado": "Distancia hasta el paso anterior a la que se aproxima en rápido; si no se programa vale 1 mm; con 0 el CNC da error (pág. 153).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "D",
+        "significado": "Distancia entre el plano de referencia y la superficie de la pieza; en la primera profundización se suma a B; si no se programa vale 0 (pág. 154).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "H",
+        "significado": "Retroceso tras cada paso: con J distinto de 0 es la distancia, con J0 es la cota absoluta de desahogo; si no se programa retrocede al plano de referencia (pág. 154).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "J",
+        "significado": "Cada cuántos pasos retrocede al plano de referencia, de 0 a 9999; con J0 o sin J retrocede siempre a la cota de H (pág. 154).",
+        "obligatorio": false,
+        "unidad": "veces",
+        "minimo": 0,
+        "maximo": 9999
+      },
+      {
+        "letra": "K",
+        "significado": "Tiempo de espera en centésimas de segundo (si no se programa, K0) (pág. 154).",
+        "obligatorio": false,
+        "unidad": "cs",
+        "minimo": 0
+      },
+      {
+        "letra": "L",
+        "significado": "Paso de taladrado mínimo, usado con R distinto de 1; si no se programa o vale 0, vale 1 mm (pág. 154).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Factor de reducción del paso B: el primer paso es B y cada siguiente es R por el anterior; si no se programa o vale 0, vale 1 (pág. 154).",
+        "obligatorio": false
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "movimientoNoLineal",
+        "descripcion": "No se puede definir un ciclo fijo en un bloque con G02, G03, G08, G09, G33 o G34, ni ejecutarlo con G02, G03, G33 o G34 activas: el CNC da error. Una vez definido, en los bloques siguientes sí se pueden programar G02, G03, G08 y G09 (pág. 144)."
+      },
+      {
+        "id": "ejeProfundizacion",
+        "descripcion": "La profundización es según el eje longitudinal de G15 o, si no, el eje perpendicular al plano activo: Z con G17, Y con G18, X con G19. El formato del bloque no depende del plano (págs. 143 y 151)."
+      },
+      {
+        "id": "zonaInfluencia",
+        "descripcion": "El ciclo es modal: cada bloque con movimiento de ejes ejecuta el desplazamiento y después el mecanizado; con N se repite N veces; con N0 solo se desplaza; un bloque sin movimiento no mecaniza, salvo el de llamada (pág. 145)."
+      },
+      {
+        "id": "anulacion",
+        "descripcion": "Lo anulan G80, la definición de otro ciclo, M02, M30, emergencia, reset, G74 y G16, G17, G18, G19 (pág. 148)."
+      },
+      {
+        "id": "efectosGenerales",
+        "descripcion": "Ejecutar un ciclo equivale a G40 (anula la compensación de radio), no altera la historia de las funciones G, no cambia el sentido de giro del cabezal (si estaba parado arranca a derechas, M03) y altera el parámetro global P299 (pág. 149)."
+      },
+      {
+        "id": "compLongitud",
+        "descripcion": "Si se usa G43, debe programarse en el mismo bloque de definición del ciclo o en uno anterior (pág. 149)."
+      },
+      {
+        "id": "retroceso",
+        "descripcion": "G98 retrocede hasta el plano de partida y G99 hasta el plano de referencia; se pueden programar en el bloque de definición y en los de la zona de influencia (pág. 150)."
+      },
+      {
+        "id": "pasoAproximacionNoNulo",
+        "descripcion": "C no puede valer 0: el CNC da error (pág. 153)."
+      },
+      {
+        "id": "pasoMinimo",
+        "descripcion": "Con R distinto de 1 el CNC no permite pasos menores que L (pág. 154). Qué hace al llegar a ese límite está pendiente de validar en la máquina (D-031)."
+      },
+      {
+        "id": "retrocesoPorPasos",
+        "descripcion": "Con J mayor que 1 retrocede H en cada paso y cada J pasos hasta el plano de referencia; con J1 siempre al plano de referencia; con J0 siempre a la cota de H (pág. 154)."
+      },
+      {
+        "id": "sinDefecto",
+        "descripcion": "El manual no da valor por defecto para I ni B: se tratan como obligatorios (D-034)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 153,
+      "seccion": "9.6 G69. Ciclo fijo de taladrado profundo con paso variable"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-031",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055M",
+      "pagina": 150,
+      "seccion": "9.5 Ciclos fijos de mecanizado (funcionamiento general, paso 5)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "8055M",
+      "pagina": 145,
+      "seccion": "9.2 Zona de influencia de ciclo fijo"
+    }
+  },
+  {
+    "codigo": "G84",
+    "nombre": "Ciclo fijo de roscado con macho",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto de mecanizado (opcional; cartesianas o polares, en absolutas o incrementales según G90/G91). Si no se programa, el ciclo se hace donde está la herramienta (pág. 168).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Cota Y del punto de mecanizado (opcional; ver X, pág. 168).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Plano de referencia, absoluto o incremental respecto al plano de partida. Si no se programa, es la posición que ocupa la herramienta (pág. 168).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "I",
+        "significado": "Profundidad de la rosca, absoluta o incremental respecto al plano de referencia (pág. 168).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Tiempo de espera en centésimas de segundo (si no se programa, K0) (pág. 169).",
+        "obligatorio": false,
+        "unidad": "cs",
+        "minimo": 0
+      },
+      {
+        "letra": "R",
+        "significado": "Tipo de roscado: R0 normal; R1 rígido con parada orientada del cabezal (M19); R2 rígido sin parar ni orientar el cabezal (pág. 169).",
+        "obligatorio": false
+      },
+      {
+        "letra": "J",
+        "significado": "Con roscado rígido, el avance de retroceso es J veces el de roscado; sin J o con J1 coinciden (pág. 169).",
+        "obligatorio": false
+      },
+      {
+        "letra": "B",
+        "significado": "Paso de profundización del roscado con desalojo; sin B el roscado es de una pasada; con B0 el CNC da error (pág. 169).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "H",
+        "significado": "Distancia de retroceso tras cada paso de profundización; sin H o con H0 retrocede al plano de referencia (pág. 169).",
+        "obligatorio": false,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "movimientoNoLineal",
+        "descripcion": "No se puede definir un ciclo fijo en un bloque con G02, G03, G08, G09, G33 o G34, ni ejecutarlo con G02, G03, G33 o G34 activas: el CNC da error. Una vez definido, en los bloques siguientes sí se pueden programar G02, G03, G08 y G09 (pág. 144)."
+      },
+      {
+        "id": "ejeProfundizacion",
+        "descripcion": "La profundización es según el eje longitudinal de G15 o, si no, el eje perpendicular al plano activo: Z con G17, Y con G18, X con G19. El formato del bloque no depende del plano (págs. 143 y 151)."
+      },
+      {
+        "id": "zonaInfluencia",
+        "descripcion": "El ciclo es modal: cada bloque con movimiento de ejes ejecuta el desplazamiento y después el mecanizado; con N se repite N veces; con N0 solo se desplaza; un bloque sin movimiento no mecaniza, salvo el de llamada (pág. 145)."
+      },
+      {
+        "id": "anulacion",
+        "descripcion": "Lo anulan G80, la definición de otro ciclo, M02, M30, emergencia, reset, G74 y G16, G17, G18, G19 (pág. 148)."
+      },
+      {
+        "id": "efectosGenerales",
+        "descripcion": "Ejecutar un ciclo equivale a G40 (anula la compensación de radio), no altera la historia de las funciones G, no cambia el sentido de giro del cabezal (si estaba parado arranca a derechas, M03) y altera el parámetro global P299 (pág. 149)."
+      },
+      {
+        "id": "compLongitud",
+        "descripcion": "Si se usa G43, debe programarse en el mismo bloque de definición del ciclo o en uno anterior (pág. 149)."
+      },
+      {
+        "id": "retroceso",
+        "descripcion": "G98 retrocede hasta el plano de partida y G99 hasta el plano de referencia; se pueden programar en el bloque de definición y en los de la zona de influencia (pág. 150)."
+      },
+      {
+        "id": "desalojoSoloR1",
+        "descripcion": "El roscado con desalojo (B, H) solo se permite con R1; B se ignora con R0 o R2 y H se ignora con R0, R2 o sin B (pág. 169)."
+      },
+      {
+        "id": "pasoNoNulo",
+        "descripcion": "B no puede valer 0: el CNC muestra el error correspondiente (pág. 169)."
+      },
+      {
+        "id": "esperaDesalojo",
+        "descripcion": "En el roscado con desalojo, la espera K solo se aplica en la última pasada (pág. 168)."
+      },
+      {
+        "id": "avanceFijo",
+        "descripcion": "El ciclo se ejecuta al 100 % de F y de S programadas y no se permite modificar el avance (págs. 65 y 170)."
+      },
+      {
+        "id": "sinTipo",
+        "descripcion": "El manual no dice qué tipo de roscado se asume sin R, ni si I es obligatoria (D-035)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 168,
+      "seccion": "9.10 G84. Ciclo fijo de roscado con macho"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-035",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055M",
+      "pagina": 150,
+      "seccion": "9.5 Ciclos fijos de mecanizado (funcionamiento general, paso 5)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "8055M",
+      "pagina": 145,
+      "seccion": "9.2 Zona de influencia de ciclo fijo"
+    }
+  },
+  {
+    "codigo": "G85",
+    "nombre": "Ciclo fijo de escariado",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto de mecanizado (opcional; cartesianas o polares, en absolutas o incrementales según G90/G91). Si no se programa, el ciclo se hace donde está la herramienta (pág. 173).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Cota Y del punto de mecanizado (opcional; ver X, pág. 173).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Plano de referencia, absoluto o incremental respecto al plano de partida. Si no se programa, es la posición que ocupa la herramienta (pág. 173).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "I",
+        "significado": "Profundidad del escariado, absoluta o incremental respecto al plano de referencia (pág. 173).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Tiempo de espera en centésimas de segundo (si no se programa, K0) (pág. 173).",
+        "obligatorio": false,
+        "unidad": "cs",
+        "minimo": 0
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "movimientoNoLineal",
+        "descripcion": "No se puede definir un ciclo fijo en un bloque con G02, G03, G08, G09, G33 o G34, ni ejecutarlo con G02, G03, G33 o G34 activas: el CNC da error. Una vez definido, en los bloques siguientes sí se pueden programar G02, G03, G08 y G09 (pág. 144)."
+      },
+      {
+        "id": "ejeProfundizacion",
+        "descripcion": "La profundización es según el eje longitudinal de G15 o, si no, el eje perpendicular al plano activo: Z con G17, Y con G18, X con G19. El formato del bloque no depende del plano (págs. 143 y 151)."
+      },
+      {
+        "id": "zonaInfluencia",
+        "descripcion": "El ciclo es modal: cada bloque con movimiento de ejes ejecuta el desplazamiento y después el mecanizado; con N se repite N veces; con N0 solo se desplaza; un bloque sin movimiento no mecaniza, salvo el de llamada (pág. 145)."
+      },
+      {
+        "id": "anulacion",
+        "descripcion": "Lo anulan G80, la definición de otro ciclo, M02, M30, emergencia, reset, G74 y G16, G17, G18, G19 (pág. 148)."
+      },
+      {
+        "id": "efectosGenerales",
+        "descripcion": "Ejecutar un ciclo equivale a G40 (anula la compensación de radio), no altera la historia de las funciones G, no cambia el sentido de giro del cabezal (si estaba parado arranca a derechas, M03) y altera el parámetro global P299 (pág. 149)."
+      },
+      {
+        "id": "compLongitud",
+        "descripcion": "Si se usa G43, debe programarse en el mismo bloque de definición del ciclo o en uno anterior (pág. 149)."
+      },
+      {
+        "id": "retroceso",
+        "descripcion": "G98 retrocede hasta el plano de partida y G99 hasta el plano de referencia; se pueden programar en el bloque de definición y en los de la zona de influencia (pág. 150)."
+      },
+      {
+        "id": "retrocesoEnAvance",
+        "descripcion": "El retroceso hasta el plano de referencia es en avance de trabajo, y desde ahí al plano de partida en rápido si se programó G98 (pág. 174)."
+      },
+      {
+        "id": "profundidadSinDefecto",
+        "descripcion": "El manual no da valor por defecto para I: se trata como obligatoria (D-034)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 173,
+      "seccion": "9.11 G85. Ciclo fijo de escariado"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055M",
+      "pagina": 150,
+      "seccion": "9.5 Ciclos fijos de mecanizado (funcionamiento general, paso 5)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "8055M",
+      "pagina": 145,
+      "seccion": "9.2 Zona de influencia de ciclo fijo"
+    }
+  },
+  {
+    "codigo": "G86",
+    "nombre": "Ciclo fijo de mandrinado con retroceso en G00",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto de mecanizado (opcional; cartesianas o polares, en absolutas o incrementales según G90/G91). Si no se programa, el ciclo se hace donde está la herramienta (pág. 175).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Cota Y del punto de mecanizado (opcional; ver X, pág. 175).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Plano de referencia, absoluto o incremental respecto al plano de partida. Si no se programa, es la posición que ocupa la herramienta (pág. 175).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "I",
+        "significado": "Profundidad del mandrinado, absoluta o incremental respecto al plano de referencia (pág. 175).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Tiempo de espera en centésimas de segundo (si no se programa, K0) (pág. 175).",
+        "obligatorio": false,
+        "unidad": "cs",
+        "minimo": 0
+      },
+      {
+        "letra": "Q",
+        "significado": "Posición del cabezal, en grados, para separar la cuchilla de la pared; sin Q la retirada es con el cabezal parado y en rápido (pág. 176).",
+        "obligatorio": false,
+        "unidad": "grados"
+      },
+      {
+        "letra": "D",
+        "significado": "Separación de la cuchilla de la pared según el eje X; sin D no se separa (pág. 176).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "E",
+        "significado": "Separación de la cuchilla de la pared según el eje Y; sin E no se separa (pág. 176).",
+        "obligatorio": false,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "movimientoNoLineal",
+        "descripcion": "No se puede definir un ciclo fijo en un bloque con G02, G03, G08, G09, G33 o G34, ni ejecutarlo con G02, G03, G33 o G34 activas: el CNC da error. Una vez definido, en los bloques siguientes sí se pueden programar G02, G03, G08 y G09 (pág. 144)."
+      },
+      {
+        "id": "ejeProfundizacion",
+        "descripcion": "La profundización es según el eje longitudinal de G15 o, si no, el eje perpendicular al plano activo: Z con G17, Y con G18, X con G19. El formato del bloque no depende del plano (págs. 143 y 151)."
+      },
+      {
+        "id": "zonaInfluencia",
+        "descripcion": "El ciclo es modal: cada bloque con movimiento de ejes ejecuta el desplazamiento y después el mecanizado; con N se repite N veces; con N0 solo se desplaza; un bloque sin movimiento no mecaniza, salvo el de llamada (pág. 145)."
+      },
+      {
+        "id": "anulacion",
+        "descripcion": "Lo anulan G80, la definición de otro ciclo, M02, M30, emergencia, reset, G74 y G16, G17, G18, G19 (pág. 148)."
+      },
+      {
+        "id": "efectosGenerales",
+        "descripcion": "Ejecutar un ciclo equivale a G40 (anula la compensación de radio), no altera la historia de las funciones G, no cambia el sentido de giro del cabezal (si estaba parado arranca a derechas, M03) y altera el parámetro global P299 (pág. 149)."
+      },
+      {
+        "id": "compLongitud",
+        "descripcion": "Si se usa G43, debe programarse en el mismo bloque de definición del ciclo o en uno anterior (pág. 149)."
+      },
+      {
+        "id": "retroceso",
+        "descripcion": "G98 retrocede hasta el plano de partida y G99 hasta el plano de referencia; se pueden programar en el bloque de definición y en los de la zona de influencia (pág. 150)."
+      },
+      {
+        "id": "separacionRequiereQ",
+        "descripcion": "Para que la cuchilla se separe de la pared, además de D o E hay que programar Q (pág. 176)."
+      },
+      {
+        "id": "otrosPlanos",
+        "descripcion": "El manual llama a D y E «eje X» y «eje Y» y no dice a qué ejes se refieren con G18 o G19 (D-033)."
+      },
+      {
+        "id": "profundidadSinDefecto",
+        "descripcion": "El manual no da valor por defecto para I: se trata como obligatoria (D-034)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 175,
+      "seccion": "9.12 G86. Ciclo fijo de mandrinado con retroceso en avance rápido (G00)"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-033",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055M",
+      "pagina": 150,
+      "seccion": "9.5 Ciclos fijos de mecanizado (funcionamiento general, paso 5)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "8055M",
+      "pagina": 145,
+      "seccion": "9.2 Zona de influencia de ciclo fijo"
+    }
+  },
+  {
+    "codigo": "G89",
+    "nombre": "Ciclo fijo de mandrinado con retroceso en G01",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto de mecanizado (opcional; cartesianas o polares, en absolutas o incrementales según G90/G91). Si no se programa, el ciclo se hace donde está la herramienta (pág. 190).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Cota Y del punto de mecanizado (opcional; ver X, pág. 190).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Plano de referencia, absoluto o incremental respecto al plano de partida. Si no se programa, es la posición que ocupa la herramienta (pág. 190).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "I",
+        "significado": "Profundidad del mandrinado, absoluta o incremental respecto al plano de referencia (pág. 190).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Tiempo de espera en centésimas de segundo (si no se programa, K0) (pág. 190).",
+        "obligatorio": false,
+        "unidad": "cs",
+        "minimo": 0
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "movimientoNoLineal",
+        "descripcion": "No se puede definir un ciclo fijo en un bloque con G02, G03, G08, G09, G33 o G34, ni ejecutarlo con G02, G03, G33 o G34 activas: el CNC da error. Una vez definido, en los bloques siguientes sí se pueden programar G02, G03, G08 y G09 (pág. 144)."
+      },
+      {
+        "id": "ejeProfundizacion",
+        "descripcion": "La profundización es según el eje longitudinal de G15 o, si no, el eje perpendicular al plano activo: Z con G17, Y con G18, X con G19. El formato del bloque no depende del plano (págs. 143 y 151)."
+      },
+      {
+        "id": "zonaInfluencia",
+        "descripcion": "El ciclo es modal: cada bloque con movimiento de ejes ejecuta el desplazamiento y después el mecanizado; con N se repite N veces; con N0 solo se desplaza; un bloque sin movimiento no mecaniza, salvo el de llamada (pág. 145)."
+      },
+      {
+        "id": "anulacion",
+        "descripcion": "Lo anulan G80, la definición de otro ciclo, M02, M30, emergencia, reset, G74 y G16, G17, G18, G19 (pág. 148)."
+      },
+      {
+        "id": "efectosGenerales",
+        "descripcion": "Ejecutar un ciclo equivale a G40 (anula la compensación de radio), no altera la historia de las funciones G, no cambia el sentido de giro del cabezal (si estaba parado arranca a derechas, M03) y altera el parámetro global P299 (pág. 149)."
+      },
+      {
+        "id": "compLongitud",
+        "descripcion": "Si se usa G43, debe programarse en el mismo bloque de definición del ciclo o en uno anterior (pág. 149)."
+      },
+      {
+        "id": "retroceso",
+        "descripcion": "G98 retrocede hasta el plano de partida y G99 hasta el plano de referencia; se pueden programar en el bloque de definición y en los de la zona de influencia (pág. 150)."
+      },
+      {
+        "id": "retrocesoEnAvance",
+        "descripcion": "El retroceso hasta el plano de referencia es en avance de trabajo, y desde ahí al plano de partida en rápido si se programó G98 (pág. 191)."
+      },
+      {
+        "id": "profundidadSinDefecto",
+        "descripcion": "El manual no da valor por defecto para I: se trata como obligatoria (D-034)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 190,
+      "seccion": "9.15 G89. Ciclo fijo de mandrinado con retroceso en avance de trabajo (G01)"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055M",
+      "pagina": 150,
+      "seccion": "9.5 Ciclos fijos de mecanizado (funcionamiento general, paso 5)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "8055M",
+      "pagina": 145,
+      "seccion": "9.2 Zona de influencia de ciclo fijo"
+    }
+  }
+]

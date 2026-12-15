@@ -1,0 +1,2611 @@
+[
+  {
+    "codigo": "G00",
+    "descripcion": "Posicionamiento rápido",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C",
+        "R",
+        "Q"
+      ]
+    },
+    "incompatibleCon": [
+      "G01",
+      "G02",
+      "G03",
+      "G33",
+      "G75"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 292,
+      "seccion": "6.1 Posicionamiento rápido (G00)"
+    },
+    "estado": "verificado",
+    "notas": "Por defecto según el parámetro máquina general «IMOVE» (marca «?» de la tabla, págs. 274-275). Pág. 292: «modal e incompatible con G01, G02, G03, G33 y G75»; se puede programar como G o G0. R y Q: cotas polares (pág. 256).",
+    "trayectoria": "rapido"
+  },
+  {
+    "codigo": "G01",
+    "descripcion": "Interpolación lineal",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C",
+        "R",
+        "Q"
+      ]
+    },
+    "incompatibleCon": [
+      "G00",
+      "G02",
+      "G03",
+      "G33"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 293,
+      "seccion": "6.2 Interpolación lineal (G01)"
+    },
+    "estado": "verificado",
+    "notas": "Por defecto según el parámetro máquina general «IMOVE» (marca «?» de la tabla, págs. 274-275). Pág. 293: «modal e incompatible con G00, G02, G03 y G33»; se puede programar como G1.",
+    "trayectoria": "lineal"
+  },
+  {
+    "codigo": "G02",
+    "descripcion": "Interpolación circular a derechas",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C",
+        "I",
+        "J",
+        "K",
+        "R",
+        "Q"
+      ]
+    },
+    "incompatibleCon": [
+      "G03",
+      "G00",
+      "G01",
+      "G33"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 294,
+      "seccion": "6.3 Interpolación circular (G02, G03)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 298: «modales e incompatibles entre sí y también con G00, G01 y G33»; G74 y G75 las anulan. Formas de programación (págs. 295-296): cartesianas con centro I, J, K incremental (obligatorio aunque valga 0), polares con Q o cartesianas con radio R (R negativo si el arco supera 180°; con R no se admite la circunferencia completa). Se puede programar como G2.",
+    "trayectoria": "arcoHorario"
+  },
+  {
+    "codigo": "G03",
+    "descripcion": "Interpolación circular a izquierdas",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C",
+        "I",
+        "J",
+        "K",
+        "R",
+        "Q"
+      ]
+    },
+    "incompatibleCon": [
+      "G02",
+      "G00",
+      "G01",
+      "G33"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 294,
+      "seccion": "6.3 Interpolación circular (G02, G03)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 298: «modales e incompatibles entre sí y también con G00, G01 y G33»; G74 y G75 las anulan. Formas de programación (págs. 295-296): cartesianas con centro I, J, K incremental (obligatorio aunque valga 0), polares con Q o cartesianas con radio R (R negativo si el arco supera 180°; con R no se admite la circunferencia completa). Se puede programar como G3.",
+    "trayectoria": "arcoAntihorario"
+  },
+  {
+    "codigo": "G04",
+    "descripcion": "Temporización/Detención de la preparación de bloques",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "K"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 318,
+      "seccion": "7.1 Interrumpir la preparación de bloques (G04)"
+    },
+    "estado": "verificado",
+    "notas": "No modal (págs. 318 y 320). Sola en el bloque detiene la preparación de bloques (pág. 318); con K es una temporización en centésimas de segundo, formato K5 (0..99999) (pág. 320, apartado 7.2). Anula temporalmente la compensación de radio y longitud."
+  },
+  {
+    "codigo": "G05",
+    "descripcion": "Arista matada",
+    "grupoModal": "arista",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G07",
+      "G50",
+      "G51"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 322,
+      "seccion": "7.3.2 Arista matada (G05)"
+    },
+    "estado": "verificado",
+    "notas": "Por defecto según el parámetro máquina general «ICORNER» (marca «?» de la tabla, págs. 274-275). Pág. 322: «modal e incompatible con G07, G50 y G51». La tabla de la pág. 274 cita el apartado 7.3.1, pero el título con G05 es el 7.3.2."
+  },
+  {
+    "codigo": "G06",
+    "descripcion": "Centro circunferencia en coordenadas absolutas",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "I",
+        "J",
+        "K"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 299,
+      "seccion": "6.4 Centro del arco en coordenadas absolutas (G06)"
+    },
+    "estado": "verificado",
+    "notas": "No modal (pág. 299). Se añade a un bloque de interpolación circular para dar I, J, K respecto al cero pieza, en radios o diámetros según «DFORMAT».",
+    "centroArcoAbsoluto": true
+  },
+  {
+    "codigo": "G07",
+    "descripcion": "Arista viva",
+    "grupoModal": "arista",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G05",
+      "G50",
+      "G51"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 321,
+      "seccion": "7.3.1 Arista viva (G07)"
+    },
+    "estado": "verificado",
+    "notas": "Por defecto según el parámetro máquina general «ICORNER» (marca «?» de la tabla, págs. 274-275). Pág. 321: «modal e incompatible con G05, G50 y G51». La tabla de la pág. 274 cita el apartado 7.3.2, pero el título con G07 es el 7.3.1."
+  },
+  {
+    "codigo": "G08",
+    "descripcion": "Circunferencia tangente a trayectoria anterior",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C",
+        "R",
+        "Q"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 300,
+      "seccion": "6.5 Trayectoria circular tangente a la anterior (G08)"
+    },
+    "estado": "verificado",
+    "notas": "No modal y no altera la historia G01/G02/G03 (pág. 300). No admite circunferencia completa. No se simula: el cálculo del arco tangente no está en el alcance.",
+    "suprimeMovimiento": "soloTrayectoria"
+  },
+  {
+    "codigo": "G09",
+    "descripcion": "Circunferencia por tres puntos",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C",
+        "I",
+        "J",
+        "K",
+        "R",
+        "Q"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 301,
+      "seccion": "6.6 Trayectoria circular definida mediante tres puntos (G09)"
+    },
+    "estado": "verificado",
+    "notas": "No modal y no altera la historia G01/G02/G03 (pág. 301). I, J, K: punto intermedio en cartesianas. No se simula: el arco por tres puntos no está en el alcance.",
+    "suprimeMovimiento": "soloTrayectoria"
+  },
+  {
+    "codigo": "G10",
+    "descripcion": "Anulación de imagen espejo",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G11",
+      "G12",
+      "G13",
+      "G14"
+    ],
+    "porDefecto": true,
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 326,
+      "seccion": "7.5 Imagen espejo (G10-G14)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 326: G11, G12, G13 y G14 son modales e incompatibles con G10; G11, G12 y G13 se pueden programar a la vez (no son incompatibles entre sí), por eso no forman un grupo excluyente (grupoModal null). G10 se asume al encender y tras M02, M30, emergencia o reset."
+  },
+  {
+    "codigo": "G11",
+    "descripcion": "Imagen espejo en X",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G10"
+    ],
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 326,
+      "seccion": "7.5 Imagen espejo (G10-G14)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 326: G11, G12, G13 y G14 son modales e incompatibles con G10; G11, G12 y G13 se pueden programar a la vez (no son incompatibles entre sí), por eso no forman un grupo excluyente (grupoModal null). No se simula la imagen espejo."
+  },
+  {
+    "codigo": "G12",
+    "descripcion": "Imagen espejo en Y",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G10"
+    ],
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 326,
+      "seccion": "7.5 Imagen espejo (G10-G14)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 326: G11, G12, G13 y G14 son modales e incompatibles con G10; G11, G12 y G13 se pueden programar a la vez (no son incompatibles entre sí), por eso no forman un grupo excluyente (grupoModal null). No se simula la imagen espejo."
+  },
+  {
+    "codigo": "G13",
+    "descripcion": "Imagen espejo en Z",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G10"
+    ],
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 326,
+      "seccion": "7.5 Imagen espejo (G10-G14)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 326: G11, G12, G13 y G14 son modales e incompatibles con G10; G11, G12 y G13 se pueden programar a la vez (no son incompatibles entre sí), por eso no forman un grupo excluyente (grupoModal null). No se simula la imagen espejo."
+  },
+  {
+    "codigo": "G14",
+    "descripcion": "Imagen espejo en las direcciones programadas",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "incompatibleCon": [
+      "G10"
+    ],
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 326,
+      "seccion": "7.5 Imagen espejo (G10-G14)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 326: G11, G12, G13 y G14 son modales e incompatibles con G10; G11, G12 y G13 se pueden programar a la vez (no son incompatibles entre sí), por eso no forman un grupo excluyente (grupoModal null). G14 debe programarse sola en el bloque. No se simula la imagen espejo.",
+    "usoCotas": "parametros"
+  },
+  {
+    "codigo": "G15",
+    "descripcion": "Eje C",
+    "grupoModal": "ejeC",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "R"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 313,
+      "seccion": "6.13 Activación del eje C (G15)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 313: modal; se desactiva con las funciones de cabezal (M03, M04, M05…). G15 R da el radio del cilindro a desarrollar. No admite más funciones auxiliares en el bloque. Desde la versión 12.02, con el eje C activo se admiten trayectorias helicoidales en los planos XC y ZC (pág. 517). La tabla de la pág. 274 cita el apartado 6.12; el título es el 6.13. No se simula: excede el alcance de la herramienta."
+  },
+  {
+    "codigo": "G16",
+    "descripcion": "Selección plano principal por dos direcciones",
+    "grupoModal": "plano",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "incompatibleCon": [
+      "G17",
+      "G18",
+      "G19"
+    ],
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 251,
+      "seccion": "3.2 Selección de planos (G16, G17, G18, G19)"
+    },
+    "estado": "verificado",
+    "notas": "Págs. 251-252: G16, G17, G18 y G19 son modales e incompatibles entre sí; al encender se asume el plano del parámetro «IPLANE». G16 se programa con dos ejes (abscisas y ordenadas) y sola en el bloque. No se simulan planos distintos de XY, ZX e YZ.",
+    "usoCotas": "parametros"
+  },
+  {
+    "codigo": "G17",
+    "descripcion": "Plano principal X-Y y longitudinal Z",
+    "grupoModal": "plano",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G16",
+      "G18",
+      "G19"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 251,
+      "seccion": "3.2 Selección de planos (G16, G17, G18, G19)"
+    },
+    "estado": "verificado",
+    "notas": "Págs. 251-252: G16, G17, G18 y G19 son modales e incompatibles entre sí; al encender se asume el plano del parámetro «IPLANE». Por defecto según el parámetro máquina general «IPLANE» (marca «?» de la tabla, págs. 274-275)."
+  },
+  {
+    "codigo": "G18",
+    "descripcion": "Plano principal Z-X y longitudinal Y",
+    "grupoModal": "plano",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G16",
+      "G17",
+      "G19"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 251,
+      "seccion": "3.2 Selección de planos (G16, G17, G18, G19)"
+    },
+    "estado": "verificado",
+    "notas": "Págs. 251-252: G16, G17, G18 y G19 son modales e incompatibles entre sí; al encender se asume el plano del parámetro «IPLANE». Por defecto según el parámetro máquina general «IPLANE» (marca «?» de la tabla, págs. 274-275)."
+  },
+  {
+    "codigo": "G19",
+    "descripcion": "Plano principal Y-Z y longitudinal X",
+    "grupoModal": "plano",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G16",
+      "G17",
+      "G18"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 251,
+      "seccion": "3.2 Selección de planos (G16, G17, G18, G19)"
+    },
+    "estado": "verificado",
+    "notas": "Págs. 251-252: G16, G17, G18 y G19 son modales e incompatibles entre sí; al encender se asume el plano del parámetro «IPLANE»."
+  },
+  {
+    "codigo": "G20",
+    "descripcion": "Definición límites inferiores zonas de trabajo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "K"
+      ],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 261,
+      "seccion": "3.7.1 Definición de las zonas de trabajo"
+    },
+    "estado": "verificado",
+    "notas": "Formato G20 K X...C (pág. 261): K zona 1-4; cotas en radios respecto al cero máquina. No se simula: excede el alcance de la herramienta.",
+    "usoCotas": "parametros"
+  },
+  {
+    "codigo": "G21",
+    "descripcion": "Definición límites superiores zonas de trabajo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "K"
+      ],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 261,
+      "seccion": "3.7.1 Definición de las zonas de trabajo"
+    },
+    "estado": "verificado",
+    "notas": "Formato G21 K X...C (pág. 261): K zona 1-4; cotas en radios respecto al cero máquina. No se simula: excede el alcance de la herramienta.",
+    "usoCotas": "parametros"
+  },
+  {
+    "codigo": "G22",
+    "descripcion": "Habilitación/deshabilitación zonas de trabajo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "K",
+        "S"
+      ],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 262,
+      "seccion": "3.7.2 Utilización de las zonas de trabajo"
+    },
+    "estado": "verificado",
+    "notas": "Formato G22 K S (pág. 262): K zona 1-4; S=0 deshabilita, S=1 zona de no entrada, S=2 zona de no salida. No se simula: excede el alcance de la herramienta."
+  },
+  {
+    "codigo": "G28",
+    "descripcion": "Selecciona el Segundo cabezal",
+    "grupoModal": "cabezalActivo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "incompatibleCon": [
+      "G29"
+    ],
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 278,
+      "seccion": "5.3 Selección de cabezal (G28, G29)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 278: G28 y G29 son modales e incompatibles entre sí y deben programarse solas en el bloque. Versión 12.02 (pág. 516, «Conmutación de ejes G28-G29»): G28 (eje 1) (eje 2) conmuta dos ejes (los movimientos de uno los hace el otro y viceversa; hasta 3 parejas a la vez) y G29 seguida de uno de los dos ejes los desconmuta; al encender, tras M30, emergencia o reset se desconmutan. No se permite con el eje C activo en torno. No se simulan el segundo cabezal ni la conmutación de ejes."
+  },
+  {
+    "codigo": "G29",
+    "descripcion": "Selecciona el Cabezal principal",
+    "grupoModal": "cabezalActivo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "incompatibleCon": [
+      "G28"
+    ],
+    "porDefecto": true,
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 278,
+      "seccion": "5.3 Selección de cabezal (G28, G29)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 278: G28 y G29 son modales e incompatibles entre sí y deben programarse solas en el bloque. G29 se asume al encender y tras M02, M30, emergencia o reset. Versión 12.02 (pág. 516, «Conmutación de ejes G28-G29»): G28 (eje 1) (eje 2) conmuta dos ejes (los movimientos de uno los hace el otro y viceversa; hasta 3 parejas a la vez) y G29 seguida de uno de los dos ejes los desconmuta; al encender, tras M30, emergencia o reset se desconmutan. No se permite con el eje C activo en torno. La desconmutación (G29 con eje) no se simula."
+  },
+  {
+    "codigo": "G32",
+    "descripcion": "Avance F como función inversa del tiempo",
+    "grupoModal": "tipoAvance",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G94",
+      "G95"
+    ],
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 317,
+      "seccion": "6.15 Avance F como función inversa del tiempo (G32)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 317: «modal e incompatible con G94 y G95»; F en 1/min. No se simula el avance en función inversa del tiempo."
+  },
+  {
+    "codigo": "G33",
+    "descripcion": "Roscado electrónico",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "L"
+      ],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C",
+        "Q"
+      ]
+    },
+    "incompatibleCon": [
+      "G00",
+      "G01",
+      "G02",
+      "G03",
+      "G75"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 310,
+      "seccion": "6.12 Roscado electrónico (G33)"
+    },
+    "estado": "verificado",
+    "notas": "Formato G33 X...C L Q (pág. 310): L paso de la rosca; Q opcional, posición angular del cabezal (±359.9999), 0 si no se programa, disponible con «M19TYPE=1». «Modal e incompatible con G00, G01, G02, G03 y G75». La tabla de la pág. 274 cita el apartado 6.11; el título es el 6.12. Trayectoria: recta hasta el punto final X...C (pág. 310), interpolando los ejes programados.",
+    "trayectoria": "lineal"
+  },
+  {
+    "codigo": "G36",
+    "descripcion": "Redondeo de aristas",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "R"
+      ],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 307,
+      "seccion": "6.10 Redondeo controlado de aristas (G36)"
+    },
+    "estado": "verificado",
+    "notas": "No modal (pág. 307). R (siempre positivo) debe ir a continuación de G36, en el bloque cuyo final se redondea. No se simula la modificación de la trayectoria."
+  },
+  {
+    "codigo": "G37",
+    "descripcion": "Entrada tangencial",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "R"
+      ],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 303,
+      "seccion": "6.8 Entrada tangencial al comienzo de mecanizado (G37)"
+    },
+    "estado": "verificado",
+    "notas": "No modal (pág. 303). R positivo a continuación de G37; solo en un bloque de movimiento rectilíneo G00 o G01 (pág. 304). No se simula la modificación de la trayectoria."
+  },
+  {
+    "codigo": "G38",
+    "descripcion": "Salida tangencial",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "R"
+      ],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 305,
+      "seccion": "6.9 Salida tangencial al final de mecanizado (G38)"
+    },
+    "estado": "verificado",
+    "notas": "No modal (pág. 305). R positivo a continuación de G38; la trayectoria siguiente debe ser rectilínea (G00 o G01). No se simula la modificación de la trayectoria."
+  },
+  {
+    "codigo": "G39",
+    "descripcion": "Achaflanado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "R"
+      ],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 309,
+      "seccion": "6.11 Achaflanado (G39)"
+    },
+    "estado": "verificado",
+    "notas": "No modal (pág. 309). R positivo a continuación de G39: distancia desde el final del desplazamiento al punto del chaflán. No se simula la modificación de la trayectoria."
+  },
+  {
+    "codigo": "G40",
+    "descripcion": "Anulación de compensación radial",
+    "grupoModal": "compRadio",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "porDefecto": true,
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 338,
+      "seccion": "8.1 Compensación de radio de herramienta (G40, G41, G42)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 338: G41 y G42 son modales e incompatibles entre sí; las anulan G40, G04, G53, G74, G66, G68, G69, G83, el encendido, M02, M30, emergencia o reset. Solo se pueden activar o anular con G00 o G01 activas (págs. 339 y 345)."
+  },
+  {
+    "codigo": "G41",
+    "descripcion": "Compensación radial herramienta a la izquierda",
+    "grupoModal": "compRadio",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G42"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 338,
+      "seccion": "8.1 Compensación de radio de herramienta (G40, G41, G42)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 338: G41 y G42 son modales e incompatibles entre sí; las anulan G40, G04, G53, G74, G66, G68, G69, G83, el encendido, M02, M30, emergencia o reset. Solo se pueden activar o anular con G00 o G01 activas (págs. 339 y 345). Se sigue su estado; el dibujo es la trayectoria programada, sin compensar."
+  },
+  {
+    "codigo": "G42",
+    "descripcion": "Compensación radial herramienta a la derecha",
+    "grupoModal": "compRadio",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G41"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 338,
+      "seccion": "8.1 Compensación de radio de herramienta (G40, G41, G42)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 338: G41 y G42 son modales e incompatibles entre sí; las anulan G40, G04, G53, G74, G66, G68, G69, G83, el encendido, M02, M30, emergencia o reset. Solo se pueden activar o anular con G00 o G01 activas (págs. 339 y 345). Se sigue su estado; el dibujo es la trayectoria programada, sin compensar."
+  },
+  {
+    "codigo": "G50",
+    "descripcion": "Arista matada controlada",
+    "grupoModal": "arista",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G07",
+      "G05",
+      "G51"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 323,
+      "seccion": "7.3.3 Arista matada controlada (G50)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 323: «modal e incompatible con G07, G05 y G51»."
+  },
+  {
+    "codigo": "G51",
+    "descripcion": "Look-Ahead",
+    "grupoModal": "arista",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "E"
+      ],
+      "opcionales": [
+        "A"
+      ]
+    },
+    "incompatibleCon": [
+      "G05",
+      "G07",
+      "G50",
+      "G33",
+      "G52",
+      "G74",
+      "G75",
+      "G76",
+      "G95"
+    ],
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 324,
+      "seccion": "7.4 Look-Ahead (G51)"
+    },
+    "estado": "verificado",
+    "notas": "Formato G51 [A] E (pág. 324): A porcentaje de aceleración (0-255), E error de contorno. Págs. 324-325: modal e incompatible con G05, G07 y G50 (programarlas desactiva G51); con G51 activa, G33, G52, G74, G75, G76 y G95 dan el error 7. Debe programarse sola en el bloque. No se simula el look-ahead."
+  },
+  {
+    "codigo": "G52",
+    "descripcion": "Movimiento contra tope",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "incompatibleCon": [
+      "G00",
+      "G02",
+      "G03",
+      "G33",
+      "G41",
+      "G42",
+      "G75",
+      "G76"
+    ],
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 316,
+      "seccion": "6.14 Movimiento contra tope (G52)"
+    },
+    "estado": "verificado",
+    "notas": "No modal; asume G01 y G40 (pág. 316). No se simula: excede el alcance de la herramienta.",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G53",
+    "descripcion": "Programación respecto al cero máquina",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 265,
+      "seccion": "4.3 Programación respecto al cero máquina (G53)"
+    },
+    "estado": "verificado",
+    "notas": "No modal (pág. 265). Sin movimiento anula el traslado de origen activo. Anula temporalmente las compensaciones. No se simula: requiere la posición del cero máquina.",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G54",
+    "descripcion": "Traslado de origen absoluto 1",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G92"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 269,
+      "seccion": "4.4.2 Traslados de origen (G54..G59)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 269: se programan solas en el bloque; G54-G57 se aplican sobre el cero máquina anulando los traslados activos, G58 y G59 se suman al traslado absoluto vigente. Pág. 266: los traslados G54-G59 y la preselección G92 son incompatibles entre sí. Se sigue su estado; los valores del traslado están en la tabla de la máquina, no en el programa. Al programarlo también se anula el traslado aditivo G58/G59."
+  },
+  {
+    "codigo": "G55",
+    "descripcion": "Traslado de origen absoluto 2",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G92"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 269,
+      "seccion": "4.4.2 Traslados de origen (G54..G59)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 269: se programan solas en el bloque; G54-G57 se aplican sobre el cero máquina anulando los traslados activos, G58 y G59 se suman al traslado absoluto vigente. Pág. 266: los traslados G54-G59 y la preselección G92 son incompatibles entre sí. Se sigue su estado; los valores del traslado están en la tabla de la máquina, no en el programa. Al programarlo también se anula el traslado aditivo G58/G59."
+  },
+  {
+    "codigo": "G56",
+    "descripcion": "Traslado de origen absoluto 3",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G92"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 269,
+      "seccion": "4.4.2 Traslados de origen (G54..G59)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 269: se programan solas en el bloque; G54-G57 se aplican sobre el cero máquina anulando los traslados activos, G58 y G59 se suman al traslado absoluto vigente. Pág. 266: los traslados G54-G59 y la preselección G92 son incompatibles entre sí. Se sigue su estado; los valores del traslado están en la tabla de la máquina, no en el programa. Al programarlo también se anula el traslado aditivo G58/G59."
+  },
+  {
+    "codigo": "G57",
+    "descripcion": "Traslado de origen absoluto 4",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G92"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 269,
+      "seccion": "4.4.2 Traslados de origen (G54..G59)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 269: se programan solas en el bloque; G54-G57 se aplican sobre el cero máquina anulando los traslados activos, G58 y G59 se suman al traslado absoluto vigente. Pág. 266: los traslados G54-G59 y la preselección G92 son incompatibles entre sí. Se sigue su estado; los valores del traslado están en la tabla de la máquina, no en el programa. Al programarlo también se anula el traslado aditivo G58/G59."
+  },
+  {
+    "codigo": "G58",
+    "descripcion": "Traslado de origen aditivo 1",
+    "grupoModal": "origenAditivo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G92"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 269,
+      "seccion": "4.4.2 Traslados de origen (G54..G59)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 269: se programan solas en el bloque; G54-G57 se aplican sobre el cero máquina anulando los traslados activos, G58 y G59 se suman al traslado absoluto vigente. Pág. 266: los traslados G54-G59 y la preselección G92 son incompatibles entre sí. Se sigue su estado; los valores del traslado están en la tabla de la máquina, no en el programa."
+  },
+  {
+    "codigo": "G59",
+    "descripcion": "Traslado de origen aditivo 2",
+    "grupoModal": "origenAditivo",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G92"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 269,
+      "seccion": "4.4.2 Traslados de origen (G54..G59)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 269: se programan solas en el bloque; G54-G57 se aplican sobre el cero máquina anulando los traslados activos, G58 y G59 se suman al traslado absoluto vigente. Pág. 266: los traslados G54-G59 y la preselección G92 son incompatibles entre sí. Se sigue su estado; los valores del traslado están en la tabla de la máquina, no en el programa."
+  },
+  {
+    "codigo": "G60",
+    "descripcion": "Ciclo fijo de taladrado / roscado en la cara de Refrentado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Z",
+        "I",
+        "B",
+        "Q",
+        "A",
+        "J",
+        "D",
+        "K",
+        "H",
+        "C",
+        "S"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 407,
+      "seccion": "9.13 G60. Taladrado / roscado en la cara de refrentado"
+    },
+    "estado": "verificado",
+    "notas": "Ciclo para herramienta motorizada. No se simula. Sin marca M (pág. 275): no modal. Obligatoriedad de los parámetros no tabulada. Formatos (pág. 407): G60 X Z I B Q A J D K H C S y G60 X Z I B0 Q A J D S. Termina en el punto de aproximación (pág. 409, paso 7); D según Z (pág. 408).",
+    "suprimeMovimiento": "aproximacion",
+    "aproximacion": {
+      "eje": "Z",
+      "distancia": "D"
+    }
+  },
+  {
+    "codigo": "G61",
+    "descripcion": "Ciclo fijo de taladrado / roscado en la cara de Cilindrado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Z",
+        "I",
+        "B",
+        "Q",
+        "A",
+        "J",
+        "D",
+        "K",
+        "H",
+        "C",
+        "S"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 410,
+      "seccion": "9.14 G61. Taladrado / roscado en la cara de cilindrado"
+    },
+    "estado": "verificado",
+    "notas": "Ciclo para herramienta motorizada. No se simula. Sin marca M (pág. 275): no modal. Obligatoriedad de los parámetros no tabulada. Formatos (pág. 410): G61 X Z I B Q A J D K H C S y G61 X Z I B0 Q A J D S. Termina en el punto de aproximación (pág. 412, paso 7); D en radios según X (pág. 411).",
+    "suprimeMovimiento": "aproximacion",
+    "aproximacion": {
+      "eje": "X",
+      "distancia": "D"
+    }
+  },
+  {
+    "codigo": "G62",
+    "descripcion": "Ciclo fijo de chavetero en la cara de Cilindrado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Z",
+        "L",
+        "I",
+        "Q",
+        "A",
+        "J",
+        "D",
+        "F",
+        "S"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 414,
+      "seccion": "9.15 G62. Ciclo fijo de chavetero en la cara de cilindrado"
+    },
+    "estado": "verificado",
+    "notas": "Ciclo para herramienta motorizada. No se simula. Sin marca M (pág. 275): no modal. Obligatoriedad de los parámetros no tabulada. Formato (pág. 414): G62 X Z L I Q A J D F S.",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G63",
+    "descripcion": "Ciclo fijo de chavetero en la cara de Refrentado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Z",
+        "L",
+        "I",
+        "Q",
+        "A",
+        "J",
+        "D",
+        "F",
+        "S"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 416,
+      "seccion": "9.16 G63. Ciclo fijo de chavetero en la cara de refrentado"
+    },
+    "estado": "verificado",
+    "notas": "Ciclo para herramienta motorizada. No se simula. Sin marca M (pág. 275): no modal. Obligatoriedad de los parámetros no tabulada. Formato (pág. 416): G63 X Z L I Q A J D F S.",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G66",
+    "descripcion": "Ciclo fijo de seguimiento de perfil",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "X",
+        "Z",
+        "I",
+        "C",
+        "S",
+        "E"
+      ],
+      "opcionales": [
+        "A",
+        "L",
+        "M",
+        "H",
+        "Q"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 352,
+      "seccion": "9.1 G66. Ciclo fijo de seguimiento de perfil"
+    },
+    "estado": "verificado",
+    "notas": "Sin marca M en la tabla (pág. 275): no modal, se programa en cada llamada. Parámetros y reglas en ciclos.json."
+  },
+  {
+    "codigo": "G68",
+    "descripcion": "Ciclo fijo de desbastado en el eje X",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "X",
+        "Z",
+        "C",
+        "S",
+        "E"
+      ],
+      "opcionales": [
+        "D",
+        "L",
+        "M",
+        "K",
+        "F",
+        "H",
+        "Q"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 359,
+      "seccion": "9.2 G68. Ciclo fijo de desbastado en el eje X"
+    },
+    "estado": "verificado",
+    "notas": "Sin marca M en la tabla (pág. 275): no modal, se programa en cada llamada. Parámetros y reglas en ciclos.json."
+  },
+  {
+    "codigo": "G69",
+    "descripcion": "Ciclo fijo de desbastado en el eje Z",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "X",
+        "Z",
+        "C",
+        "S",
+        "E"
+      ],
+      "opcionales": [
+        "D",
+        "L",
+        "M",
+        "K",
+        "F",
+        "H",
+        "Q"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 367,
+      "seccion": "9.3 G69. Ciclo fijo de desbastado en el eje Z"
+    },
+    "estado": "verificado",
+    "notas": "Sin marca M en la tabla (pág. 275): no modal, se programa en cada llamada. Parámetros y reglas en ciclos.json."
+  },
+  {
+    "codigo": "G70",
+    "descripcion": "Programación en pulgadas",
+    "grupoModal": "unidades",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G71"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 253,
+      "seccion": "3.3 Milímetros (G71) o pulgadas (G70)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 253: G70/G71 modales e incompatibles entre sí. Por defecto según el parámetro máquina general «INCHES» (marca «?» de la tabla, págs. 274-275)."
+  },
+  {
+    "codigo": "G71",
+    "descripcion": "Programación en milímetros",
+    "grupoModal": "unidades",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G70"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 253,
+      "seccion": "3.3 Milímetros (G71) o pulgadas (G70)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 253: G70/G71 modales e incompatibles entre sí. Por defecto según el parámetro máquina general «INCHES» (marca «?» de la tabla, págs. 274-275)."
+  },
+  {
+    "codigo": "G72",
+    "descripcion": "Factor de escala general y particulares",
+    "grupoModal": "escala",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "S",
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 327,
+      "seccion": "7.6 Factor de escala (G72)"
+    },
+    "estado": "verificado",
+    "notas": "Págs. 327-329: sola en el bloque; G72 S5.5 (todos los ejes) o G72 X...C 5.5 (ejes indicados). Modal; se anula con S1 o al encender, M02, M30, emergencia o reset. No se simula el factor de escala.",
+    "usoCotas": "parametros"
+  },
+  {
+    "codigo": "G74",
+    "descripcion": "Búsqueda de referencia máquina",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 264,
+      "seccion": "4.2 Búsqueda de referencia máquina (G74)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 264: G74 con los ejes en el orden de búsqueda, o sola (subrutina «REFPSUB»); en el bloque no puede haber otra función preparatoria. No se simula: requiere la referencia máquina.",
+    "suprimeMovimiento": "destinoDesconocido",
+    "sinEjes": "todos"
+  },
+  {
+    "codigo": "G75",
+    "descripcion": "Movimiento con palpador hasta tocar",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "incompatibleCon": [
+      "G76",
+      "G00",
+      "G02",
+      "G03",
+      "G33",
+      "G41",
+      "G42"
+    ],
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 419,
+      "seccion": "10.1 Movimiento con palpador (G75, G76)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 419: no modal; incompatible con G76, G00, G02, G03, G33, G41 y G42; tras ella se asumen G01 y G40. Si los ejes llegan a la cota sin recibir (o dejar de recibir) la señal, la pág. 419 dice que el CNC detiene los ejes; desde la versión 12.02 el parámetro «PROBERR» decide si además da error (pág. 517). No se simula el palpador.",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G76",
+    "descripcion": "Movimiento con palpador hasta dejar de tocar",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "incompatibleCon": [
+      "G75",
+      "G00",
+      "G02",
+      "G03",
+      "G33",
+      "G41",
+      "G42"
+    ],
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 419,
+      "seccion": "10.1 Movimiento con palpador (G75, G76)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 419: no modal; incompatible con G75, G00, G02, G03, G33, G41 y G42; tras ella se asumen G01 y G40. Si los ejes llegan a la cota sin recibir (o dejar de recibir) la señal, la pág. 419 dice que el CNC detiene los ejes; desde la versión 12.02 el parámetro «PROBERR» decide si además da error (pág. 517). No se simula el palpador.",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G77",
+    "descripcion": "Acoplo electrónico de ejes",
+    "grupoModal": "acopleEjes",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 333,
+      "seccion": "7.7.1 Acoplo electrónico de ejes (G77)"
+    },
+    "estado": "verificado",
+    "notas": "Formato G77 <Eje1> <Eje2> … <Eje5> (pág. 333): obligatorio definir <Eje1> y <Eje2>. No se simula el acoplo.",
+    "usoCotas": "parametros"
+  },
+  {
+    "codigo": "G78",
+    "descripcion": "Anulación del acoplo electrónico",
+    "grupoModal": "acopleEjes",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "porDefecto": true,
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 334,
+      "seccion": "7.7.2 Anulación del acoplo electrónico de ejes (G78)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 334: G78 sola desacopla todos los ejes; con ejes, solo los indicados.",
+    "usoCotas": "parametros"
+  },
+  {
+    "codigo": "G81",
+    "descripcion": "Ciclo fijo de torneado de tramos rectos",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "X",
+        "Z",
+        "Q",
+        "R",
+        "C"
+      ],
+      "opcionales": [
+        "D",
+        "L",
+        "M",
+        "F",
+        "H"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 376,
+      "seccion": "9.4 G81. Ciclo fijo de torneado de tramos rectos"
+    },
+    "estado": "verificado",
+    "notas": "Sin marca M en la tabla (pág. 275): no modal, se programa en cada llamada. Parámetros y reglas en ciclos.json."
+  },
+  {
+    "codigo": "G82",
+    "descripcion": "Ciclo fijo de refrentado de tramos rectos",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "X",
+        "Z",
+        "Q",
+        "R",
+        "C"
+      ],
+      "opcionales": [
+        "D",
+        "L",
+        "M",
+        "F",
+        "H"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 380,
+      "seccion": "9.5 G82. Ciclo fijo de refrentado de tramos rectos"
+    },
+    "estado": "verificado",
+    "notas": "Sin marca M en la tabla (pág. 275): no modal, se programa en cada llamada. Parámetros y reglas en ciclos.json."
+  },
+  {
+    "codigo": "G83",
+    "descripcion": "Ciclo fijo de taladrado axial / roscado con macho",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "X",
+        "Z",
+        "I",
+        "B"
+      ],
+      "opcionales": [
+        "D",
+        "K",
+        "H",
+        "C"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 384,
+      "seccion": "9.6 G83. Ciclo fijo de taladrado axial / roscado con macho"
+    },
+    "estado": "verificado",
+    "notas": "Sin marca M en la tabla (pág. 275): no modal, se programa en cada llamada. Parámetros y reglas en ciclos.json. La tabla de la pág. 275 lo llama «Ciclo fijo de taladrado»; el título del apartado 9.6 incluye el roscado con macho."
+  },
+  {
+    "codigo": "G84",
+    "descripcion": "Ciclo fijo de torneado de tramos curvos",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "X",
+        "Z",
+        "Q",
+        "R",
+        "C",
+        "I",
+        "K"
+      ],
+      "opcionales": [
+        "D",
+        "L",
+        "M",
+        "F",
+        "H"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 386,
+      "seccion": "9.7 G84. Ciclo fijo de torneado de tramos curvos"
+    },
+    "estado": "verificado",
+    "notas": "Sin marca M en la tabla (pág. 275): no modal, se programa en cada llamada. Parámetros y reglas en ciclos.json."
+  },
+  {
+    "codigo": "G85",
+    "descripcion": "Ciclo fijo de refrentado de tramos curvos",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "X",
+        "Z",
+        "Q",
+        "R",
+        "C",
+        "I",
+        "K"
+      ],
+      "opcionales": [
+        "D",
+        "L",
+        "M",
+        "F",
+        "H"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 390,
+      "seccion": "9.8 G85. Ciclo fijo de refrentado de tramos curvos"
+    },
+    "estado": "verificado",
+    "notas": "Sin marca M en la tabla (pág. 275): no modal, se programa en cada llamada. Parámetros y reglas en ciclos.json."
+  },
+  {
+    "codigo": "G86",
+    "descripcion": "Ciclo fijo de roscado longitudinal",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "X",
+        "Z",
+        "Q",
+        "R",
+        "I",
+        "B",
+        "L",
+        "C"
+      ],
+      "opcionales": [
+        "K",
+        "E",
+        "D",
+        "J",
+        "A",
+        "W"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 394,
+      "seccion": "9.9 G86. Ciclo fijo de roscado longitudinal"
+    },
+    "estado": "verificado",
+    "notas": "Sin marca M en la tabla (pág. 275): no modal, se programa en cada llamada. Parámetros y reglas en ciclos.json. L es obligatorio por la fe de erratas de la pág. 512 («Hay que definirlo siempre»), que corrige el texto del apartado («Si no se programa, se tomará el valor 0»). C admite signo en roscas cónicas desde la versión 12.02 (pág. 519): positivo, paso según la inclinación del cono; negativo, paso según el eje asociado."
+  },
+  {
+    "codigo": "G87",
+    "descripcion": "Ciclo fijo de roscado frontal",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "X",
+        "Z",
+        "Q",
+        "R",
+        "I",
+        "B",
+        "L",
+        "C"
+      ],
+      "opcionales": [
+        "K",
+        "E",
+        "D",
+        "J",
+        "A",
+        "W"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 398,
+      "seccion": "9.10 G87. Ciclo fijo de roscado frontal"
+    },
+    "estado": "verificado",
+    "notas": "Sin marca M en la tabla (pág. 275): no modal, se programa en cada llamada. Parámetros y reglas en ciclos.json. L es obligatorio por la fe de erratas de la pág. 512 («Hay que definirlo siempre»), que corrige el texto del apartado («Si no se programa, se tomará el valor 0»). C admite signo en roscas cónicas desde la versión 12.02 (pág. 519): positivo, paso según la inclinación del cono; negativo, paso según el eje asociado."
+  },
+  {
+    "codigo": "G88",
+    "descripcion": "Ciclo fijo de ranurado en el eje X",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "X",
+        "Z",
+        "Q",
+        "R",
+        "D"
+      ],
+      "opcionales": [
+        "C",
+        "K"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 403,
+      "seccion": "9.11 G88. Ciclo fijo de ranurado en el eje X"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-009",
+    "notas": "Sin marca M en la tabla (pág. 275): no modal, se programa en cada llamada. Parámetros y reglas en ciclos.json. D se lista como obligatorio por lectura literal de la pág. 403 (no dice qué se toma si no se programa); ver D-009."
+  },
+  {
+    "codigo": "G89",
+    "descripcion": "Ciclo fijo de ranurado en el eje Z",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "X",
+        "Z",
+        "Q",
+        "R"
+      ],
+      "opcionales": [
+        "C",
+        "D",
+        "K"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 405,
+      "seccion": "9.12 G89. Ciclo fijo de ranurado en el eje Z"
+    },
+    "estado": "verificado",
+    "notas": "Sin marca M en la tabla (pág. 275): no modal, se programa en cada llamada. Parámetros y reglas en ciclos.json."
+  },
+  {
+    "codigo": "G90",
+    "descripcion": "Programación absoluta",
+    "grupoModal": "cotas",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G91"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 254,
+      "seccion": "3.4 Programación absoluta/incremental (G90, G91)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 254: G90/G91 modales e incompatibles entre sí. Por defecto según el parámetro máquina general «ISYSTEM» (marca «?» de la tabla, págs. 274-275)."
+  },
+  {
+    "codigo": "G91",
+    "descripcion": "Programación incremental",
+    "grupoModal": "cotas",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G90"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 254,
+      "seccion": "3.4 Programación absoluta/incremental (G90, G91)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 254: G90/G91 modales e incompatibles entre sí. Por defecto según el parámetro máquina general «ISYSTEM» (marca «?» de la tabla, págs. 274-275)."
+  },
+  {
+    "codigo": "G92",
+    "descripcion": "Preselección de cotas / Limitación velocidad del cabezal",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C",
+        "S"
+      ]
+    },
+    "incompatibleCon": [
+      "G54",
+      "G55",
+      "G56",
+      "G57",
+      "G58",
+      "G59"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 268,
+      "seccion": "4.4.1 Preselección de cotas y limitación del valor de S (G92)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 268: en el bloque de G92 no se puede programar ninguna otra función; G92 X...C preselecciona cotas (radios o diámetros según «DFORMAT») y G92 S limita la velocidad del cabezal. Sin marca M en la tabla (pág. 275), aunque la pág. 266 dice que la preselección y los traslados G54-G59 «son modales e incompatibles entre sí»: el decalaje se mantiene hasta seleccionar un traslado.",
+    "usoCotas": "preseleccion"
+  },
+  {
+    "codigo": "G93",
+    "descripcion": "Preselección del origen polar",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "I",
+        "J"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 271,
+      "seccion": "4.5 Preselección del origen polar (G93)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 271: sola en el bloque; G93 I J (abscisa y ordenada respecto al cero pieza); G93 sola toma como origen polar la posición actual. No se simulan las coordenadas polares."
+  },
+  {
+    "codigo": "G94",
+    "descripcion": "Avance en milímetros (pulgadas) por minuto",
+    "grupoModal": "tipoAvance",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G95",
+      "G32"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 276,
+      "seccion": "5.2.1 Avance en mm/min o pulgadas/minuto (G94)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 277: modal hasta que se programe G95. Por defecto según el parámetro máquina general «IFEED» (marca «?» de la tabla, págs. 274-275). G32 es incompatible con G94 y G95 (pág. 317)."
+  },
+  {
+    "codigo": "G95",
+    "descripcion": "Avance en milímetros (pulgadas) por revolución",
+    "grupoModal": "tipoAvance",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G94",
+      "G32"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 277,
+      "seccion": "5.2.2 Avance en mm/revolución o pulgadas/revolución (G95)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 277: modal hasta que se programe G94; no afecta a G00. Por defecto según el parámetro máquina general «IFEED» (marca «?» de la tabla, págs. 274-275). G32 es incompatible con G94 y G95 (pág. 317)."
+  },
+  {
+    "codigo": "G96",
+    "descripcion": "Velocidad de corte constante",
+    "grupoModal": "velocidad",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "S"
+      ]
+    },
+    "incompatibleCon": [
+      "G97"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 279,
+      "seccion": "5.4.1 Velocidad de corte constante (G96)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 279: S5.4 en m/min (pies/min); se recomienda programar S en el mismo bloque y la gama (M41-M44) en el mismo bloque o en uno anterior; sin S ni velocidad previa, o sin gama, error. Modal hasta G97. La tabla de la pág. 275 cita el apartado 5.3.1; el título es el 5.4.1."
+  },
+  {
+    "codigo": "G97",
+    "descripcion": "Velocidad de giro del cabezal en RPM",
+    "grupoModal": "velocidad",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "S"
+      ]
+    },
+    "incompatibleCon": [
+      "G96"
+    ],
+    "porDefecto": true,
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 279,
+      "seccion": "5.4.2 Velocidad de giro del cabezal en rpm (G97)"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 279: S5.4 en rpm; sin S, asume la velocidad a la que gira el cabezal. Modal hasta G96; G97 se asume al encender y tras M02, M30, emergencia o reset. La tabla cita el apartado 5.3.2; el título es el 5.4.2."
+  },
+  {
+    "codigo": "M00",
+    "descripcion": "Parada de programa",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 288,
+      "seccion": "5.5.5.1 M00. Parada de programa"
+    },
+    "estado": "verificado",
+    "notas": "Interrumpe el programa hasta una nueva orden de MARCHA (pág. 288)."
+  },
+  {
+    "codigo": "M01",
+    "descripcion": "Parada condicional del programa",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 288,
+      "seccion": "5.5.5.2 M01. Parada condicional del programa"
+    },
+    "estado": "verificado",
+    "notas": "Como M00, pero solo si la señal M01 STOP del PLC está activa (pág. 288)."
+  },
+  {
+    "codigo": "M02",
+    "descripcion": "Final de programa",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 288,
+      "seccion": "5.5.5.3 M02. Final de programa"
+    },
+    "estado": "verificado",
+    "notas": "Final de programa y «reset general» del CNC; también ejerce la función de M05 (pág. 288).",
+    "finPrograma": true
+  },
+  {
+    "codigo": "M03",
+    "descripcion": "Arranque del cabezal a derechas (sentido horario)",
+    "grupoModal": "cabezal",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 288,
+      "seccion": "5.5.5.5 M03. Arranque del cabezal a derechas"
+    },
+    "estado": "verificado",
+    "notas": "El manual no clasifica las funciones M como modales; se tratan como estado del cabezal: M03, M04 (lazo abierto), M05 (parada) y M19 (lazo cerrado) se sustituyen entre sí (págs. 288-289)."
+  },
+  {
+    "codigo": "M04",
+    "descripcion": "Arranque del cabezal a izquierdas (sentido anti-horario)",
+    "grupoModal": "cabezal",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 288,
+      "seccion": "5.5.5.6 M04. Arranque del cabezal a izquierdas"
+    },
+    "estado": "verificado",
+    "notas": "El manual no clasifica las funciones M como modales; se tratan como estado del cabezal: M03, M04 (lazo abierto), M05 (parada) y M19 (lazo cerrado) se sustituyen entre sí (págs. 288-289)."
+  },
+  {
+    "codigo": "M05",
+    "descripcion": "Parada del cabezal",
+    "grupoModal": "cabezal",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 288,
+      "seccion": "5.5.5.7 M05. Parada del cabezal"
+    },
+    "estado": "verificado",
+    "notas": "El manual no clasifica las funciones M como modales; se tratan como estado del cabezal: M03, M04 (lazo abierto), M05 (parada) y M19 (lazo cerrado) se sustituyen entre sí (págs. 288-289)."
+  },
+  {
+    "codigo": "M06",
+    "descripcion": "Código de cambio de herramienta",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 289,
+      "seccion": "5.5.5.8 M06. Código de cambio de herramienta"
+    },
+    "estado": "verificado",
+    "notas": "Si «TOFFM06» está activo, el CNC gestiona el cambiador de herramientas (pág. 289)."
+  },
+  {
+    "codigo": "M19",
+    "descripcion": "Parada orientada del cabezal",
+    "grupoModal": "cabezal",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "S"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 289,
+      "seccion": "5.5.5.9 M19. Parada orientada del cabezal"
+    },
+    "estado": "verificado",
+    "notas": "El manual no clasifica las funciones M como modales; M19 pasa el cabezal a lazo cerrado (pág. 289). M19 S±5.5: posición de parada en grados; M19 sola posiciona en S0."
+  },
+  {
+    "codigo": "M30",
+    "descripcion": "Final de programa con vuelta al comienzo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 288,
+      "seccion": "5.5.5.4 M30. Final de programa con vuelta al comienzo"
+    },
+    "estado": "verificado",
+    "notas": "Idéntica a M02, pero el CNC vuelve al primer bloque del programa (pág. 288).",
+    "finPrograma": true
+  },
+  {
+    "codigo": "M41",
+    "descripcion": "Gama de cabezal 1 (velocidad máxima limitada por MAXGEAR1)",
+    "grupoModal": "gamaCabezal",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 290,
+      "seccion": "5.5.5.10 M41, M42, M43, M44. Cambio de gamas del cabezal"
+    },
+    "estado": "verificado",
+    "notas": "El manual no clasifica las funciones M como modales; se trata la gama seleccionada como estado (4 gamas, pág. 290). Con «AUTOGEAR» el CNC gobierna M41-M44 automáticamente."
+  },
+  {
+    "codigo": "M42",
+    "descripcion": "Gama de cabezal 2 (velocidad máxima limitada por MAXGEAR2)",
+    "grupoModal": "gamaCabezal",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 290,
+      "seccion": "5.5.5.10 M41, M42, M43, M44. Cambio de gamas del cabezal"
+    },
+    "estado": "verificado",
+    "notas": "El manual no clasifica las funciones M como modales; se trata la gama seleccionada como estado (4 gamas, pág. 290). Con «AUTOGEAR» el CNC gobierna M41-M44 automáticamente."
+  },
+  {
+    "codigo": "M43",
+    "descripcion": "Gama de cabezal 3 (velocidad máxima limitada por MAXGEAR3)",
+    "grupoModal": "gamaCabezal",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 290,
+      "seccion": "5.5.5.10 M41, M42, M43, M44. Cambio de gamas del cabezal"
+    },
+    "estado": "verificado",
+    "notas": "El manual no clasifica las funciones M como modales; se trata la gama seleccionada como estado (4 gamas, pág. 290). Con «AUTOGEAR» el CNC gobierna M41-M44 automáticamente."
+  },
+  {
+    "codigo": "M44",
+    "descripcion": "Gama de cabezal 4 (velocidad máxima limitada por MAXGEAR4)",
+    "grupoModal": "gamaCabezal",
+    "modal": true,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 290,
+      "seccion": "5.5.5.10 M41, M42, M43, M44. Cambio de gamas del cabezal"
+    },
+    "estado": "verificado",
+    "notas": "El manual no clasifica las funciones M como modales; se trata la gama seleccionada como estado (4 gamas, pág. 290). Con «AUTOGEAR» el CNC gobierna M41-M44 automáticamente."
+  },
+  {
+    "codigo": "M45",
+    "descripcion": "Cabezal auxiliar / herramienta motorizada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "torno"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "S"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055T",
+      "pagina": 290,
+      "seccion": "5.5.5.11 M45. Cabezal auxiliar / herramienta motorizada"
+    },
+    "estado": "verificado",
+    "notas": "M45 S±5.5: velocidad en rpm y sentido; M45 o M45 S0 lo detiene (pág. 290). No se simula la herramienta motorizada."
+  }
+]

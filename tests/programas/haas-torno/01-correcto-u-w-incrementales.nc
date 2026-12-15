@@ -1,0 +1,15 @@
+(SINTETICO)
+(Prueba: U y W son incrementales: X26 Z-20 y luego U4 W-5 llega a X30 Z-25)
+T101
+G00 G18 G21 G40 G80 G99
+G54
+G97 S800 M03
+G00 X32. Z2.
+G01 X26. F0.2
+Z-20.
+U4. W-5.
+G00 X32.
+Z2.
+G00 X100. Z50.
+M05
+M30

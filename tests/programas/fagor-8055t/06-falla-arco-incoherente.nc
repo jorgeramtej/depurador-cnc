@@ -1,0 +1,16 @@
+; SINTÉTICO
+; Prueba: E011, un G03 cuyo punto final no está en la circunferencia
+G90 G71 G95 G40
+G54
+G92 S2500
+T1 D1
+G96 S180 M03
+G00 X0 Z2
+G01 Z0 F0.15
+G01 X20
+G03 X30 Z-7 I0 K-5
+G01 Z-20
+G00 X54
+G00 X100 Z100
+M05
+M30

@@ -1,0 +1,16 @@
+(SINTETICO)
+(Prueba: G81 con G98 - vuelve al plano inicial y G99 - vuelve al plano R)
+G00 G90 G17 G21 G40 G49 G80 G54
+T1 M06
+S1000 M03
+G00 X20. Y15.
+G43 H01 Z50.
+G81 G98 Z-12. R2. F120.
+X50.
+G99 X80.
+X20. Y45.
+G80
+G00 Z50.
+G49
+M05
+M30

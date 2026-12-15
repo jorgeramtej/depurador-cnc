@@ -1,0 +1,2889 @@
+[
+  {
+    "codigo": "G00",
+    "descripcion": "Posicionamiento rápido",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C",
+        "R",
+        "Q"
+      ]
+    },
+    "incompatibleCon": [
+      "G01",
+      "G02",
+      "G03",
+      "G33",
+      "G34",
+      "G75"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 81,
+      "seccion": "6.1 Posicionamiento rápido"
+    },
+    "estado": "verificado",
+    "notas": "Modal por defecto según el parámetro máquina general IMOVE (pág. 81); marca «?» de la tabla (pág. 62). Incompatible con G01, G02, G03, G33, G34 y G75.",
+    "trayectoria": "rapido"
+  },
+  {
+    "codigo": "G01",
+    "descripcion": "Interpolación lineal",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C",
+        "R",
+        "Q"
+      ]
+    },
+    "incompatibleCon": [
+      "G00",
+      "G02",
+      "G03",
+      "G33",
+      "G34"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 82,
+      "seccion": "6.2 Interpolación lineal"
+    },
+    "estado": "verificado",
+    "notas": "Modal por defecto según IMOVE (pág. 82); marca «?» de la tabla (pág. 62).",
+    "trayectoria": "lineal"
+  },
+  {
+    "codigo": "G02",
+    "descripcion": "Interpolación circular (helicoidal) derechas",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C",
+        "I",
+        "J",
+        "K",
+        "R",
+        "Q"
+      ]
+    },
+    "incompatibleCon": [
+      "G03",
+      "G00",
+      "G01",
+      "G33",
+      "G34"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 83,
+      "seccion": "6.3 / 6.7 Interpolación circular (helicoidal) derechas"
+    },
+    "estado": "verificado",
+    "notas": "Págs. 83-85: modal e incompatible con G03, G00, G01, G33 y G34. Centro con I, J, K incrementales respecto al punto de partida (si no se definen valen 0, pág. 83); con R, positivo si el arco es menor de 180 grados y negativo si es mayor; no admite circunferencia completa con R (pág. 84).",
+    "trayectoria": "arcoHorario"
+  },
+  {
+    "codigo": "G03",
+    "descripcion": "Interpolación circular (helicoidal) izquierdas",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C",
+        "I",
+        "J",
+        "K",
+        "R",
+        "Q"
+      ]
+    },
+    "incompatibleCon": [
+      "G02",
+      "G00",
+      "G01",
+      "G33",
+      "G34"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 83,
+      "seccion": "6.3 / 6.7 Interpolación circular (helicoidal) izquierdas"
+    },
+    "estado": "verificado",
+    "notas": "Págs. 83-85: igual que G02, en sentido antihorario.",
+    "trayectoria": "arcoAntihorario"
+  },
+  {
+    "codigo": "G04",
+    "descripcion": "Temporización/Detención de la preparación de bloques",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "K"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 107,
+      "seccion": "7.1 / 7.2 Temporización/Detención de la preparación de bloques"
+    },
+    "estado": "verificado"
+  },
+  {
+    "codigo": "G05",
+    "descripcion": "Arista matada",
+    "grupoModal": "arista",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G07",
+      "G50",
+      "G51"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 110,
+      "seccion": "7.3.2 Arista matada"
+    },
+    "estado": "verificado",
+    "notas": "Págs. 109-110: modal e incompatible con G07, G50 y G51; por defecto según el parámetro máquina ICORNER."
+  },
+  {
+    "codigo": "G06",
+    "descripcion": "Centro circunferencia en coordenadas absolutas",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 88,
+      "seccion": "6.4 Centro circunferencia en coordenadas absolutas"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 88: no modal; las cotas I, J, K del centro van en absolutas, referidas al cero de pieza.",
+    "centroArcoAbsoluto": true
+  },
+  {
+    "codigo": "G07",
+    "descripcion": "Arista viva",
+    "grupoModal": "arista",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G05",
+      "G50",
+      "G51"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 109,
+      "seccion": "7.3.1 Arista viva"
+    },
+    "estado": "verificado",
+    "notas": "Págs. 109-110: modal e incompatible con G05, G50 y G51; por defecto según ICORNER."
+  },
+  {
+    "codigo": "G08",
+    "descripcion": "Circunferencia tangente a trayectoria anterior",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 89,
+      "seccion": "6.5 Circunferencia tangente a trayectoria anterior"
+    },
+    "estado": "verificado",
+    "suprimeMovimiento": "soloTrayectoria",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G09",
+    "descripcion": "Circunferencia por tres puntos",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 90,
+      "seccion": "6.6 Circunferencia por tres puntos"
+    },
+    "estado": "verificado",
+    "suprimeMovimiento": "soloTrayectoria",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G10",
+    "descripcion": "Anulación de imagen espejo",
+    "grupoModal": "imagenEspejo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G11",
+      "G12",
+      "G13",
+      "G14"
+    ],
+    "porDefecto": true,
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 116,
+      "seccion": "7.5 Anulación de imagen espejo"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 116: es la función que asume el CNC al encender. G11, G12, G13 y G14 son incompatibles con G10; G11, G12 y G13 se pueden programar a la vez en un bloque y G14 va sola."
+  },
+  {
+    "codigo": "G11",
+    "descripcion": "Imagen espejo en X",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "incompatibleCon": [
+      "G10"
+    ],
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 116,
+      "seccion": "7.5 Imagen espejo en X"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G12",
+    "descripcion": "Imagen espejo en Y",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "incompatibleCon": [
+      "G10"
+    ],
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 116,
+      "seccion": "7.5 Imagen espejo en Y"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G13",
+    "descripcion": "Imagen espejo en Z",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "incompatibleCon": [
+      "G10"
+    ],
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 116,
+      "seccion": "7.5 Imagen espejo en Z"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G14",
+    "descripcion": "Imagen espejo en las direcciones programadas",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "incompatibleCon": [
+      "G10"
+    ],
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 116,
+      "seccion": "7.5 Imagen espejo en las direcciones programadas"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G15",
+    "descripcion": "Selección del eje longitudinal",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 140,
+      "seccion": "8.2 Selección del eje longitudinal"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 140: selecciona el eje longitudinal sobre el que se compensa la longitud y sobre el que se profundiza en los ciclos fijos (pág. 143); sustituye al que fijó G17, G18 o G19. No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G16",
+    "descripcion": "Selección plano principal por dos direcciones y eje longitudinal",
+    "grupoModal": "plano",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G17",
+      "G18",
+      "G19"
+    ],
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 40,
+      "seccion": "3.2 Selección plano principal por dos direcciones y eje longitudinal"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 40: se programa sola en el bloque, con tres ejes (eje1, eje2 y eje3 longitudinal). No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G17",
+    "descripcion": "Plano principal X-Y y longitudinal Z",
+    "grupoModal": "plano",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G16",
+      "G18",
+      "G19"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 40,
+      "seccion": "3.2 Plano principal X-Y y longitudinal Z"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 40: plano XY y eje longitudinal Z. Por defecto según el parámetro máquina general IPLANE (pág. 41); marca «?» de la tabla (pág. 62). Seleccionar un plano anula el ciclo fijo activo (pág. 148)."
+  },
+  {
+    "codigo": "G18",
+    "descripcion": "Plano principal Z-X y longitudinal Y",
+    "grupoModal": "plano",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G16",
+      "G17",
+      "G19"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 40,
+      "seccion": "3.2 Plano principal Z-X y longitudinal Y"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 40: plano ZX y eje longitudinal Y. Por defecto según IPLANE (pág. 41). Seleccionar un plano anula el ciclo fijo activo (pág. 148)."
+  },
+  {
+    "codigo": "G19",
+    "descripcion": "Plano principal Y-Z y longitudinal X",
+    "grupoModal": "plano",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G16",
+      "G17",
+      "G18"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 40,
+      "seccion": "3.2 Plano principal Y-Z y longitudinal X"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 40: plano YZ y eje longitudinal X. Seleccionar un plano anula el ciclo fijo activo (pág. 148)."
+  },
+  {
+    "codigo": "G20",
+    "descripcion": "Definición límites inferiores zonas de trabajo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "K"
+      ],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 51,
+      "seccion": "3.7.1 Definición límites inferiores zonas de trabajo"
+    },
+    "estado": "verificado",
+    "usoCotas": "parametros",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G21",
+    "descripcion": "Definición límites superiores zonas de trabajo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "K"
+      ],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 51,
+      "seccion": "3.7.1 Definición límites superiores zonas de trabajo"
+    },
+    "estado": "verificado",
+    "usoCotas": "parametros",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G22",
+    "descripcion": "Habilitación/deshabilitación zonas de trabajo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 52,
+      "seccion": "3.7.2 Habilitación/deshabilitación zonas de trabajo"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G28",
+    "descripcion": "Selecciona el segundo cabezal",
+    "grupoModal": "cabezalActivo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 71,
+      "seccion": "5.4 Selecciona el segundo cabezal"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 71. Existe también la conmutación de ejes «G28-G29» de la lista (pág. 126), que no se modela como código aparte. No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G29",
+    "descripcion": "Selecciona el cabezal principal",
+    "grupoModal": "cabezalActivo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "porDefecto": true,
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 71,
+      "seccion": "5.4 Selecciona el cabezal principal"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 71: es la función que asume el CNC al encender."
+  },
+  {
+    "codigo": "G30",
+    "descripcion": "Sincronización de cabezales (desfase)",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 72,
+      "seccion": "5.5 Sincronización de cabezales (desfase)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G32",
+    "descripcion": "Avance F como función inversa del tiempo",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 100,
+      "seccion": "6.15 Avance F como función inversa del tiempo"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G33",
+    "descripcion": "Roscado electrónico",
+    "grupoModal": "movimiento",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 96,
+      "seccion": "6.12 Roscado electrónico"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G34",
+    "descripcion": "Roscado de paso variable",
+    "grupoModal": "movimiento",
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 98,
+      "seccion": "6.13 Roscado de paso variable"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G36",
+    "descripcion": "Redondeo de aristas",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 94,
+      "seccion": "6.10 Redondeo de aristas"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G37",
+    "descripcion": "Entrada tangencial",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 92,
+      "seccion": "6.8 Entrada tangencial"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G38",
+    "descripcion": "Salida tangencial",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 93,
+      "seccion": "6.9 Salida tangencial"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G39",
+    "descripcion": "Achaflanado",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 95,
+      "seccion": "6.11 Achaflanado"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G40",
+    "descripcion": "Anulación de compensación radial",
+    "grupoModal": "compRadio",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "porDefecto": true,
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 128,
+      "seccion": "8.1 Anulación de compensación radial"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 128: por defecto; la compensación de radio se anula también al encender y tras M02, M30, emergencia o reset. La ejecución de un ciclo fijo equivale a G40 (pág. 149)."
+  },
+  {
+    "codigo": "G41",
+    "descripcion": "Compensación radial herramienta a la izquierda",
+    "grupoModal": "compRadio",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G42"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 128,
+      "seccion": "8.1 Compensación radial herramienta a la izquierda"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 128: modal e incompatible con G42. Existe «G41 N» (detección de colisiones, pág. 142), que no se modela como código aparte."
+  },
+  {
+    "codigo": "G42",
+    "descripcion": "Compensación radial herramienta a la derecha",
+    "grupoModal": "compRadio",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G41"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 128,
+      "seccion": "8.1 Compensación radial herramienta a la derecha"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 128: modal e incompatible con G41. Existe «G42 N» (detección de colisiones, pág. 142), que no se modela como código aparte."
+  },
+  {
+    "codigo": "G43",
+    "descripcion": "Compensación longitudinal",
+    "grupoModal": "compLongitud",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G44"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 140,
+      "seccion": "8.2 Compensación longitudinal"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 140: aplica la compensación de longitud sobre el eje longitudinal (Z con G17, Y con G18, X con G19) desde el primer desplazamiento de ese eje, con el corrector D (D0 con R0 L0 I0 K0 si no hay). Se anula con G44 y G74; con el parámetro general ILCOMP=0 también al encender, tras M02, M30, emergencia o reset (D-029). G53 la anula solo en su bloque. En ciclos fijos debe programarse antes del ciclo (pág. 149)."
+  },
+  {
+    "codigo": "G44",
+    "descripcion": "Anulación de compensación longitudinal",
+    "grupoModal": "compLongitud",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G43"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 140,
+      "seccion": "8.2 Anulación de compensación longitudinal"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 140: anula la compensación de longitud. Marca «?» de la tabla (pág. 62): el valor por defecto depende de ILCOMP (D-029)."
+  },
+  {
+    "codigo": "G45",
+    "descripcion": "Control tangencial (G45)",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 103,
+      "seccion": "6.16 Control tangencial (G45)"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G47",
+    "descripcion": "Desplazar la herramienta según el sistema de coordenadas de la herramienta",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 424,
+      "seccion": "15.2 Desplazar la herramienta según el sistema de coordenadas de la herramienta"
+    },
+    "estado": "verificado",
+    "suprimeMovimiento": "destinoDesconocido",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G48",
+    "descripcion": "Transformación TCP",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 428,
+      "seccion": "15.3 Transformación TCP"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G49",
+    "descripcion": "Definición del plano inclinado",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 413,
+      "seccion": "15.1 Definición del plano inclinado"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G50",
+    "descripcion": "Arista matada controlada",
+    "grupoModal": "arista",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G05",
+      "G07",
+      "G51"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 111,
+      "seccion": "7.3.3 Arista matada controlada"
+    },
+    "estado": "verificado"
+  },
+  {
+    "codigo": "G51",
+    "descripcion": "Look-Ahead",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 112,
+      "seccion": "7.4 Look-Ahead"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G52",
+    "descripcion": "Movimiento contra tope",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 99,
+      "seccion": "Movimiento contra tope"
+    },
+    "estado": "verificado",
+    "suprimeMovimiento": "destinoDesconocido",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G53",
+    "descripcion": "Programación respecto al cero máquina",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 55,
+      "seccion": "Programación respecto al cero máquina"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 55: no modal; las cotas del bloque van respecto al cero máquina; sin movimiento anula el traslado de origen activo. Anula temporalmente la compensación de radio y de longitud. No simulado: el código se reconoce, pero la herramienta no calcula su efecto.",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G54",
+    "descripcion": "Traslado de origen absoluto 1",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 58,
+      "seccion": "4.4.2 Traslado de origen absoluto 1"
+    },
+    "estado": "verificado"
+  },
+  {
+    "codigo": "G55",
+    "descripcion": "Traslado de origen absoluto 2",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 58,
+      "seccion": "4.4.2 Traslado de origen absoluto 2"
+    },
+    "estado": "verificado"
+  },
+  {
+    "codigo": "G56",
+    "descripcion": "Traslado de origen absoluto 3",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 58,
+      "seccion": "4.4.2 Traslado de origen absoluto 3"
+    },
+    "estado": "verificado"
+  },
+  {
+    "codigo": "G57",
+    "descripcion": "Traslado de origen absoluto 4",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 58,
+      "seccion": "4.4.2 Traslado de origen absoluto 4"
+    },
+    "estado": "verificado"
+  },
+  {
+    "codigo": "G58",
+    "descripcion": "Traslado de origen aditivo 1",
+    "grupoModal": "origenAditivo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 58,
+      "seccion": "4.4.2 Traslado de origen aditivo 1"
+    },
+    "estado": "verificado"
+  },
+  {
+    "codigo": "G59",
+    "descripcion": "Traslado de origen aditivo 2",
+    "grupoModal": "origenAditivo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 58,
+      "seccion": "4.4.2 Traslado de origen aditivo 2"
+    },
+    "estado": "verificado"
+  },
+  {
+    "codigo": "G60",
+    "descripcion": "Mecanizado múltiple en línea recta",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 202,
+      "seccion": "10.1 Mecanizado múltiple en línea recta"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: Mecanizado múltiple: fuera del alcance acordado (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G61",
+    "descripcion": "Mecanizado múltiple formando un paralelogramo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 204,
+      "seccion": "10.2 Mecanizado múltiple formando un paralelogramo"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: Mecanizado múltiple: fuera del alcance acordado (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G62",
+    "descripcion": "Mecanizado múltiple en malla",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 207,
+      "seccion": "10.3 Mecanizado múltiple en malla"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: Mecanizado múltiple: fuera del alcance acordado (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G63",
+    "descripcion": "Mecanizado múltiple formando una circunferencia",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 210,
+      "seccion": "10.4 Mecanizado múltiple formando una circunferencia"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: Mecanizado múltiple: fuera del alcance acordado (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G64",
+    "descripcion": "Mecanizado múltiple formando un arco",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 213,
+      "seccion": "10.5 Mecanizado múltiple formando un arco"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: Mecanizado múltiple: fuera del alcance acordado (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G65",
+    "descripcion": "Mecanizado programado mediante una cuerda de arco",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 216,
+      "seccion": "10.6 Mecanizado programado mediante una cuerda de arco"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: Mecanizado múltiple: fuera del alcance acordado (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G66",
+    "descripcion": "Ciclo fijo de cajeras con islas",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 221,
+      "seccion": "11.1 / 11.2 Ciclo fijo de cajeras con islas"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: Cajera con islas: fuera del alcance acordado (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G67",
+    "descripcion": "Ciclo fijo: Operación de desbaste de cajeras con islas",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 225,
+      "seccion": "11.1.2 Ciclo fijo: Operación de desbaste de cajeras con islas"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: Cajera con islas: fuera del alcance acordado (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G68",
+    "descripcion": "Ciclo fijo: Operación de acabado de cajeras con islas",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 228,
+      "seccion": "11.1.3 Ciclo fijo: Operación de acabado de cajeras con islas"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: Cajera con islas: fuera del alcance acordado (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G69",
+    "descripcion": "Ciclo fijo de taladrado profundo con paso variable",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "I",
+        "B"
+      ],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "C",
+        "D",
+        "H",
+        "J",
+        "K",
+        "L",
+        "R",
+        "F",
+        "S",
+        "T",
+        "M",
+        "N"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 153,
+      "seccion": "9.6 Ciclo fijo de taladrado profundo con paso variable"
+    },
+    "estado": "verificado",
+    "notas": "Ciclo fijo MODAL: zona de influencia en la pág. 145 (cada bloque con movimiento repite el mecanizado; N repite y N0 solo mueve). Parámetros y reglas en ciclos.json."
+  },
+  {
+    "codigo": "G70",
+    "descripcion": "Programación en pulgadas",
+    "grupoModal": "unidades",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G71"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 42,
+      "seccion": "3.3 Programación en pulgadas"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 42: por defecto según el parámetro máquina general INCHES."
+  },
+  {
+    "codigo": "G71",
+    "descripcion": "Programación en milímetros",
+    "grupoModal": "unidades",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G70"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 42,
+      "seccion": "3.3 Programación en milímetros"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 42: por defecto según INCHES."
+  },
+  {
+    "codigo": "G72",
+    "descripcion": "Factor de escala general y particulares",
+    "grupoModal": "escala",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "S",
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 117,
+      "seccion": "7.6 Factor de escala general y particulares"
+    },
+    "estado": "verificado",
+    "usoCotas": "parametros",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G73",
+    "descripcion": "Giro del sistema de coordenadas",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "Q",
+        "I",
+        "J"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 121,
+      "seccion": "7.7 Giro del sistema de coordenadas"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G74",
+    "descripcion": "Búsqueda de referencia máquina",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 54,
+      "seccion": "4.2 Búsqueda de referencia máquina"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 54: búsqueda de referencia máquina. Anula el ciclo fijo activo (pág. 148), G43 y G02/G03 (págs. 85 y 140). No simulado: el código se reconoce, pero la herramienta no calcula su efecto.",
+    "suprimeMovimiento": "destinoDesconocido",
+    "sinEjes": "todos"
+  },
+  {
+    "codigo": "G75",
+    "descripcion": "Movimiento con palpador hasta tocar",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 282,
+      "seccion": "12.1 Movimiento con palpador hasta tocar"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: Palpador: fuera del alcance acordado (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G76",
+    "descripcion": "Movimiento con palpador hasta dejar de tocar",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 282,
+      "seccion": "12.1 Movimiento con palpador hasta dejar de tocar"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: Palpador: fuera del alcance acordado (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G77",
+    "descripcion": "Acoplo electrónico de ejes",
+    "grupoModal": "acopleEjes",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 124,
+      "seccion": "7.8.1 Acoplo electrónico de ejes"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 124; existe también G77 S (sincronización de cabezales, pág. 72), que no se modela como código aparte. No simulado: el código se reconoce, pero la herramienta no calcula su efecto.",
+    "usoCotas": "parametros"
+  },
+  {
+    "codigo": "G78",
+    "descripcion": "Anulación del acoplo electrónico",
+    "grupoModal": "acopleEjes",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "porDefecto": true,
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 125,
+      "seccion": "7.8.2 Anulación del acoplo electrónico"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 125; existe también G78 S (anulación de la sincronización, pág. 72), que no se modela como código aparte.",
+    "usoCotas": "parametros"
+  },
+  {
+    "codigo": "G79",
+    "descripcion": "Modificación de parámetros de un ciclo fijo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "I",
+        "J",
+        "K",
+        "B",
+        "C",
+        "D",
+        "E",
+        "H",
+        "L",
+        "Q",
+        "R"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 146,
+      "seccion": "9.2.1 Modificación de parámetros de un ciclo fijo"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 146: dentro de la zona de influencia de un ciclo, modifica uno o varios parámetros del ciclo activo sin redefinirlo. El bloque con G79 no admite más funciones."
+  },
+  {
+    "codigo": "G80",
+    "descripcion": "Anulación de ciclo fijo",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "porDefecto": true,
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 148,
+      "seccion": "9.3 Anulación de ciclo fijo"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 148: anula el ciclo fijo; se puede programar en cualquier bloque. Un ciclo fijo nuevo sustituye al activo; también lo anulan M02, M30, emergencia, reset, G74 y G16-G19."
+  },
+  {
+    "codigo": "G81",
+    "descripcion": "Ciclo fijo de taladrado",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "I"
+      ],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "K",
+        "F",
+        "S",
+        "T",
+        "D",
+        "M",
+        "N"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 158,
+      "seccion": "9.7 Ciclo fijo de taladrado"
+    },
+    "estado": "verificado",
+    "notas": "Ciclo fijo MODAL: zona de influencia en la pág. 145 (cada bloque con movimiento repite el mecanizado; N repite y N0 solo mueve). Parámetros y reglas en ciclos.json."
+  },
+  {
+    "codigo": "G82",
+    "descripcion": "Ciclo fijo de taladrado con temporización",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "I",
+        "K"
+      ],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "F",
+        "S",
+        "T",
+        "D",
+        "M",
+        "N"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 161,
+      "seccion": "9.8 Ciclo fijo de taladrado con temporización"
+    },
+    "estado": "verificado",
+    "notas": "Ciclo fijo MODAL: zona de influencia en la pág. 145 (cada bloque con movimiento repite el mecanizado; N repite y N0 solo mueve). Parámetros y reglas en ciclos.json."
+  },
+  {
+    "codigo": "G83",
+    "descripcion": "Ciclo fijo de taladrado profundo con paso constante",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "I",
+        "J"
+      ],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "F",
+        "S",
+        "T",
+        "D",
+        "M",
+        "N"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 164,
+      "seccion": "9.9 Ciclo fijo de taladrado profundo con paso constante"
+    },
+    "estado": "verificado",
+    "notas": "Ciclo fijo MODAL: zona de influencia en la pág. 145 (cada bloque con movimiento repite el mecanizado; N repite y N0 solo mueve). Parámetros y reglas en ciclos.json."
+  },
+  {
+    "codigo": "G84",
+    "descripcion": "Ciclo fijo de roscado con macho",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "I"
+      ],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "K",
+        "R",
+        "J",
+        "B",
+        "H",
+        "F",
+        "S",
+        "T",
+        "D",
+        "M",
+        "N"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 168,
+      "seccion": "9.10 Ciclo fijo de roscado con macho"
+    },
+    "estado": "verificado",
+    "notas": "Ciclo fijo MODAL: zona de influencia en la pág. 145 (cada bloque con movimiento repite el mecanizado; N repite y N0 solo mueve). Parámetros y reglas en ciclos.json."
+  },
+  {
+    "codigo": "G85",
+    "descripcion": "Ciclo fijo de escariado",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "I"
+      ],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "K",
+        "F",
+        "S",
+        "T",
+        "D",
+        "M",
+        "N"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 173,
+      "seccion": "9.11 Ciclo fijo de escariado"
+    },
+    "estado": "verificado",
+    "notas": "Ciclo fijo MODAL: zona de influencia en la pág. 145 (cada bloque con movimiento repite el mecanizado; N repite y N0 solo mueve). Parámetros y reglas en ciclos.json."
+  },
+  {
+    "codigo": "G86",
+    "descripcion": "Ciclo fijo de mandrinado con retroceso en G00",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "I"
+      ],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "K",
+        "Q",
+        "D",
+        "E",
+        "F",
+        "S",
+        "T",
+        "M",
+        "N"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 175,
+      "seccion": "9.12 Ciclo fijo de mandrinado con retroceso en G00"
+    },
+    "estado": "verificado",
+    "notas": "Ciclo fijo MODAL: zona de influencia en la pág. 145 (cada bloque con movimiento repite el mecanizado; N repite y N0 solo mueve). Parámetros y reglas en ciclos.json."
+  },
+  {
+    "codigo": "G87",
+    "descripcion": "Ciclo fijo de cajera rectangular",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 178,
+      "seccion": "9.13 Ciclo fijo de cajera rectangular"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: Cajera rectangular: el alcance acordado con el profesor solo simula los ciclos de taladrado (G81-G86, G89, G69).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G88",
+    "descripcion": "Ciclo fijo de cajera circular",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 184,
+      "seccion": "9.14 Ciclo fijo de cajera circular"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: Cajera circular: el alcance acordado con el profesor solo simula los ciclos de taladrado (G81-G86, G89, G69).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G89",
+    "descripcion": "Ciclo fijo de mandrinado con retroceso en G01",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [
+        "I"
+      ],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "K",
+        "F",
+        "S",
+        "T",
+        "D",
+        "M",
+        "N"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 190,
+      "seccion": "9.15 Ciclo fijo de mandrinado con retroceso en G01"
+    },
+    "estado": "verificado",
+    "notas": "Ciclo fijo MODAL: zona de influencia en la pág. 145 (cada bloque con movimiento repite el mecanizado; N repite y N0 solo mueve). Parámetros y reglas en ciclos.json."
+  },
+  {
+    "codigo": "G90",
+    "descripcion": "Programación absoluta",
+    "grupoModal": "cotas",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G91"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 43,
+      "seccion": "3.4 Programación absoluta"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 43: por defecto según el parámetro máquina general ISYSTEM."
+  },
+  {
+    "codigo": "G91",
+    "descripcion": "Programación incremental",
+    "grupoModal": "cotas",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G90"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 43,
+      "seccion": "3.4 Programación incremental"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 43: por defecto según ISYSTEM."
+  },
+  {
+    "codigo": "G92",
+    "descripcion": "Preselección de cotas / Limitación velocidad del cabezal",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "U",
+        "V",
+        "W",
+        "A",
+        "B",
+        "C",
+        "S"
+      ]
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 57,
+      "seccion": "4.4.1 Preselección de cotas / Limitación velocidad del cabezal"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 57: preselecciona cotas (el bloque no admite otras funciones) o limita las rpm con G92 S.",
+    "usoCotas": "preseleccion"
+  },
+  {
+    "codigo": "G93",
+    "descripcion": "Preselección del origen polar",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": [
+        "I",
+        "J"
+      ]
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 60,
+      "seccion": "4.5 Preselección del origen polar"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 60: preselecciona el origen polar con I, J. No simulado: el código se reconoce, pero la herramienta no calcula su efecto.",
+    "usoCotas": "parametros"
+  },
+  {
+    "codigo": "G94",
+    "descripcion": "Avance en milímetros (pulgadas) por minuto",
+    "grupoModal": "tipoAvance",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G95"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 66,
+      "seccion": "5.2.1 Avance en milímetros (pulgadas) por minuto"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 66: por defecto según el parámetro máquina general IFEED (marca «?» de la tabla)."
+  },
+  {
+    "codigo": "G95",
+    "descripcion": "Avance en milímetros (pulgadas) por revolución",
+    "grupoModal": "tipoAvance",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G94"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 67,
+      "seccion": "5.2.2 Avance en milímetros (pulgadas) por revolución"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 67: por defecto según IFEED."
+  },
+  {
+    "codigo": "G96",
+    "descripcion": "Velocidad del punto de corte constante",
+    "grupoModal": "velocidad",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G97"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 68,
+      "seccion": "5.2.3 Velocidad del punto de corte constante"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 68: en la fresadora es avance F constante en el punto de corte de la herramienta (avance superficial), no velocidad de corte del cabezal como en el torno. Modal hasta G97."
+  },
+  {
+    "codigo": "G97",
+    "descripcion": "Velocidad centro de la herramienta constante",
+    "grupoModal": "velocidad",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G96"
+    ],
+    "porDefecto": true,
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 69,
+      "seccion": "5.2.4 Velocidad centro de la herramienta constante"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 69: avance F del centro de la herramienta; es la función que asume el CNC al encender (pág. 68)."
+  },
+  {
+    "codigo": "G98",
+    "descripcion": "Vuelta plano de partida al final ciclo fijo",
+    "grupoModal": "planoRetroceso",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G99"
+    ],
+    "porDefecto": true,
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 150,
+      "seccion": "9.5 Vuelta plano de partida al final ciclo fijo"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 150: retroceso del eje longitudinal hasta el plano de partida al acabar el ciclo. Por defecto según la marca D de la tabla (apéndice A, pág. 438). Se puede programar en el bloque de definición y en los bloques bajo influencia del ciclo."
+  },
+  {
+    "codigo": "G99",
+    "descripcion": "Vuelta plano de referencia al final ciclo fijo",
+    "grupoModal": "planoRetroceso",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "incompatibleCon": [
+      "G98"
+    ],
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 150,
+      "seccion": "9.5 Vuelta plano de referencia al final ciclo fijo"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 150: retroceso hasta el plano de referencia al acabar el ciclo. Se puede programar en el bloque de definición y en los bloques bajo influencia del ciclo."
+  },
+  {
+    "codigo": "G145",
+    "descripcion": "Desactivación temporal del control tangencial",
+    "grupoModal": null,
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 104,
+      "seccion": "6.17 Desactivación temporal del control tangencial"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G159",
+    "descripcion": "Traslados de origen absolutos",
+    "grupoModal": "origen",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 58,
+      "seccion": "4.4 Traslados de origen absolutos"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: el código se reconoce, pero la herramienta no calcula su efecto."
+  },
+  {
+    "codigo": "G210",
+    "descripcion": "Ciclo fijo de fresado de taladro",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 192,
+      "seccion": "9.16 Ciclo fijo de fresado de taladro"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: Fresado de taladro: fuera del alcance acordado (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G211",
+    "descripcion": "Ciclo fijo de fresado de rosca interior",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 195,
+      "seccion": "9.17 Ciclo fijo de fresado de rosca interior"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: Fresado de rosca interior: fuera del alcance acordado (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "G212",
+    "descripcion": "Ciclo fijo de fresado de rosca exterior",
+    "grupoModal": "ciclo",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 198,
+      "seccion": "9.18 Ciclo fijo de fresado de rosca exterior"
+    },
+    "estado": "verificado",
+    "notas": "No simulado: Fresado de rosca exterior: fuera del alcance acordado (solo se reconoce).",
+    "suprimeMovimiento": "destinoDesconocido"
+  },
+  {
+    "codigo": "M00",
+    "descripcion": "Parada de programa",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 75,
+      "seccion": "5.7.1 M00. Parada de programa"
+    },
+    "estado": "verificado"
+  },
+  {
+    "codigo": "M01",
+    "descripcion": "Parada condicional del programa",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 75,
+      "seccion": "5.7.2 M01. Parada condicional del programa"
+    },
+    "estado": "verificado"
+  },
+  {
+    "codigo": "M02",
+    "descripcion": "Final de programa",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 75,
+      "seccion": "5.7.3 M02. Final de programa"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 75: «Reset general» del CNC (puesta en condiciones iniciales); también ejerce la función de M05. Anula el ciclo fijo activo (pág. 148).",
+    "finPrograma": true
+  },
+  {
+    "codigo": "M03",
+    "descripcion": "Arranque del cabezal a derechas (sentido horario)",
+    "grupoModal": "cabezal",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 75,
+      "seccion": "5.7.5 M03, M4, M5. Arranque y parada de cabezal"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 75: el CNC la ejecuta automáticamente en los ciclos fijos de mecanizado si el cabezal está parado (pág. 149)."
+  },
+  {
+    "codigo": "M04",
+    "descripcion": "Arranque del cabezal a izquierdas (sentido anti-horario)",
+    "grupoModal": "cabezal",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 75,
+      "seccion": "5.7.5 M03, M4, M5. Arranque y parada de cabezal"
+    },
+    "estado": "verificado"
+  },
+  {
+    "codigo": "M05",
+    "descripcion": "Parada del cabezal",
+    "grupoModal": "cabezal",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 75,
+      "seccion": "5.7.5 M03, M4, M5. Arranque y parada de cabezal"
+    },
+    "estado": "verificado"
+  },
+  {
+    "codigo": "M06",
+    "descripcion": "Código de cambio de herramienta",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 77,
+      "seccion": "5.7.6 M06. Código de cambio de herramienta"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 77: con el parámetro máquina TOFFM06 el CNC gestiona el cambiador y la tabla del almacén."
+  },
+  {
+    "codigo": "M19",
+    "descripcion": "Parada orientada del cabezal",
+    "grupoModal": "cabezal",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 78,
+      "seccion": "5.7.7 M19. Parada orientada del cabezal"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 78: M19 S es la posición de parada en grados, no una velocidad."
+  },
+  {
+    "codigo": "M30",
+    "descripcion": "Final de programa con vuelta al comienzo",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 75,
+      "seccion": "5.7.4 M30. Final de programa con vuelta al comienzo"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 75: idéntica a M02, pero el CNC vuelve al primer bloque del programa. Anula el ciclo fijo activo (pág. 148).",
+    "finPrograma": true
+  },
+  {
+    "codigo": "M41",
+    "descripcion": "Gama de cabezal 1 (velocidad máxima limitada por MAXGEAR1)",
+    "grupoModal": "gamaCabezal",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 79,
+      "seccion": "5.7.8 M41, M42, M43, M44. Cambio de gamas del cabezal"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 79: gama de cabezal limitada por MAXGEARn; con AUTOGEAR la gobierna el CNC."
+  },
+  {
+    "codigo": "M42",
+    "descripcion": "Gama de cabezal 2 (velocidad máxima limitada por MAXGEAR2)",
+    "grupoModal": "gamaCabezal",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 79,
+      "seccion": "5.7.8 M41, M42, M43, M44. Cambio de gamas del cabezal"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 79: gama de cabezal limitada por MAXGEARn; con AUTOGEAR la gobierna el CNC."
+  },
+  {
+    "codigo": "M43",
+    "descripcion": "Gama de cabezal 3 (velocidad máxima limitada por MAXGEAR3)",
+    "grupoModal": "gamaCabezal",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 79,
+      "seccion": "5.7.8 M41, M42, M43, M44. Cambio de gamas del cabezal"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 79: gama de cabezal limitada por MAXGEARn; con AUTOGEAR la gobierna el CNC."
+  },
+  {
+    "codigo": "M44",
+    "descripcion": "Gama de cabezal 4 (velocidad máxima limitada por MAXGEAR4)",
+    "grupoModal": "gamaCabezal",
+    "modal": true,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": true,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 79,
+      "seccion": "5.7.8 M41, M42, M43, M44. Cambio de gamas del cabezal"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 79: gama de cabezal limitada por MAXGEARn; con AUTOGEAR la gobierna el CNC."
+  },
+  {
+    "codigo": "M45",
+    "descripcion": "Cabezal auxiliar / herramienta motorizada",
+    "grupoModal": null,
+    "modal": false,
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": {
+      "obligatorios": [],
+      "opcionales": []
+    },
+    "simulado": false,
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 80,
+      "seccion": "5.7.9 M45. Cabezal auxiliar / Herramienta motorizada"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 80: M45 S es el giro del cabezal auxiliar o herramienta motorizada; M45 o M45 S0 lo detiene. No simulado: cabezal auxiliar o herramienta motorizada."
+  }
+]

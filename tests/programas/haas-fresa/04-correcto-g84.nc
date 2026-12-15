@@ -1,0 +1,13 @@
+(SINTETICO)
+(Prueba: G84 con macho M6: avance = rpm x paso)
+G00 G90 G17 G21 G40 G49 G80 G54
+T1 M06
+S500 M03
+G00 X20. Y15.
+G43 H01 Z50.
+G84 G99 Z-12. R5. F500.
+X50.
+G80
+G00 Z50.
+M05
+M30

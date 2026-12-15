@@ -1,0 +1,19 @@
+{
+  "referenciaRpt": {
+    "manual": "HAAS-FRESA",
+    "pagina": 337,
+    "seccion": "Macros: GOTO y GOTO calculado (la fresa Haas no tiene RPT)"
+  },
+  "gotoFinDeRpt": {
+    "idDuda": "D-028",
+    "detalle": "La fresa Haas no tiene RPT: este dato no se usa. Comportamiento pendiente de validar en la máquina."
+  },
+  "ciclosModales": {
+    "letraRepeticion": "L",
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 462,
+      "seccion": "7.4 Uso de ciclos predefinidos: L repite el ciclo con G91 y L0 impide ejecutarlo; Z y R de un bloque posterior cambian los ciclos siguientes; el posicionamiento XY es en rápido"
+    }
+  }
+}

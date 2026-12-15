@@ -1,0 +1,104 @@
+[
+  {
+    "clave": "cotaX",
+    "descripcion": "Programación de la cota X en diámetros o en radios (ajuste 285 «Programación del diámetro X»; G171 y G172 lo anulan).",
+    "valores": [
+      "diametro",
+      "radio"
+    ],
+    "porDefecto": "diametro",
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 534,
+      "seccion": "9.1.117 Ajuste 285 - Programación del diámetro X"
+    },
+    "estado": "supuesto",
+    "idDuda": "D-048",
+    "notas": "Pág. 534: con el ajuste 285 en VERDADERO, X se interpreta como diámetro; si no, como radio. Pág. 439: G171 usa radio, G172 diámetro, G170 vuelve al ajuste 285; M02 y M30 restablecen el valor del ajuste. El manual no da el valor de fábrica del ajuste; se supone diámetro porque las letras U de G71 y G90 son «diámetro» y la I «radio» (págs. 391 y 418) y los ejemplos programan X en diámetros (X2.1 para una pieza de diámetro 2)."
+  },
+  {
+    "clave": "unidades",
+    "descripcion": "Unidades al encender (ajuste 9 «Dimensionamiento»): G21 milímetros o G20 pulgadas.",
+    "valores": [
+      "G21",
+      "G20"
+    ],
+    "porDefecto": "G21",
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 505,
+      "seccion": "9.1.7 Ajuste 9 - Dimensionamiento"
+    },
+    "estado": "supuesto",
+    "idDuda": "D-048",
+    "notas": "Pág. 505: con pulgadas el código predeterminado es G20 y con milímetros G21; el manual no fija el valor del ajuste. Se supone milímetros (aula en España). G20 da alarma si el ajuste 9 no está en pulgadas (pág. 371)."
+  },
+  {
+    "clave": "plano",
+    "descripcion": "Plano de trabajo al encender.",
+    "valores": [
+      "G18",
+      "G17",
+      "G19"
+    ],
+    "porDefecto": "G18",
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 391,
+      "seccion": "7.1.31 G71: el plano G18 ZX debe estar activo"
+    },
+    "estado": "supuesto",
+    "idDuda": "D-048",
+    "notas": "El manual no da la lista de códigos predeterminados (pág. 462); G71, G72 y G70 exigen G18 (págs. 389, 391 y 393) y todos los ejemplos de torno programan G18 en la línea de arranque seguro (pág. 217)."
+  },
+  {
+    "clave": "cotas",
+    "descripcion": "Posición absoluta o incremental de los ejes al encender (G390 o G391). X y Z son absolutas y U y W incrementales con G390.",
+    "valores": [
+      "G390",
+      "G391"
+    ],
+    "porDefecto": "G390",
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 462,
+      "seccion": "7.1.89 G390 absoluto / G391 incremental (Grupo 03)"
+    },
+    "estado": "supuesto",
+    "idDuda": "D-048",
+    "notas": "Pág. 219 (apartado 5.26): X, Y y Z son posiciones respecto al origen en uso; U, V y W, respecto a la posición actual. G390 y G391 (grupo 03) cambian la interpretación de los comandos de eje (pág. 462). El manual no dice cuál está activo al encender; se supone G390 (absoluto)."
+  },
+  {
+    "clave": "tipoAvance",
+    "descripcion": "Avance al encender: G98 (unidades por minuto) o G99 (unidades por vuelta).",
+    "valores": [
+      "G98",
+      "G99"
+    ],
+    "porDefecto": "G99",
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 424,
+      "seccion": "7.1.51 G98 / 7.1.52 G99 (Grupo 10)"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-048",
+    "notas": "El manual no dice cuál está activo al encender. Los ejemplos empiezan con G99 en la línea de arranque seguro (pág. 217). Al ser pendiente, el estado inicial no lo aplica."
+  },
+  {
+    "clave": "movimientoInicial",
+    "descripcion": "Función de movimiento activa al encender.",
+    "valores": [
+      "G00",
+      "G01"
+    ],
+    "porDefecto": "G00",
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 462,
+      "seccion": "7.2 Introducción a los códigos G"
+    },
+    "estado": "verificado",
+    "notas": "Pág. 462: cada grupo tiene un código G predeterminado y programar un movimiento X, Z sin código G posiciona la máquina con G00."
+  }
+]

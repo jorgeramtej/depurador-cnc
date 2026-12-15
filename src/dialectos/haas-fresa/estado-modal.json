@@ -1,0 +1,181 @@
+{
+  "grupos": {
+    "movimiento": {
+      "guardaCodigoEn": "movimiento",
+      "referencia": {
+        "manual": "HAAS-FRESA",
+        "pagina": 356,
+        "seccion": "7.1.1 G00 (Grupo 01); G01 pág. 357; G02 y G03 pág. 359"
+      }
+    },
+    "plano": {
+      "efectos": {
+        "G17": {
+          "plano": "XY"
+        },
+        "G18": {
+          "plano": "ZX"
+        },
+        "G19": {
+          "plano": "YZ"
+        }
+      },
+      "referencia": {
+        "manual": "HAAS-FRESA",
+        "pagina": 371,
+        "seccion": "7.1.8 G17 / G18 / G19 (Grupo 02)"
+      }
+    },
+    "cotas": {
+      "efectos": {
+        "G90": {
+          "cotas": "absolutas"
+        },
+        "G91": {
+          "cotas": "incrementales"
+        }
+      },
+      "referencia": {
+        "manual": "HAAS-FRESA",
+        "pagina": 419,
+        "seccion": "7.1.48 G90 / G91 (Grupo 03)"
+      }
+    },
+    "tipoAvance": {
+      "efectos": {
+        "G93": {},
+        "G94": {
+          "tipoAvance": "porMinuto"
+        },
+        "G95": {
+          "tipoAvance": "porVuelta"
+        }
+      },
+      "referencia": {
+        "manual": "HAAS-FRESA",
+        "pagina": 420,
+        "seccion": "7.1.50 G93 / 7.1.51 G94 / 7.1.52 G95 (Grupo 05); G93 (tiempo inverso) no tiene campo en el estado"
+      }
+    },
+    "unidades": {
+      "efectos": {
+        "G20": {
+          "unidades": "pulgadas"
+        },
+        "G21": {
+          "unidades": "mm"
+        }
+      },
+      "referencia": {
+        "manual": "HAAS-FRESA",
+        "pagina": 371,
+        "seccion": "7.1.9 G20 / G21 (Grupo 06)"
+      }
+    },
+    "compRadio": {
+      "efectos": {
+        "G40": {
+          "compRadio": "ninguna"
+        },
+        "G41": {
+          "compRadio": "izquierda"
+        },
+        "G42": {
+          "compRadio": "derecha"
+        },
+        "G141": {}
+      },
+      "referencia": {
+        "manual": "HAAS-FRESA",
+        "pagina": 379,
+        "seccion": "7.1.16 G40 / 7.1.17 G41 y G42 (Grupo 07); G141 (pág. 428) no cambia el estado"
+      }
+    },
+    "compLongitud": {
+      "efectos": {
+        "G43": {
+          "compLongitud": true
+        },
+        "G44": {
+          "compLongitud": true
+        },
+        "G49": {
+          "compLongitud": false
+        },
+        "G143": {},
+        "G234": {}
+      },
+      "referencia": {
+        "manual": "HAAS-FRESA",
+        "pagina": 380,
+        "seccion": "7.1.18 G43 / G44 (Grupo 08); G49 (pág. 387); G143 (pág. 431) y G234 (pág. 448) no cambian el estado"
+      }
+    },
+    "origen": {
+      "guardaCodigoEn": "origen",
+      "referencia": {
+        "manual": "HAAS-FRESA",
+        "pagina": 393,
+        "seccion": "7.1.25 G54 a G59 (Grupo 12); G110 a G129 (pág. 426) y G154 (pág. 441)"
+      }
+    },
+    "planoRetroceso": {
+      "efectos": {
+        "G98": {},
+        "G99": {}
+      },
+      "referencia": {
+        "manual": "HAAS-FRESA",
+        "pagina": 421,
+        "seccion": "7.1.53 G98 / 7.1.54 G99 (Grupo 10): plano de retroceso de los ciclos; sin campo en el estado"
+      }
+    },
+    "cabezal": {
+      "efectos": {
+        "M03": {
+          "cabezal": "horario"
+        },
+        "M04": {
+          "cabezal": "antihorario"
+        },
+        "M05": {
+          "cabezal": "parado"
+        }
+      },
+      "referencia": {
+        "manual": "HAAS-FRESA",
+        "pagina": 470,
+        "seccion": "8.1.4 M03, M04 y M05"
+      }
+    }
+  },
+  "cancelaciones": [],
+  "cancelanCiclo": {
+    "codigos": [
+      "G80",
+      "G00",
+      "G01"
+    ],
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 463,
+      "seccion": "7.5 Cancelación de un ciclo enlatado: G80; G00 y G01 también lo cancelan"
+    }
+  },
+  "destinoS": {},
+  "correctorLongitud": {
+    "letra": "H",
+    "codigos": [
+      "G43",
+      "G44"
+    ],
+    "cancelan": [
+      "G49"
+    ],
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 380,
+      "seccion": "7.1.18 G43 / G44: la dirección H elige la entrada de compensación de longitud; G49 la cancela (pág. 387)"
+    }
+  }
+}
