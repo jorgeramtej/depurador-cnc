@@ -1,7 +1,7 @@
 import type { Bloque, Expresion, Palabra, Programa, Sentencia } from './ast';
 import type { DefCiclo, DefCodigo, Dialecto, PuntoAproximacion, Referencia } from '../dialectos/esquema';
 import { calcularArco, type ConvencionArco } from './arcos';
-import type { ExpansionCiclo, ExpansorCiclo } from './ciclos-tipos';
+import { obligatoriosQueFaltan, type ExpansionCiclo, type ExpansorCiclo } from './ciclos-tipos';
 import { aplicarCodigo, aplicarPalabras, ejeLongitudinal, estadoInicial, type EstadoModal, type Posicion } from './estado-modal';
 import { evaluar, evaluarCondicion, type ResultadoCondicion, type ResultadoEval } from './evaluador';
 import { mezclaLogicaYRelacional, type ReglasMacros } from './evaluador-macros';
@@ -241,10 +241,20 @@ export function interpretar(p: Programa, d: Dialecto, o: OpcionesInterprete): Tr
       let veces: number | null = null;
       const evaluadas = b.palabras.map((w) => valor(w.valor, e.parametros, `Valor de ${w.letra} («${w.texto}»)`, w.rango));
       // Primero el ciclo fijo: sus letras son parámetros aunque coincidan con G o M (M de G81, 8055T pág. 376).
+      // Un ciclo del grupo de movimiento (torno Haas: G90, G92, G94) con otro código de su grupo u otro ciclo en el mismo
+      // bloque (p. ej. `G90 G00 X20.`, la costumbre de Fagor): no se simula el ciclo y se dibuja lo demás.
+      const escritos = b.palabras.map((w, i) => (LETRAS_CODIGO.has(w.letra) ? nombreCodigo(w.letra, evaluadas[i]) : null));
+      const enChoque = new Map<string, string>();
+      for (const c of d.estadoModal.ciclosDeMovimiento?.codigos ?? []) {
+        if (!escritos.includes(c)) continue;
+        const grupo = d.codigos.get(c)?.grupoModal;
+        const otro = escritos.find((o) => o !== null && o !== c && (d.ciclos.has(o) || (grupo && d.codigos.get(o)?.grupoModal === grupo)));
+        if (otro) enChoque.set(c, otro);
+      }
       let ciclo: DefCiclo | undefined;
       for (const [i, w] of b.palabras.entries()) {
         const c = LETRAS_CODIGO.has(w.letra) ? d.ciclos.get(nombreCodigo(w.letra, evaluadas[i])) : undefined;
-        if (c) ciclo = c;
+        if (c && !enChoque.has(c.codigo)) ciclo = c;
       }
       const letrasCiclo = new Set(ciclo?.parametros.map((x) => x.letra) ?? []);
       for (const [i, w] of b.palabras.entries()) {
@@ -253,6 +263,11 @@ export function interpretar(p: Programa, d: Dialecto, o: OpcionesInterprete): Tr
         if (esCodigo) {
           const nombre = nombreCodigo(w.letra, v);
           const def = d.codigos.get(nombre);
+          const choca = enChoque.get(nombre);
+          if (def && choca) {
+            nota('noSimulado', `${nombre} (${def.descripcion}) no se simula junto a ${choca} en el mismo bloque: ${nombre} es un ciclo del grupo 01, que sigue activo hasta que otro código del grupo lo cambia (pág. 463), y el manual no dice qué hace el control con dos en un bloque. Se dibuja el resto del bloque sin ${nombre}.`, w.rango);
+            continue;
+          }
           if (!def) { nota('codigoDesconocido', `El código ${nombre} no existe en las tablas de ${d.nombre}; se ignora.`, w.rango); continue; }
           defs.push(def);
         } else if (w.letra === 'N') {
@@ -491,7 +506,12 @@ export function interpretar(p: Programa, d: Dialecto, o: OpcionesInterprete): Tr
         nota('noSimulado', 'Cotas polares (R, Q) o redondeo en un movimiento lineal: no se simulan; la posición no cambia.');
         return e;
       }
-      segmentos.push(tramo({ tipo: tray, desde: e.posicion, hasta, herramienta: e.herramienta, indiceBloque: b.indice }, e));
+      // Paso de la rosca si el código lo da con una letra (8055T: L de G33, pág. 310).
+      const paso = tray === 'lineal' && mov?.letraPasoRosca ? valores.get(mov.letraPasoRosca) : undefined;
+      segmentos.push(tramo({
+        tipo: tray, desde: e.posicion, hasta, herramienta: e.herramienta, indiceBloque: b.indice,
+        ...(paso !== undefined && paso !== 0 ? { pasoRosca: Math.abs(aInterna(paso, e, null)) } : {}),
+      }, e));
       return conPosicion();
     }
     // Arco.
@@ -572,6 +592,7 @@ export function interpretar(p: Programa, d: Dialecto, o: OpcionesInterprete): Tr
     ciclo: DefCiclo, definicion: boolean, valores: ReadonlyMap<string, number>, rangos: ReadonlyMap<string, Rango>,
     defs: readonly DefCodigo[], veces: number | null, e: EstadoModal, b: Bloque, nota: Nota, segmentos: Segmento[],
   ): EstadoModal => {
+    if (d.estadoModal.ciclosDeMovimiento?.codigos.includes(ciclo.codigo)) return ejecutarCicloDeMovimiento(ciclo, definicion, valores, e, b, nota, segmentos);
     const longitudinal = ejeLongitudinal(e);
     const delPlano = EJES_DEL_PLANO[e.plano];
     // En el bloque de definición la cota del eje longitudinal es el plano de referencia, no un movimiento (pág. 149).
@@ -580,8 +601,8 @@ export function interpretar(p: Programa, d: Dialecto, o: OpcionesInterprete): Tr
     const letrasPlano = new Set(delPlano.map((x) => LETRA_EJE[x]));
     // Ciclos modales Haas (págs. 461-463): L repite, y las letras del ciclo de un bloque posterior cambian sus parámetros.
     const modal = d.interprete.ciclosModales;
-    // Con ciclos modales Haas, solo X e Y sitúan el agujero (Z es siempre la profundidad, también con G18 o G19).
-    const posicionan = modal ? new Set(['X', 'Y']) : letrasPlano;
+    // Con ciclos modales Haas, solo X e Y sitúan el agujero (Z es siempre la profundidad, también con G18 o G19); en el torno, solo X.
+    const posicionan = modal ? new Set(modal.letrasPosicion ?? ['X', 'Y']) : letrasPlano;
     if (modal) {
       const l = moviendo.get(modal.letraRepeticion);
       moviendo.delete(modal.letraRepeticion);
@@ -595,7 +616,14 @@ export function interpretar(p: Programa, d: Dialecto, o: OpcionesInterprete): Tr
       }
       for (const x of cambios) moviendo.delete(x);
     }
-    const hayMovimiento = EJES.some((x) => moviendo.has(LETRA_EJE[x]));
+    // Herramienta motorizada (torno Haas, C e Y): el ciclo no se simula, ni en este bloque ni en los siguientes mientras siga activo.
+    const letrasNoSimuladas = (modal?.sinSimular?.letras ?? []).filter((l) => valores.has(l) || e.ciclo?.parametros[l] !== undefined);
+    // U, W: movimiento incremental entre repeticiones (torno Haas, pág. 463); cuentan los de los ejes que sitúan el ciclo.
+    const incrementalesDePosicion = modal ? Object.entries(d.interprete.cotasIncrementales?.letras ?? {}).filter(([l, eje]) => posicionan.has(LETRA_EJE[eje]) && moviendo.has(l)) : [];
+    const hayMovimiento = EJES.some((x) => moviendo.has(LETRA_EJE[x])) || incrementalesDePosicion.length > 0;
+    if (letrasNoSimuladas.length > 0 && (definicion || hayMovimiento || letrasNoSimuladas.some((l) => valores.has(l)))) {
+      nota('noSimulado', `${ciclo.codigo} (${ciclo.nombre}) con ${letrasNoSimuladas.join(' y ')}: ${modal!.sinSimular!.motivo}. No se dibuja el ciclo${hayMovimiento ? ' (sí el posicionamiento en rápido)' : ''}.`);
+    }
     if (!definicion && !hayMovimiento) return e;
     if (!modal && !definicion && !delPlano.some((x) => moviendo.has(LETRA_EJE[x]))) {
       nota('pendienteValidar', `El bloque solo mueve el eje longitudinal ${LETRA_EJE[longitudinal]}; se mecaniza como cualquier otro movimiento (pág. 145), pero el manual no lo dice expresamente. Comportamiento pendiente de validar en la máquina.`, undefined, 'D-032');
@@ -618,11 +646,39 @@ export function interpretar(p: Programa, d: Dialecto, o: OpcionesInterprete): Tr
       } else {
         e = mover(moviendo, rangos, defs, e, b, nota, segmentos);
       }
-      if (n === 0 || (incompleto && mecanizado)) continue;
+      if (n === 0 || (incompleto && mecanizado) || letrasNoSimuladas.length > 0) continue;
       mecanizado = true;
       e = ejecutarCiclo(ciclo, parametros, e, b, nota, segmentos);
     }
     return e;
+  };
+
+  /**
+   * Ciclo del grupo de movimiento activo (torno Haas: G90, G92 y G94, págs. 418-422). En el bloque que lo programa se
+   * ejecuta con sus parámetros (si faltan, `cicloIncompleto`); en los siguientes, las letras del ciclo cambian sus
+   * parámetros y un bloque con X, Z, U o W (`letrasQueEjecutan`) lo vuelve a ejecutar desde la misma posición de partida,
+   * pues el ciclo acaba donde empezó. Una cota nueva anula la alternativa incremental de su eje (X frente a U, Z frente a W).
+   */
+  const ejecutarCicloDeMovimiento = (
+    ciclo: DefCiclo, definicion: boolean, valores: ReadonlyMap<string, number>, e: EstadoModal, b: Bloque, nota: Nota, segmentos: Segmento[],
+  ): EstadoModal => {
+    const datos = d.estadoModal.ciclosDeMovimiento!;
+    const letras = new Set(ciclo.parametros.map((x) => x.letra));
+    const incrementales = Object.entries(d.interprete.cotasIncrementales?.letras ?? {});
+    const parametros: Record<string, number> = { ...(e.ciclo?.parametros ?? {}) };
+    if (!definicion) {
+      for (const [l, v] of valores) {
+        if (!letras.has(l)) continue;
+        parametros[l] = v;
+        for (const [inc, eje] of incrementales) {
+          if (l === LETRA_EJE[eje]) delete parametros[inc];
+          else if (l === inc) delete parametros[LETRA_EJE[eje]];
+        }
+      }
+      if (e.ciclo) e = { ...e, ciclo: { ...e.ciclo, parametros } };
+      if (!datos.letrasQueEjecutan.some((l) => valores.has(l))) return e;
+    }
+    return ejecutarCiclo(ciclo, new Map(Object.entries(parametros)), e, b, nota, segmentos);
   };
 
   const ejecutarCiclo = (
@@ -633,7 +689,7 @@ export function interpretar(p: Programa, d: Dialecto, o: OpcionesInterprete): Tr
       const v = valores.get(par.letra);
       if (v !== undefined) parametros[par.letra] = v;
     }
-    const faltan = ciclo.parametros.filter((x) => x.obligatorio && parametros[x.letra] === undefined).map((x) => x.letra);
+    const faltan = obligatoriosQueFaltan(ciclo, new Set(Object.keys(parametros)), d.interprete.cotasIncrementales?.letras).map((x) => x.letra);
     if (faltan.length > 0) {
       // En un ciclo pendiente (p. ej. G88, D-009) que un parámetro sea obligatorio es una
       // lectura del manual: el hecho lleva la duda y el texto de pendiente, y el validador lo

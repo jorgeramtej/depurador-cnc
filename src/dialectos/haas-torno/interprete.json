@@ -18,5 +18,23 @@
       "pagina": 219,
       "seccion": "5.26 Programación absoluta e incremental: X y Z son absolutas; U y W, incrementales (U sigue la programación de X, en diámetro si el ajuste 285 o G172 lo piden)"
     }
+  },
+  "ciclosModales": {
+    "letraRepeticion": "L",
+    "letrasPosicion": [
+      "X"
+    ],
+    "sinSimular": {
+      "letras": [
+        "C",
+        "Y"
+      ],
+      "motivo": "es un ciclo con herramienta motorizada (ejes C e Y, págs. 409-411 y 464), que la herramienta no simula"
+    },
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 463,
+      "seccion": "7.4 Uso de ciclos predefinidos: los ciclos modales se ejecutan en el eje Z en cada posición de X, Y o C; L repite el ciclo con un movimiento incremental (U o W) entre repeticiones"
+    }
   }
 }

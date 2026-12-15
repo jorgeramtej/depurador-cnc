@@ -158,6 +158,17 @@
         "pagina": 469,
         "seccion": "8.1.4 M03, M04 y M05"
       }
+    },
+    "chaflanRosca": {
+      "referencia": {
+        "manual": "HAAS-TORNO",
+        "pagina": 472,
+        "seccion": "8.1.12 M23 / M24 Chaflán fuera de rosca activado o desactivado: M23 es el valor al encender"
+      },
+      "efectos": {
+        "M23": {},
+        "M24": {}
+      }
     }
   },
   "cancelaciones": [],
@@ -199,5 +210,23 @@
         "seccion": "7.1.64 G170: vuelve al ajuste 285; M02 y M30 restablecen G171 o G172 al valor del ajuste (pág. 439)"
       }
     }
-  ]
+  ],
+  "ciclosDeMovimiento": {
+    "codigos": [
+      "G90",
+      "G92",
+      "G94"
+    ],
+    "letrasQueEjecutan": [
+      "X",
+      "Z",
+      "U",
+      "W"
+    ],
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 419,
+      "seccion": "7.1.45 G90, G92 y G94 son del grupo 01 (págs. 418-422): varias pasadas «especificando la X»; los anula otro código del grupo (pág. 463) y G80, que cancela todos los ciclos (pág. 408; D-061)"
+    }
+  }
 }

@@ -1107,27 +1107,27 @@
       "torno"
     ],
     "parametros": {
-      "obligatorios": [],
+      "obligatorios": [
+        "F",
+        "Z"
+      ],
       "opcionales": [
         "D",
-        "F",
         "I",
         "K",
         "U",
         "W",
-        "X",
-        "Z"
+        "X"
       ]
     },
-    "simulado": false,
+    "simulado": true,
     "referencia": {
       "manual": "HAAS-TORNO",
       "pagina": 399,
       "seccion": "7.1 Ciclo de ranurado en la cara frontal"
     },
     "estado": "verificado",
-    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
-    "suprimeMovimiento": "destinoDesconocido"
+    "notas": "Grupo 00, no modal. Ranurado o taladrado por picoteo en la cara (pág. 399): picoteo en Z con K y desplazamiento en X con I. Se simula (págs. 399-402); recorridos no descritos: D-065 y D-056."
   },
   {
     "codigo": "G75",
@@ -1138,7 +1138,9 @@
       "torno"
     ],
     "parametros": {
-      "obligatorios": [],
+      "obligatorios": [
+        "X"
+      ],
       "opcionales": [
         "D",
         "F",
@@ -1146,19 +1148,17 @@
         "K",
         "U",
         "W",
-        "X",
         "Z"
       ]
     },
-    "simulado": false,
+    "simulado": true,
     "referencia": {
       "manual": "HAAS-TORNO",
       "pagina": 402,
       "seccion": "7.1 Ciclo de ranurado exterior e interior (OD/ID)"
     },
     "estado": "verificado",
-    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
-    "suprimeMovimiento": "destinoDesconocido"
+    "notas": "Grupo 00, no modal. Ranurado exterior o interior (pág. 402): picoteo en X con I y desplazamiento en Z con K. Se simula (págs. 402-404); recorridos no descritos: D-065 y D-056."
   },
   {
     "codigo": "G76",
@@ -1169,30 +1169,30 @@
       "torno"
     ],
     "parametros": {
-      "obligatorios": [],
+      "obligatorios": [
+        "D",
+        "F",
+        "K"
+      ],
       "opcionales": [
         "A",
-        "D",
         "I",
-        "K",
         "P",
         "Q",
         "U",
         "W",
         "X",
-        "Z",
-        "F"
+        "Z"
       ]
     },
-    "simulado": false,
+    "simulado": true,
     "referencia": {
       "manual": "HAAS-TORNO",
       "pagina": 405,
       "seccion": "7.1 Ciclo de roscado de pasadas múltiples"
     },
     "estado": "verificado",
-    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
-    "suprimeMovimiento": "destinoDesconocido"
+    "notas": "Grupo 00, no modal. Roscado de pasadas múltiples (págs. 405-408). Se simula: pasadas D·√N o N·D hasta K, con A, I, chaflán M23 y ajustes 86, 95, 96 y 99; lo que el manual no dice, en D-063, D-064 y D-066. Q no se simula."
   },
   {
     "codigo": "G80",
@@ -1224,26 +1224,26 @@
       "torno"
     ],
     "parametros": {
-      "obligatorios": [],
+      "obligatorios": [
+        "F",
+        "R",
+        "Z"
+      ],
       "opcionales": [
         "C",
-        "F",
         "L",
-        "R",
         "X",
-        "Y",
-        "Z"
+        "Y"
       ]
     },
-    "simulado": false,
+    "simulado": true,
     "referencia": {
       "manual": "HAAS-TORNO",
       "pagina": 409,
       "seccion": "7.1 Ciclo fijo de taladrado"
     },
     "estado": "verificado",
-    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
-    "suprimeMovimiento": "destinoDesconocido"
+    "notas": "Grupo 09, modal: cada movimiento en X repite el ciclo (págs. 409 y 463). Se simula con el eje Z; con C o Y (herramienta motorizada) no. G98 y G99 son avances y no eligen el plano de retirada (D-060)."
   },
   {
     "codigo": "G82",
@@ -1254,27 +1254,27 @@
       "torno"
     ],
     "parametros": {
-      "obligatorios": [],
-      "opcionales": [
-        "C",
+      "obligatorios": [
         "F",
-        "L",
         "P",
         "R",
-        "X",
-        "Y",
         "Z"
+      ],
+      "opcionales": [
+        "C",
+        "L",
+        "X",
+        "Y"
       ]
     },
-    "simulado": false,
+    "simulado": true,
     "referencia": {
       "manual": "HAAS-TORNO",
       "pagina": 409,
       "seccion": "7.1 Ciclo fijo de taladrado con temporización"
     },
     "estado": "verificado",
-    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
-    "suprimeMovimiento": "destinoDesconocido"
+    "notas": "Grupo 09, modal: cada movimiento en X repite el ciclo (pág. 409). Como G81, con permanencia P. Con C o Y (herramienta motorizada) no se simula (D-060)."
   },
   {
     "codigo": "G83",
@@ -1285,10 +1285,12 @@
       "torno"
     ],
     "parametros": {
-      "obligatorios": [],
+      "obligatorios": [
+        "F",
+        "Z"
+      ],
       "opcionales": [
         "C",
-        "F",
         "I",
         "J",
         "K",
@@ -1297,19 +1299,17 @@
         "Q",
         "R",
         "X",
-        "Y",
-        "Z"
+        "Y"
       ]
     },
-    "simulado": false,
+    "simulado": true,
     "referencia": {
       "manual": "HAAS-TORNO",
       "pagina": 411,
       "seccion": "7.1 Ciclo fijo de taladrado con retirada para rotura de viruta"
     },
     "estado": "verificado",
-    "notas": "Grupo 09. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
-    "suprimeMovimiento": "destinoDesconocido"
+    "notas": "Grupo 09, modal (págs. 411-413). Picoteos con Q, o con I, J y K, y los ajustes 22 y 52 (D-056 y D-060). Con C o Y (herramienta motorizada) no se simula."
   },
   {
     "codigo": "G84",
@@ -1438,25 +1438,25 @@
       "torno"
     ],
     "parametros": {
-      "obligatorios": [],
+      "obligatorios": [
+        "F",
+        "X",
+        "Z"
+      ],
       "opcionales": [
         "I",
         "U",
-        "W",
-        "X",
-        "Z",
-        "F"
+        "W"
       ]
     },
-    "simulado": false,
+    "simulado": true,
     "referencia": {
       "manual": "HAAS-TORNO",
       "pagina": 418,
       "seccion": "7.1 Ciclo de torneado exterior e interior (OD/ID)"
     },
     "estado": "verificado",
-    "notas": "CICLO DE TORNEADO (no es modo absoluto): grupo 01, modal; X y Z posición absoluta del objetivo, U y W distancia incremental, I conicidad (radio); varias pasadas dando solo X (págs. 418-419). No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
-    "suprimeMovimiento": "destinoDesconocido"
+    "notas": "CICLO DE TORNEADO (no es modo absoluto): grupo 01, modal; X y Z posición absoluta del objetivo, U y W incrementales, I conicidad (radio); varias pasadas dando solo X (págs. 418-419). Se simula (D-061)."
   },
   {
     "codigo": "G92",
@@ -1467,26 +1467,26 @@
       "torno"
     ],
     "parametros": {
-      "obligatorios": [],
+      "obligatorios": [
+        "F",
+        "X",
+        "Z"
+      ],
       "opcionales": [
         "I",
         "Q",
         "U",
-        "W",
-        "X",
-        "Z",
-        "F"
+        "W"
       ]
     },
-    "simulado": false,
+    "simulado": true,
     "referencia": {
       "manual": "HAAS-TORNO",
       "pagina": 420,
       "seccion": "7.1 Ciclo de roscado"
     },
     "estado": "verificado",
-    "notas": "CICLO DE ROSCADO (no es preselección de cotas): grupo 01 (págs. 420-421). No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
-    "suprimeMovimiento": "destinoDesconocido"
+    "notas": "CICLO DE ROSCADO (no es preselección de cotas): grupo 01, modal (págs. 420-421). Se simula con chaflán de salida con M23 (D-061 y D-063)."
   },
   {
     "codigo": "G94",
@@ -1497,25 +1497,25 @@
       "torno"
     ],
     "parametros": {
-      "obligatorios": [],
+      "obligatorios": [
+        "F",
+        "X",
+        "Z"
+      ],
       "opcionales": [
         "K",
         "U",
-        "W",
-        "X",
-        "Z",
-        "F"
+        "W"
       ]
     },
-    "simulado": false,
+    "simulado": true,
     "referencia": {
       "manual": "HAAS-TORNO",
       "pagina": 421,
       "seccion": "7.1 Ciclo de refrentado"
     },
     "estado": "verificado",
-    "notas": "CICLO DE REFRENTADO (no es avance por minuto): grupo 01 (pág. 421). No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
-    "suprimeMovimiento": "destinoDesconocido"
+    "notas": "CICLO DE REFRENTADO (no es avance por minuto): grupo 01, modal (págs. 421-422). Se simula; K en Z (D-062 y D-061)."
   },
   {
     "codigo": "G95",
@@ -3327,8 +3327,8 @@
   {
     "codigo": "M23",
     "descripcion": "Chaflán de salida de rosca activado (G76 y G92)",
-    "grupoModal": null,
-    "modal": false,
+    "grupoModal": "chaflanRosca",
+    "modal": true,
     "tipos": [
       "torno"
     ],
@@ -3336,20 +3336,21 @@
       "obligatorios": [],
       "opcionales": []
     },
-    "simulado": false,
+    "porDefecto": true,
+    "simulado": true,
     "referencia": {
       "manual": "HAAS-TORNO",
       "pagina": 472,
       "seccion": "8.1 Chaflán de salida de rosca activado (G76 y G92)"
     },
     "estado": "verificado",
-    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+    "notas": "Pág. 472: M23 ordena el chaflán al final del roscado de G76 o G92 y «es la configuración predeterminada al encender el sistema y al reiniciarlo». Tamaño y ángulo: ajustes 95 y 96 (D-063). No afecta a G32 (pág. 373)."
   },
   {
     "codigo": "M24",
     "descripcion": "Chaflán de salida de rosca desactivado (G76 y G92)",
-    "grupoModal": null,
-    "modal": false,
+    "grupoModal": "chaflanRosca",
+    "modal": true,
     "tipos": [
       "torno"
     ],
@@ -3357,14 +3358,14 @@
       "obligatorios": [],
       "opcionales": []
     },
-    "simulado": false,
+    "simulado": true,
     "referencia": {
       "manual": "HAAS-TORNO",
       "pagina": 472,
       "seccion": "8.1 Chaflán de salida de rosca desactivado (G76 y G92)"
     },
     "estado": "verificado",
-    "notas": "No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+    "notas": "Pág. 472: M24 desactiva el chaflán al final de G76 y G92; permanece hasta que M23 lo vuelve a activar. No afecta a G32 (pág. 373)."
   },
   {
     "codigo": "M30",

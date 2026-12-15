@@ -5,6 +5,7 @@ import { resumenDeDuda } from '../dudas';
 import { esFagor, paginaDe } from '../paginas';
 import { contrasteDeCodigo } from '../contraste';
 import { texto } from '../textos';
+import { obligatoriosQueFaltan } from '../../nucleo/ciclos-tipos';
 
 const quitarPunto = (s: string): string => s.replace(/\.+\s*$/, '');
 
@@ -40,7 +41,8 @@ export const E050: Regla = {
       const ciclo = b ? codigosDelBloque(b, ctx.dialecto).ciclo : undefined;
       if (!b || !ciclo) return null;
       const escritas = new Set(b.palabras.map((p) => p.letra));
-      const faltan = ciclo.parametros.filter((p) => p.obligatorio && !escritas.has(p.letra));
+      // U y W (torno Haas) valen por X y Z: los ciclos G90, G92 y G94 los aceptan como alternativas (págs. 418-422).
+      const faltan = obligatoriosQueFaltan(ciclo, escritas, ctx.dialecto.interprete.cotasIncrementales?.letras);
       if (faltan.length === 0) return null;
       if (primeroDeDosBloques(ctx, b, ciclo.codigo, escritas)) {
         return {

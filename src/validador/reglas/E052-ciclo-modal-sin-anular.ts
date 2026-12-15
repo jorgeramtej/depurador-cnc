@@ -34,7 +34,8 @@ export const E052: Regla = {
       // es el uso normal de un ciclo modal (8055M, pág. 145: «G91 X10 N3»), no un movimiento de mecanizado normal.
       if (paso.segmentos.some((s) => s.deCiclo === activo.codigo) && !codigos.some((c) => c.def?.grupoModal === 'movimiento')) continue;
       const def = ctx.dialecto.codigos.get(activo.codigo);
-      if (!def?.modal) continue;
+      // G90, G92 y G94 (torno Haas) son del grupo 01: los anula cualquier otro código del grupo, no hace falta G80.
+      if (!def?.modal || def.grupoModal !== 'ciclo') continue;
       avisado = activo.codigo;
       const propuesto = `G80\n${b.texto.trim()}`;
       ds.push({

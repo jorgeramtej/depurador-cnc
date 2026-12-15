@@ -1,4 +1,4 @@
-import type { DefCiclo } from '../dialectos/esquema';
+import type { DefCiclo, DefParametroCiclo } from '../dialectos/esquema';
 import type { Programa } from './ast';
 import type { EstadoModal, Posicion } from './estado-modal';
 import type { Incidencia, Segmento } from './trayectoria';
@@ -52,6 +52,20 @@ export type ExpansorCiclo = (
   def: DefCiclo,
   opciones?: OpcionesExpansor,
 ) => ExpansionCiclo;
+
+/**
+ * Parámetros obligatorios de un ciclo que faltan entre las letras `presentes`. Con letras incrementales de cota
+ * (`cotasIncrementales` del dialecto; torno Haas: U es X y W es Z, pág. 219) una cota obligatoria se da por escrita si
+ * está su letra incremental: los listados de G90, G92 y G94 piden «X» y «U» como alternativas (págs. 418-422).
+ */
+export function obligatoriosQueFaltan(
+  ciclo: DefCiclo, presentes: ReadonlySet<string>, incrementales?: Readonly<Record<string, 'x' | 'y' | 'z'>>,
+): DefParametroCiclo[] {
+  return ciclo.parametros.filter((x) => {
+    if (!x.obligatorio || presentes.has(x.letra)) return false;
+    return !Object.entries(incrementales ?? {}).some(([letra, eje]) => eje === x.letra.toLowerCase() && presentes.has(letra));
+  });
+}
 
 /** Opciones del intérprete que recibe un expansor. */
 export interface OpcionesExpansor {

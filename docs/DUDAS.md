@@ -377,9 +377,9 @@ Las pruebas completas, con programas ya escritos y normas de seguridad, están e
 - Resultado: (pendiente)
 
 ## D-047 · Haas torno · signos y sentidos que solo están en las figuras
-- Dónde: manual HAAS-TORNO, págs. 363-364 (G02/G03, figuras F7.8 y F7.9), 392 (relaciones de direcciones de G71, F7.22), 396 (G72) y 419 (G90, relaciones de direcciones)
-- Qué no está claro: (1) el signo de U, W, I y K en cada cuadrante del plano ZX de G71, G72 y G90 solo se ve en las figuras; el texto dice «cualquiera de los cuatro cuadrantes» y que el signo depende de la dirección de la trayectoria. (2) Desde qué lado se ve el giro horario de G02 (la figura F7.8 distingue tornos de torreta y de mesa y no sobrevive en el texto extraído).
-- Qué hace la herramienta mientras tanto: no valida el signo de U, W, I, K. Para G02 y G03 supone el mismo giro que el 8055T (G02 horario con X hacia arriba y Z hacia la derecha) y lo da por pendiente de validar en la máquina.
+- Dónde: manual HAAS-TORNO, págs. 363-364 (G02/G03, figuras F7.8 y F7.9), 392 (relaciones de direcciones de G71, F7.22), 396 (G72), 399-406 (G74, G75 y G76), 419 (G90, relaciones de direcciones), 420 (G92) y 422 (G94)
+- Qué no está claro: (1) el signo de U, W, I y K en cada cuadrante del plano ZX de G71, G72, G74, G75, G76, G90, G92 y G94 solo se ve en las figuras; el texto dice «cualquiera de los cuatro cuadrantes» y que el signo depende de la dirección de la trayectoria. (2) Desde qué lado se ve el giro horario de G02 (la figura F7.8 distingue tornos de torreta y de mesa y no sobrevive en el texto extraído).
+- Qué hace la herramienta mientras tanto: no valida el signo de U, W, I, K (en los ciclos nuevos U y W se suman a la posición actual y I y K se toman con el signo programado). Para G02 y G03 supone el mismo giro que el 8055T (G02 horario con X hacia arriba y Z hacia la derecha) y lo da por pendiente de validar en la máquina.
 - Cómo comprobarlo en la máquina: ejecutar un G02 y un G03 con R pequeño en el simulador gráfico del torno y anotar el sentido; ejecutar G71 con U, W, I, K de distinto signo y anotar el cuadrante que desbasta.
 - Resultado: (pendiente)
 
@@ -438,9 +438,9 @@ Las pruebas completas, con programas ya escritos y normas de seguridad, están e
 - Resultado: (pendiente de confirmar)
 
 ## D-056 · Haas fresa · ajustes 22 y 52, vuelta al picoteo y R y Z con G91
-- Dónde: manual HAAS-FRESA, págs. 404 y 413 (G73 y G83), 416 (G84), 461-463 (ciclos fijos y G91), 509 (ajuste 22) y 515 (ajuste 52)
-- Qué no está claro: (1) el manual no da el valor de los ajustes 22 y 52; la pág. 413 dice que el ajuste 52 es la distancia por encima de R a la que sube G83 y la pág. 509 que el ajuste 22 es lo que retrocede G73 para romper la viruta; (2) la figura de G83 (F7.28) marca también el ajuste 22, pero el texto no dice cómo vuelve la broca a la profundidad anterior tras subir; (3) con G91 el texto no dice desde dónde se miden R y Z; (4) G84 lista Q (picoteo) sin describir el ciclo con picoteo.
-- Qué hace la herramienta mientras tanto: los ajustes valen 0 salvo que se den en la configuración (`ajuste22`, `ajuste52`, en las unidades del programa); G83 sube en rápido a R más el ajuste 52 y baja en rápido a la profundidad anterior más el ajuste 22; G73 sube el ajuste 22 en rápido y sigue en avance; con G91 se toma R desde el plano inicial y Z desde R; G84 con Q se dibuja sin picoteo. Los tramos afectados llevan la marca de la duda.
+- Dónde: manual HAAS-FRESA, págs. 404 y 413 (G73 y G83), 416 (G84), 461-463 (ciclos fijos y G91), 509 (ajuste 22) y 515 (ajuste 52); manual HAAS-TORNO, págs. 399-404 (G74 y G75), 412 (G83), 507 (ajuste 22) y 510 (ajuste 52)
+- Qué no está claro: (1) el manual no da el valor de los ajustes 22 y 52; la pág. 413 dice que el ajuste 52 es la distancia por encima de R a la que sube G83 y la pág. 509 que el ajuste 22 es lo que retrocede G73 para romper la viruta; (2) la figura de G83 (F7.28) marca también el ajuste 22, pero el texto no dice cómo vuelve la broca a la profundidad anterior tras subir; (3) con G91 el texto no dice desde dónde se miden R y Z; (4) G84 lista Q (picoteo) sin describir el ciclo con picoteo. (5) En el torno el ajuste 22 se describe para G73, pero las figuras y notas de G74, G75 y G83 lo marcan como retroceso del picoteo, y el ajuste 52 es el de G83; tampoco se da su valor.
+- Qué hace la herramienta mientras tanto: los ajustes valen 0 salvo que se den en la configuración (`ajuste22`, `ajuste52`, en las unidades del programa); G83 sube en rápido a R más el ajuste 52 y baja en rápido a la profundidad anterior más el ajuste 22; G73 sube el ajuste 22 en rápido y sigue en avance; con G91 se toma R desde el plano inicial y Z desde R; G84 con Q se dibuja sin picoteo. En el torno, G74, G75 y G83 leen los mismos `ajuste22` y `ajuste52` (retroceso de cada picoteo y subida sobre R). Los tramos afectados llevan la marca de la duda.
 - Cómo comprobarlo en la máquina: ejecutar `G83 Z-1. Q0.25 R0.1 F15.` y `G73` con distintos valores de los ajustes 22 y 52 en el simulador gráfico; programar `G91 G81 Z-0.7 R0.1 F10.` desde Z0.5 y mirar a qué cotas baja; ejecutar `G84` con Q.
 - Resultado: (pendiente)
 
@@ -463,4 +463,53 @@ Las pruebas completas, con programas ya escritos y normas de seguridad, están e
 - Qué no está claro: «#0 tiene el valor de indefinido o 0.0 dependiendo de su contexto»: no se dice qué valor se lee de una variable de usuario a la que nunca se asignó nada, ni en qué contexto vale 0.0 y en cuál es indefinido.
 - Qué hace la herramienta mientras tanto: la ejecución se detiene en el bloque que lee la variable (incidencia variableDesconocida, E111) con el texto «Comportamiento pendiente de validar en la máquina.». En Fagor no cambia. Las comparaciones con #0 siguen como en D-044.
 - Cómo comprobarlo en la máquina: ejecutar `#801=#5+1` con #5 sin asignar (nunca un movimiento con #5: podría ir a X0) y anotar la alarma o el valor usado.
+- Resultado: (pendiente)
+
+## D-060 · Haas torno · G81, G82 y G83: plano de vuelta, G98 y G99, R omitida y picoteo
+- Dónde: manual HAAS-TORNO, págs. 409-413 (G81, G82 y G83), 424 (G98 y G99) y 463 (ciclos predefinidos)
+- Qué no está claro: (1) a qué plano vuelve el ciclo al terminar: en la fresa G98 y G99 eligen entre el plano inicial y R, pero en el torno son avance por minuto y por vuelta; (2) el ejemplo O60821 de G82 (pág. 410) no lleva R aunque el listado la da como obligatoria; (3) G83 sin Q ni I: no se dice qué profundidad de picoteo usa.
+- Qué hace la herramienta mientras tanto: vuelve siempre a la Z inicial (la de la figura de cada ciclo); sin R toma la Z inicial como plano R y avisa; G83 sin Q ni I no se dibuja y lo avisa. Los tramos afectados llevan la marca de la duda.
+- Cómo comprobarlo en la máquina: en el simulador gráfico, sin pieza, ejecutar `G81 Z-0.5 R0.1 F0.005`, `G82 Z-0.5 P1. F0.005` (sin R) y `G83 Z-0.5 F0.005`, con G98 y con G99, y mirar a qué Z vuelve la herramienta o qué alarma aparece.
+- Resultado: (pendiente)
+
+## D-061 · Haas torno · G90, G92 y G94: qué recuerdan entre bloques y cómo se anulan
+- Dónde: manual HAAS-TORNO, págs. 408 (G80), 418-422 (G90, G92 y G94) y 463 (ciclos predefinidos)
+- Qué no está claro: (1) los tres son del grupo 01 y se repiten al dar solo la X («múltiples pasadas»), pero no se dice si el ciclo guarda F, I o K de un bloque al siguiente, ni desde qué punto vuelve a empezar; (2) la pág. 408 dice que G80 cancela los ciclos, pero no menciona los del grupo 01.
+- Qué hace la herramienta mientras tanto: el ciclo sigue activo hasta otro código del grupo 01 o G80; cada bloque con X, Z, U o W lo repite desde la misma posición inicial, conservando F, I y K del último bloque que los dio (los nuevos los sustituyen). Un bloque que mezcla G90, G92 o G94 con otro código del grupo 01 u otro ciclo no se simula y lo avisa.
+- Cómo comprobarlo en la máquina: en el simulador gráfico, sin pieza, ejecutar `G90 X1.0 Z-1. F0.01` seguido de `X0.9`, y después `G80` y `X0.8`, y ver si el segundo bloque repite el ciclo y si G80 lo anula.
+- Resultado: (pendiente)
+
+## D-062 · Haas torno · G94: K en Z o en X
+- Dónde: manual HAAS-TORNO, págs. 421-422 (G94, figuras F7.50 y F7.51)
+- Qué no está claro: el texto dice que K se suma «al valor de X en el objetivo», pero el listado de parámetros y la figura lo describen como la conicidad en Z.
+- Qué hace la herramienta mientras tanto: toma K en Z (aproximación de entrada del ciclo desplazada K en Z) y marca los tramos con la duda.
+- Cómo comprobarlo en la máquina: ejecutar `G94 X0.5 Z-0.2 K0.1 F0.01` en el simulador gráfico y mirar si el corte es inclinado en Z o en X.
+- Resultado: (pendiente)
+
+## D-063 · Haas torno · chaflán de salida de rosca en G76 y G92, vuelta y paso con G98
+- Dónde: manual HAAS-TORNO, págs. 406 (G76), 420-421 (G92), 472 (M23 y M24) y 518 (ajustes 95 y 96)
+- Qué no está claro: (1) el chaflán de salida solo se describe como «tamaño del ajuste 95 por el paso, a un ángulo del ajuste 96»: no se dice si el tamaño se mide en Z o a lo largo del chaflán, ni dónde acaba la pasada; (2) cómo sale el ciclo tras la rosca (rápido en X y luego en Z, lo dice la figura sin detalle); (3) qué paso lleva la rosca con G98, donde F es avance por minuto.
+- Qué hace la herramienta mientras tanto: con M23 (valor al encender) la rosca va recta hasta el ajuste 95 por el paso antes del objetivo y sigue en diagonal con el ajuste 96 (por defecto 1,0 y 45°; `ajuste95` y `ajuste96` en la configuración); con M24 no hay chaflán; después hace rápido en X y en Z hasta el punto de partida. Con G98 no se marca el paso. Los tramos llevan la marca de la duda.
+- Cómo comprobarlo en la máquina: en el simulador gráfico, sin pieza, ejecutar `G92 X0.9 Z-1. F0.0833` con M23 y con M24 y mirar el final de la rosca.
+- Resultado: (pendiente)
+
+## D-064 · Haas torno · pasadas de G76: P omitida, recorrido de P2 y P4, flanco de A y ajuste 86
+- Dónde: manual HAAS-TORNO, págs. 405-408 (G76, figuras F7.36 a F7.38) y 519 (ajuste 99), 534 (ajuste 289)
+- Qué no está claro: (1) qué hace G76 si no se programa P; (2) cómo se mueve la herramienta en P2 y P4 (doble filo); (3) hacia qué lado se desplaza cada pasada con A (solo la figura); (4) el texto habla del «ajuste 86» para el margen de acabado, pero la lista de ajustes solo tiene el 289 («tolerancia de acabado de rosca»); (5) el ajuste 99 (incremento mínimo, 0,0010 pulgadas por defecto) aparece sin explicar cómo interviene en la pasada.
+- Qué hace la herramienta mientras tanto: P omitida se toma como P1; P2 y P4 se dibujan con pasadas radiales; con A cada pasada se retrasa h·tan(A/2) en Z; el margen de acabado se lee de `ajuste86` (0 por defecto); el incremento entre pasadas nunca baja del ajuste 99. Los tramos llevan la marca de la duda.
+- Cómo comprobarlo en la máquina: en el simulador gráfico, sin pieza, ejecutar el ejemplo O60761 (pág. 408) con P1 a P4, con y sin A60, y con el ajuste 289 distinto de cero.
+- Resultado: (pendiente)
+
+## D-065 · Haas torno · G74 y G75: dirección de D, vuelta al terminar y retroceso del picoteo
+- Dónde: manual HAAS-TORNO, págs. 399-404 (G74 y G75, figuras F7.29 a F7.33)
+- Qué no está claro: (1) hacia qué lado se separa D con un solo ciclo, sin avance entre ciclos; (2) dónde acaba el ciclo (las figuras marcan la posición inicial S pero el texto no lo dice); (3) cuánto retrocede cada picoteo si el ajuste 22 vale 0.
+- Qué hace la herramienta mientras tanto: D se separa en sentido contrario al avance entre ciclos (con un solo ciclo, hacia +X en G74 y +Z en G75); al terminar vuelve a la posición inicial S en rápido; el retroceso es el ajuste 22 (`ajuste22`, 0 por defecto), sin pasar del plano inicial. Los tramos llevan la marca de la duda.
+- Cómo comprobarlo en la máquina: ejecutar O60741, O60742, O60751 y O60752 en el simulador gráfico, sin pieza, con y sin D, y mirar dónde acaba la herramienta.
+- Resultado: (pendiente)
+
+## D-066 · Haas torno · asteriscos y parámetros obligatorios de G74, G75, G76, G81 y G82 que los ejemplos no cumplen
+- Dónde: manual HAAS-TORNO, págs. 399-413 (listados y ejemplos de G74, G75, G76, G81, G82 y G83)
+- Qué no está claro: los asteriscos de «opcional» no coinciden entre el texto y el listado, y varios ejemplos omiten parámetros que el listado da como obligatorios (X en O60741, Z en O60751, R en el ejemplo de G82).
+- Qué hace la herramienta mientras tanto: marca como obligatorios los que no llevan asterisco en el texto, salvo los que los ejemplos del manual omiten, que son opcionales; G76 sin X, Z, U o W no se dibuja y lo avisa.
+- Cómo comprobarlo en la máquina: ejecutar cada ciclo omitiendo uno de esos parámetros en el simulador gráfico, sin pieza, y anotar si el control da alarma.
 - Resultado: (pendiente)

@@ -4,6 +4,7 @@ import type { ExpansionCiclo, ExpansorCiclo, OpcionesExpansor } from '../../nucl
 import type { EstadoModal, Posicion } from '../../nucleo/estado-modal';
 import type { Incidencia, Segmento, TipoIncidencia } from '../../nucleo/trayectoria';
 import { CONVENCION_ARCO_HAAS_TORNO } from './arcos';
+import { expansoresFijos } from './ciclos-fijos';
 
 /*
  * Ciclos G70, G71 y G72 del torno Haas (manual HAAS-TORNO, págs. 389-396).
@@ -408,8 +409,9 @@ function expandirG70(e: EstadoModal, p: Record<string, number>, programa: Progra
 
 // ---------------------------------------------------------------- tabla
 
-/** Expansores de los ciclos del torno Haas. */
+/** Expansores de los ciclos del torno Haas: G70, G71 y G72 (perfil, aquí) y los demás ciclos (`ciclos-fijos.ts`). */
 export const expansores: Record<string, ExpansorCiclo> = {
+  ...expansoresFijos,
   G70: (e, p, prog, _def, o) => expandirG70(e, p, prog, o),
   G71: (e, p, prog, _def, o) => expandirDesbaste('G71', e, p, prog, o),
   G72: (e, p, prog, _def, o) => expandirDesbaste('G72', e, p, prog, o),

@@ -60,9 +60,10 @@ describe('dialecto haas-torno: G71, G72 y G70', () => {
     expect(codigo('G72').referencia.pagina).toBe(393);
   });
 
-  it('G73, G74, G75, G76, G90, G92, G94 y G186 se reconocen sin simular', () => {
-    // Págs. 397-418 y 440: ciclos del torno que solo se reconocen (alcance acordado con el profesor).
-    for (const c of ['G73', 'G74', 'G75', 'G76', 'G90', 'G92', 'G94', 'G95', 'G184', 'G186']) {
+  it('G73, G95, G184 y G186 se reconocen sin simular', () => {
+    // Págs. 397, 422 y 440: ciclos del torno que solo se reconocen (alcance acordado con el profesor).
+    // G74, G75, G76, G90, G92 y G94 se simulan desde la fase 6 (tarea 6.3, tests/dialectos/haas-torno-ciclos-fijos.test.ts).
+    for (const c of ['G73', 'G95', 'G184', 'G186']) {
       expect(codigo(c).simulado, c).toBe(false);
       expect(cargar().ciclos.has(c), c).toBe(false);
       expect(codigo(c).notas, c).toContain('No simulado');
@@ -99,8 +100,8 @@ describe('dialecto haas-torno: G98, G99, G96 y G90', () => {
     const g90 = codigo('G90');
     expect(g90.descripcion).toContain('torneado');
     expect(g90.grupoModal).toBe('movimiento');
-    expect(g90.simulado).toBe(false);
-    expect(g90.parametros.opcionales).toEqual(expect.arrayContaining(['X', 'Z', 'U', 'W', 'I', 'F']));
+    expect(g90.simulado).toBe(true); // fase 6 (tarea 6.3)
+    expect([...g90.parametros.obligatorios, ...g90.parametros.opcionales]).toEqual(expect.arrayContaining(['X', 'Z', 'U', 'W', 'I', 'F']));
     expect(codigo('G94').descripcion).toContain('refrentado');
     expect(codigo('G92').descripcion).toContain('roscado');
     expect(cargar().codigos.has('G91')).toBe(false);

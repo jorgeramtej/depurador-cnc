@@ -317,5 +317,888 @@
       "pagina": 396,
       "seccion": "7.1.32 G72: el movimiento final en ambos tipos es el retorno a la posición inicial S"
     }
+  },
+  {
+    "codigo": "G74",
+    "nombre": "Ciclo de ranurado de la cara final",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "D",
+        "significado": "Espacio libre de la herramienta al regresar al plano inicial, radio positivo; solo si no hay pared fuera de la ranura (pág. 400). Opcional (con asterisco, pág. 399).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance (pág. 399). Sin asterisco en el listado: obligatoria.",
+        "obligatorio": true
+      },
+      {
+        "letra": "I",
+        "significado": "Tamaño del incremento en X entre ciclos de picoteo, diámetro positivo (pág. 399). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Tamaño del incremento en Z entre picoteos en un ciclo (pág. 399); sin K no hay picoteo. Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "U",
+        "significado": "Distancia incremental en X desde la posición actual hasta el ciclo de picoteo más lejano, en diámetro; alternativa a X (pág. 399). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "W",
+        "significado": "Distancia incremental en Z hasta la profundidad total de picoteo; alternativa a Z (pág. 399).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "X",
+        "significado": "Posición absoluta en X del ciclo de picoteo más lejano, en diámetro (pág. 399). El listado no la marca como opcional, pero el ejemplo O60741 la omite (un solo ciclo, pág. 401): D-066.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Profundidad total de picoteo, posición absoluta en Z (pág. 399).",
+        "obligatorio": true,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "planoG18",
+        "descripcion": "Se simula con el plano G18 (ZX), el del torno; el manual describe el ciclo sobre la cara final (págs. 399-400)."
+      },
+      {
+        "id": "noModal",
+        "descripcion": "G74 es del grupo 00: no es modal (págs. 399 y 463)."
+      },
+      {
+        "id": "picoteo",
+        "descripcion": "Con K, el picoteo se hace en cada intervalo K con un movimiento rápido de retroceso del ajuste 22 (pág. 400). Sin K no hay picoteo."
+      },
+      {
+        "id": "desplazamiento",
+        "descripcion": "Con X o U, y X distinta de la posición actual, hay al menos dos ciclos de picoteo: uno en la posición actual y otro en X. I es la distancia entre ciclos y el último intervalo es menor si no divide la distancia (pág. 400)."
+      },
+      {
+        "id": "despejeD",
+        "descripcion": "D separa la herramienta en X antes de volver en Z al plano inicial S; el manual advierte de que solo debe usarse si no hay pared fuera de la ranura (pág. 400, D-065)."
+      },
+      {
+        "id": "positivos",
+        "descripcion": "D, I y K son positivos (págs. 399-400); con un valor menor o igual que cero el ciclo no se dibuja."
+      },
+      {
+        "id": "ejemplos",
+        "descripcion": "Ejemplos O60741 (pág. 400: G74 Z-0.5 K0.1 F0.01) y O60742 (págs. 401-402: G74 X1.75 Z-0.5 I0.2 K0.1 F0.01)."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 399,
+      "seccion": "7.1.34 Ciclo de ranurado de la cara final G74 (Grupo 00)"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-TORNO",
+      "pagina": 400,
+      "seccion": "7.1.34 G74: la figura F7.29 marca la posición inicial S; el manual no dice con palabras dónde acaba el ciclo (D-065)"
+    }
+  },
+  {
+    "codigo": "G75",
+    "nombre": "Ciclo de ranurado exterior e interior (OD/ID)",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "D",
+        "significado": "Espacio libre de la herramienta al regresar al plano inicial, positivo (pág. 402). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance (pág. 402). Opcional.",
+        "obligatorio": false
+      },
+      {
+        "letra": "I",
+        "significado": "Tamaño del incremento en X entre picoteos de un ciclo, medida del radio (pág. 402). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Tamaño del incremento en Z entre ciclos de picoteo (pág. 402). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "U",
+        "significado": "Distancia incremental en X a la profundidad total de picoteo, en diámetro; alternativa a X (pág. 402). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "W",
+        "significado": "Distancia incremental en Z hasta el ciclo de picoteo más lejano; alternativa a Z (pág. 402).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "X",
+        "significado": "Profundidad total de picoteo, posición absoluta en X, en diámetro (pág. 402).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Posición absoluta en Z del ciclo de picoteo más lejano (pág. 402). El listado no la marca como opcional, pero el ejemplo O60751 la omite (un solo ciclo, pág. 403): D-066.",
+        "obligatorio": false,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "planoG18",
+        "descripcion": "Se simula con el plano G18 (ZX), el del torno (págs. 402-403)."
+      },
+      {
+        "id": "noModal",
+        "descripcion": "G75 es del grupo 00: no es modal (págs. 402 y 463)."
+      },
+      {
+        "id": "desplazamiento",
+        "descripcion": "Con Z o W, y Z distinta de la posición actual, hay al menos dos ciclos: uno en la posición actual y otro en Z. K es la distancia entre ciclos y el último intervalo es menor si no divide la distancia (pág. 402)."
+      },
+      {
+        "id": "picoteo",
+        "descripcion": "I es el incremento del picoteo en X; el retroceso de viruta es el ajuste 22 (págs. 402-403, figuras F7.32 y F7.33). Sin I no hay picoteo."
+      },
+      {
+        "id": "despejeD",
+        "descripcion": "D separa la herramienta en Z antes de volver al plano inicial (pág. 402, D-065)."
+      },
+      {
+        "id": "positivos",
+        "descripcion": "D, I y K son positivos (pág. 402); con un valor menor o igual que cero el ciclo no se dibuja."
+      },
+      {
+        "id": "ejemplos",
+        "descripcion": "Ejemplos O60751 (pág. 403: G75 X3.25 I0.1 F0.01) y O60752 (pág. 404: G75 X3.25 Z-1.75 I0.1 K0.2 F0.01)."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 402,
+      "seccion": "7.1.35 Ciclo de ranurado OD/ID G75 (Grupo 00)"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-TORNO",
+      "pagina": 402,
+      "seccion": "7.1.35 G75: la figura F7.32 marca la posición inicial S; el manual no dice con palabras dónde acaba el ciclo (D-065)"
+    }
+  },
+  {
+    "codigo": "G76",
+    "nombre": "Ciclo de roscado de pasadas múltiples",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "A",
+        "significado": "Ángulo de la punta de la herramienta, de 0 a 120 grados, sin punto decimal; sin A se supone 0 (págs. 405 y 406). Opcional.",
+        "obligatorio": false,
+        "unidad": "grados"
+      },
+      {
+        "letra": "D",
+        "significado": "Profundidad de corte de la primera pasada (pág. 405).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance, que es el paso de la rosca; conviene G99 (págs. 405 y 406).",
+        "obligatorio": true
+      },
+      {
+        "letra": "I",
+        "significado": "Conicidad de la rosca, medida del radio: diferencia radial entre el inicio y el final; una rosca cónica exterior convencional tiene I negativo (pág. 406). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Altura de la rosca, de la cresta a la raíz, medida del radio (págs. 405 y 406).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "P",
+        "significado": "Opción de corte: 1 un filo con cantidad de corte constante, 2 doble filo con cantidad constante, 3 un filo con profundidad constante, 4 doble filo con profundidad constante (pág. 407). Opcional; omitida se toma P1 (D-064).",
+        "obligatorio": false
+      },
+      {
+        "letra": "Q",
+        "significado": "Ángulo de inicio de la rosca, sin punto decimal (pág. 405). Opcional; no se simula.",
+        "obligatorio": false
+      },
+      {
+        "letra": "U",
+        "significado": "Distancia incremental en X desde el inicio hasta el diámetro máximo de la profundidad de la rosca; alternativa a X (pág. 405). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "W",
+        "significado": "Distancia incremental en Z desde el inicio hasta la longitud máxima de la rosca; alternativa a Z (pág. 405). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "X",
+        "significado": "Posición absoluta en X del diámetro máximo de la profundidad de la rosca, el fondo (pág. 405). El listado la marca como opcional; sin ella (ni U) el ciclo no se dibuja (D-066).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Posición absoluta en Z de la longitud máxima de la rosca (pág. 405). El listado la marca como opcional; sin ella (ni W) el ciclo no se dibuja (D-066).",
+        "obligatorio": false,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "planoG18",
+        "descripcion": "Se simula con el plano G18 (ZX), el del torno (págs. 405-406)."
+      },
+      {
+        "id": "noModal",
+        "descripcion": "G76 es del grupo 00: no es modal (págs. 405 y 463)."
+      },
+      {
+        "id": "altura",
+        "descripcion": "La profundidad de rosca calculada es K menos el margen de acabado de rosca (ajuste 86 en el texto, 289 en la lista de ajustes: D-064); la última pasada se controla con él (pág. 406)."
+      },
+      {
+        "id": "pasadas",
+        "descripcion": "La pasada N se hace a la profundidad D·√N con P1 y P2, o con profundidad constante D con P3 y P4; el incremento mínimo es el ajuste 99, 0,0010 pulgadas por defecto (págs. 407 y 519)."
+      },
+      {
+        "id": "conicidad",
+        "descripcion": "I se mide desde la posición objetivo (X, Z) hasta el inicio: es la diferencia radial entre el inicio y el final de la rosca, no un ángulo (pág. 406)."
+      },
+      {
+        "id": "flanco",
+        "descripcion": "Con A, la punta de la herramienta entra por el flanco (figura F7.37); el sentido del desplazamiento solo está en la figura (D-064)."
+      },
+      {
+        "id": "chaflan",
+        "descripcion": "Con M23 (activo al encender, pág. 472) la rosca acaba con un chaflán de tamaño ajuste 95 por el paso y ángulo ajuste 96 (1,000 y 45° por defecto, págs. 406 y 518); M24 lo desactiva (D-063)."
+      },
+      {
+        "id": "avance",
+        "descripcion": "Conviene programar G99 antes del ciclo: F es entonces el paso de la rosca (pág. 406)."
+      },
+      {
+        "id": "ejemplo",
+        "descripcion": "Ejemplo O60761 (pág. 408): G76 X0.913 Z-0.85 K0.042 D0.0115 F0.0714."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 405,
+      "seccion": "7.1.36 Ciclo de enhebrado G76, pasadas múltiples (grupo 00)"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-TORNO",
+      "pagina": 406,
+      "seccion": "7.1.36 G76: la figura F7.36 acaba con el rápido en X a la X de partida y el rápido en Z a la posición inicial (D-063)"
+    }
+  },
+  {
+    "codigo": "G81",
+    "nombre": "Ciclo fijo de taladrado",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "C",
+        "significado": "Movimiento absoluto del eje C (opcional): herramienta motorizada, no se simula (pág. 409).",
+        "obligatorio": false
+      },
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance (pág. 409).",
+        "obligatorio": true
+      },
+      {
+        "letra": "L",
+        "significado": "Número de repeticiones (pág. 409). Opcional.",
+        "obligatorio": false,
+        "unidad": "veces"
+      },
+      {
+        "letra": "R",
+        "significado": "Posición del plano R (pág. 409). Obligatoria en el listado; el ejemplo O60821 de G82 (pág. 410) no la lleva (D-060).",
+        "obligatorio": true,
+        "unidad": "mm",
+        "idDuda": "D-060"
+      },
+      {
+        "letra": "X",
+        "significado": "Movimiento del eje X, en rápido (pág. 409). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Movimiento absoluto del eje Y: herramienta motorizada, no se simula (pág. 409). Opcional.",
+        "obligatorio": false
+      },
+      {
+        "letra": "Z",
+        "significado": "Posición del fondo del agujero (pág. 409).",
+        "obligatorio": true,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "planoG18",
+        "descripcion": "Se simula con el plano G18 (ZX); el agujero es axial, según Z (págs. 409-410)."
+      },
+      {
+        "id": "modal",
+        "descripcion": "Es modal (grupo 09): cada movimiento del eje X posterior repite el ciclo hasta G80, G00 o G01 (págs. 409, 410 y 463)."
+      },
+      {
+        "id": "recorrido",
+        "descripcion": "Desde la posición inicial: rápido a R, avance hasta Z y rápido de vuelta al plano inicial (figura F7.39). G98 y G99 son avances en el torno y no eligen el plano de retirada (págs. 424 y 463; D-060)."
+      },
+      {
+        "id": "repeticiones",
+        "descripcion": "L repite el ciclo con un movimiento incremental (U o W) entre repeticiones; no se guarda para el ciclo siguiente (pág. 463)."
+      },
+      {
+        "id": "motorizada",
+        "descripcion": "Con C o Y es un ciclo de herramienta motorizada: no se simula (págs. 409 y 464)."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 409,
+      "seccion": "7.1.38 Ciclo de perforación preprogramado G81 (Grupo 09)"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-TORNO",
+      "pagina": 409,
+      "seccion": "7.1.38 G81: la figura F7.39 marca el plano inicial como último punto del ciclo"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "HAAS-TORNO",
+      "pagina": 463,
+      "seccion": "7.4 Uso de ciclos predefinidos: los ciclos modales permanecen activos tras definirse y se ejecutan en cada posición del eje X"
+    }
+  },
+  {
+    "codigo": "G82",
+    "nombre": "Ciclo fijo de taladrado con temporización",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "C",
+        "significado": "Movimiento absoluto del eje C (opcional): herramienta motorizada, no se simula (pág. 409).",
+        "obligatorio": false
+      },
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance (pág. 409).",
+        "obligatorio": true
+      },
+      {
+        "letra": "L",
+        "significado": "Número de repeticiones (pág. 409). Opcional.",
+        "obligatorio": false,
+        "unidad": "veces"
+      },
+      {
+        "letra": "P",
+        "significado": "Tiempo de permanencia en el fondo del agujero (págs. 409-411); no mueve ningún eje.",
+        "obligatorio": true
+      },
+      {
+        "letra": "R",
+        "significado": "Posición del plano R (pág. 409). Obligatoria en el listado; el ejemplo O60821 (pág. 410) no la lleva (D-060).",
+        "obligatorio": true,
+        "unidad": "mm",
+        "idDuda": "D-060"
+      },
+      {
+        "letra": "X",
+        "significado": "Movimiento del eje X, en rápido (pág. 409). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Movimiento del eje Y: herramienta motorizada, no se simula (pág. 409). Opcional.",
+        "obligatorio": false
+      },
+      {
+        "letra": "Z",
+        "significado": "Posición del fondo del agujero (pág. 409).",
+        "obligatorio": true,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "planoG18",
+        "descripcion": "Se simula con el plano G18 (ZX); el agujero es axial, según Z (págs. 409-410)."
+      },
+      {
+        "id": "modal",
+        "descripcion": "Es modal (grupo 09): «cada movimiento del eje X provocará la ejecución de este ciclo» hasta que se cancela o se selecciona otro (pág. 409)."
+      },
+      {
+        "id": "recorrido",
+        "descripcion": "Desde la posición inicial: rápido a R, avance hasta Z, permanencia P y rápido de vuelta al plano inicial (figura F7.40)."
+      },
+      {
+        "id": "pModal",
+        "descripcion": "Los valores P son modales: un G04 Pnn o un M97 Pnn dentro del ciclo sirven también para el ciclo (pág. 410)."
+      },
+      {
+        "id": "motorizada",
+        "descripcion": "Con C o Y es un ciclo de herramienta motorizada: no se simula (págs. 409-411 y 464)."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 409,
+      "seccion": "7.1.39 G82 Ciclo de perforación puntual preprogramado (Grupo 09)"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-TORNO",
+      "pagina": 410,
+      "seccion": "7.1.39 G82: la figura F7.40 marca el plano inicial como último punto del ciclo"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "HAAS-TORNO",
+      "pagina": 409,
+      "seccion": "7.1.39 G82: «este código G es modal, ya que activa el ciclo predefinido hasta que se cancela o se selecciona otro»"
+    }
+  },
+  {
+    "codigo": "G83",
+    "nombre": "Ciclo fijo de taladrado con retirada para rotura de viruta",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "C",
+        "significado": "Movimiento absoluto del eje C (opcional): herramienta motorizada, no se simula (pág. 411).",
+        "obligatorio": false
+      },
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance (pág. 411).",
+        "obligatorio": true
+      },
+      {
+        "letra": "I",
+        "significado": "Tamaño de la primera profundidad de corte (pág. 411). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "J",
+        "significado": "Cantidad que se reduce la profundidad de corte en cada pasada (pág. 411). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Profundidad mínima de corte (pág. 411). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "L",
+        "significado": "Número de repeticiones (pág. 411). Opcional.",
+        "obligatorio": false,
+        "unidad": "veces"
+      },
+      {
+        "letra": "P",
+        "significado": "Tiempo de permanencia en el fondo del agujero (pág. 411). Opcional.",
+        "obligatorio": false
+      },
+      {
+        "letra": "Q",
+        "significado": "Valor de corte, siempre incremental (pág. 411). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "R",
+        "significado": "Posición del plano R (pág. 411). Opcional; sin ella se parte de la posición inicial.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "X",
+        "significado": "Movimiento del eje X, en rápido (pág. 411). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Movimiento del eje Y: herramienta motorizada, no se simula (pág. 411). Opcional.",
+        "obligatorio": false
+      },
+      {
+        "letra": "Z",
+        "significado": "Posición del fondo del agujero (pág. 411).",
+        "obligatorio": true,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "planoG18",
+        "descripcion": "Se simula con el plano G18 (ZX); el agujero es axial, según Z (págs. 411-413)."
+      },
+      {
+        "id": "modal",
+        "descripcion": "Es modal (grupo 09): cada movimiento del eje X posterior repite el ciclo hasta G80, G00 o G01 (págs. 408 y 463)."
+      },
+      {
+        "id": "iJkOQ",
+        "descripcion": "Con I, J y K, el primer corte es I, cada siguiente se reduce en J y el mínimo es K; no se usa Q al programar con I, J y K (pág. 412)."
+      },
+      {
+        "id": "ajuste52",
+        "descripcion": "En el movimiento de evacuación de viruta, el eje Z sube por encima de R lo que dice el ajuste 52 (págs. 412 y 510); el ajuste 22 es el avance en Z necesario para volver al punto de la retracción (pág. 412 y D-056)."
+      },
+      {
+        "id": "recorrido",
+        "descripcion": "Desde la posición inicial: rápido a R, picoteos en avance, retroceso y vuelta en rápido entre ellos, y rápido de vuelta al plano inicial (figura F7.42, D-060)."
+      },
+      {
+        "id": "motorizada",
+        "descripcion": "Con C o Y es un ciclo de herramienta motorizada: no se simula (págs. 411 y 464)."
+      },
+      {
+        "id": "ejemplo",
+        "descripcion": "Ejemplo O60831 (págs. 412-413): G83 Z-1.5 F0.005 Q0.25 R0.1."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 411,
+      "seccion": "7.1.40 G83 Ciclo de perforación normal por picoteo (Grupo 09)"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-TORNO",
+      "pagina": 412,
+      "seccion": "7.1.40 G83: el ciclo vuelve al plano inicial (figura F7.42; D-060)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "HAAS-TORNO",
+      "pagina": 463,
+      "seccion": "7.4 Uso de ciclos predefinidos: los ciclos modales permanecen activos tras definirse y se ejecutan en cada posición del eje X"
+    }
+  },
+  {
+    "codigo": "G90",
+    "nombre": "Ciclo de torneado exterior e interior (OD/ID)",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance (pág. 418).",
+        "obligatorio": true
+      },
+      {
+        "letra": "I",
+        "significado": "Distancia y dirección opcionales del cono en X, medida del radio; se suma al valor de X en el objetivo (págs. 418-419).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "U",
+        "significado": "Distancia incremental en X hasta el objetivo, en diámetro; alternativa a X (pág. 418).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "W",
+        "significado": "Distancia incremental en Z hasta el objetivo; alternativa a Z (pág. 418).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "X",
+        "significado": "Posición absoluta del objetivo en X (pág. 418).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Posición absoluta del objetivo en Z (pág. 418).",
+        "obligatorio": true,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "noEsAbsoluto",
+        "descripcion": "En el torno Haas G90 no es el modo de cotas absolutas: es el ciclo de torneado del grupo 01 (págs. 418-419). Las cotas absolutas son X y Z, y las incrementales U y W (pág. 219)."
+      },
+      {
+        "id": "modal",
+        "descripcion": "Es del grupo 01: sigue activo hasta otro código del grupo. «Es posible realizar múltiples pasadas especificando la X»: cada bloque siguiente con X o Z repite el ciclo (pág. 419; D-061)."
+      },
+      {
+        "id": "recorrido",
+        "descripcion": "Desde S: rápido en X hasta X más I, avance hasta el objetivo (recto, o cónico con I), avance en X hasta la X de S y rápido en Z hasta S (figuras F7.47 y F7.48)."
+      },
+      {
+        "id": "cuadrantes",
+        "descripcion": "Se puede programar en los cuatro cuadrantes ZX con U, W, X, Z e I; los signos solo están en las figuras (pág. 419; D-047)."
+      },
+      {
+        "id": "planoG18",
+        "descripcion": "Se simula con el plano G18 (ZX), el del torno."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 418,
+      "seccion": "7.1.45 Ciclo de torneado G90 OD/ID (Grupo 01)"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-TORNO",
+      "pagina": 419,
+      "seccion": "7.1.45 G90: la figura F7.48 vuelve a la posición inicial S"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "HAAS-TORNO",
+      "pagina": 419,
+      "seccion": "7.1.45 G90 es del grupo 01 y admite varias pasadas «especificando la X»"
+    }
+  },
+  {
+    "codigo": "G92",
+    "nombre": "Ciclo de roscado",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance, que es el paso de la rosca (pág. 420).",
+        "obligatorio": true
+      },
+      {
+        "letra": "I",
+        "significado": "Distancia y dirección opcionales del cono en X, medida del radio; se suma al valor de X en el objetivo (pág. 420).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Q",
+        "significado": "Ángulo de inicio de la rosca (pág. 420). Opcional; no se simula.",
+        "obligatorio": false
+      },
+      {
+        "letra": "U",
+        "significado": "Distancia incremental en X hasta el objetivo, en diámetro; alternativa a X (pág. 420).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "W",
+        "significado": "Distancia incremental en Z hasta el objetivo; alternativa a Z (pág. 420).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "X",
+        "significado": "Posición absoluta del objetivo en X (pág. 420).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Posición absoluta del objetivo en Z (pág. 420).",
+        "obligatorio": true,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "noEsPreseleccion",
+        "descripcion": "En el torno Haas G92 no preselecciona cotas: es el ciclo de roscado del grupo 01 (págs. 420-421)."
+      },
+      {
+        "id": "modal",
+        "descripcion": "Es del grupo 01: «es posible realizar múltiples pasadas especificando las posiciones X de las pasadas adicionales» (pág. 420; D-061)."
+      },
+      {
+        "id": "chaflan",
+        "descripcion": "Al final de la rosca se hace un chaflán automático antes de alcanzar el objetivo, por defecto de una rosca a 45° (ajustes 95 y 96); M23 lo activa, y es el valor al encender, y M24 lo desactiva (págs. 420, 472 y 518; D-063)."
+      },
+      {
+        "id": "paso",
+        "descripcion": "F es el paso de la rosca (1/hilos por pulgada, figura F7.49); conviene G99 (pág. 406)."
+      },
+      {
+        "id": "incremental",
+        "descripcion": "Con cotas incrementales el signo de U y W depende de la dirección de la trayectoria de la herramienta (pág. 420)."
+      },
+      {
+        "id": "ejemplo",
+        "descripcion": "Ejemplo O60921 (págs. 420-421): G92 X.980 Z-1.0 F0.0833 y las pasadas X.965 a X.899 en bloques siguientes."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 420,
+      "seccion": "7.1.46 Ciclo de enhebrado G92 (Grupo 01)"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-TORNO",
+      "pagina": 420,
+      "seccion": "7.1.46 G92: la figura F7.49 vuelve a la posición inicial; la salida no está descrita en el texto (D-063)"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "HAAS-TORNO",
+      "pagina": 420,
+      "seccion": "7.1.46 G92 es del grupo 01 y admite varias pasadas con nuevas posiciones X"
+    }
+  },
+  {
+    "codigo": "G94",
+    "nombre": "Ciclo de refrentado",
+    "tipos": [
+      "torno"
+    ],
+    "parametros": [
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance (pág. 421).",
+        "obligatorio": true
+      },
+      {
+        "letra": "K",
+        "significado": "Distancia y dirección opcionales del cono en Z (pág. 421). El texto dice que se suma al valor de X (pág. 422): D-062.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "U",
+        "significado": "Distancia incremental en X hasta el objetivo, en diámetro; alternativa a X (pág. 421).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "W",
+        "significado": "Distancia incremental en Z hasta el objetivo; alternativa a Z (pág. 421).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "X",
+        "significado": "Posición absoluta del objetivo en X (pág. 421).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Posición absoluta del objetivo en Z (pág. 421).",
+        "obligatorio": true,
+        "unidad": "mm"
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "noEsAvance",
+        "descripcion": "En el torno Haas G94 no es el avance por minuto: es el ciclo de refrentado del grupo 01 (págs. 421-422). El avance por minuto es G98."
+      },
+      {
+        "id": "modal",
+        "descripcion": "Es del grupo 01: cada bloque siguiente con X o Z repite el ciclo desde la misma posición inicial (págs. 421-422; D-061)."
+      },
+      {
+        "id": "recorrido",
+        "descripcion": "Desde S: rápido en Z hasta Z más K, avance hasta el objetivo (recto, o cónico con K), avance en Z hasta la Z de S y rápido en X hasta S (figuras F7.50 y F7.51)."
+      },
+      {
+        "id": "incremental",
+        "descripcion": "Con cotas incrementales el signo de U y W depende de la dirección de la trayectoria (pág. 422; D-047)."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 421,
+      "seccion": "7.1.47 Ciclo de acabado frontal G94 (Grupo 01)"
+    },
+    "estado": "verificado",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-TORNO",
+      "pagina": 422,
+      "seccion": "7.1.47 G94: la figura F7.50 vuelve a la posición inicial S"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "HAAS-TORNO",
+      "pagina": 422,
+      "seccion": "7.1.47 G94 es del grupo 01 y admite varias pasadas con nuevas posiciones"
+    }
   }
 ]

@@ -837,7 +837,8 @@
     },
     "estado": "verificado",
     "notas": "Formato G33 X...C L Q (pág. 310): L paso de la rosca; Q opcional, posición angular del cabezal (±359.9999), 0 si no se programa, disponible con «M19TYPE=1». «Modal e incompatible con G00, G01, G02, G03 y G75». La tabla de la pág. 274 cita el apartado 6.11; el título es el 6.12. Trayectoria: recta hasta el punto final X...C (pág. 310), interpolando los ejes programados.",
-    "trayectoria": "lineal"
+    "trayectoria": "lineal",
+    "letraPasoRosca": "L"
   },
   {
     "codigo": "G36",

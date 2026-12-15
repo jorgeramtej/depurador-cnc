@@ -164,6 +164,24 @@ function aplicarCodigoBase(e: EstadoModal, def: DefCodigo, palabras: readonly Pa
     nuevo.modalesActivos.delete('ciclo');
   }
 
+  // Ciclos del grupo de movimiento (torno Haas: G90, G92 y G94): el propio código queda como ciclo activo con los
+  // parámetros del bloque; cualquier otro código del grupo lo anula (págs. 418-422).
+  const deMovimiento = e.reglas.ciclosDeMovimiento;
+  if (deMovimiento && grupo === 'movimiento') {
+    if (deMovimiento.codigos.includes(def.codigo)) {
+      const letras = new Set([...def.parametros.obligatorios, ...def.parametros.opcionales]);
+      const parametros: Record<string, number> = {};
+      for (const p of palabras) {
+        if (!letras.has(p.letra)) continue;
+        const v = valorDe(p, e, avisos);
+        if (v !== null) parametros[p.letra] = v;
+      }
+      nuevo.ciclo = { codigo: def.codigo, parametros };
+    } else if (e.ciclo && deMovimiento.codigos.includes(e.ciclo.codigo)) {
+      nuevo.ciclo = null;
+    }
+  }
+
   if (grupo === 'ciclo') {
     if (e.reglas.cancelanCiclo.codigos.includes(def.codigo)) {
       nuevo.ciclo = null;

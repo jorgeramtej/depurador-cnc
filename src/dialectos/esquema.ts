@@ -52,6 +52,7 @@ export const GRUPOS_MODALES = [
   'gamaCabezal',     // 8055T M41-M44 gamas del cabezal (pág. 290)
   'planoRetroceso',  // 8055M G98 / G99: plano al que vuelve el eje longitudinal al acabar un ciclo fijo (pág. 150)
   'modoDiametro',    // Haas torno G170 / G171 / G172 (grupo 20): programación de X en radios o en diámetros (HAAS-TORNO, pág. 439)
+  'chaflanRosca',    // Haas torno M23 / M24: chaflán de salida de rosca en G76 y G92, activo al encender (HAAS-TORNO, pág. 472)
 ] as const;
 
 export type GrupoModal = (typeof GRUPOS_MODALES)[number];
@@ -113,6 +114,11 @@ export interface DefCodigo {
   sinEjes?: 'todos';
   /** El código termina el programa (8055T: M02 y M30, pág. 288). */
   finPrograma?: boolean;
+  /**
+   * Letra del paso de rosca en un código de movimiento que ya es roscado (8055T: L de G33, pág. 310): los tramos que
+   * dibuja el bloque llevan `pasoRosca` (en mm). Sin el campo, el tramo no es de roscado o no se conoce el paso.
+   */
+  letraPasoRosca?: string;
 }
 
 export interface DefParametroCiclo {
@@ -212,6 +218,13 @@ export interface ReglasEstadoModal {
   /** Códigos del grupo `ciclo` que cancelan el ciclo modal (Haas y 8055M: G80). */
   cancelanCiclo: { codigos: string[]; referencia: Referencia };
   /**
+   * Ciclos que son del grupo de movimiento y modales (torno Haas: G90, G92 y G94 son del grupo 01, págs. 418-422): al
+   * programarlos quedan como `EstadoModal.ciclo` y los bloques siguientes con alguna de `letrasQueEjecutan` (X, Z, U o W)
+   * los repiten desde la misma posición de partida; otro código del grupo de movimiento los anula. Sin este dato
+   * (Fagor, fresa Haas) ningún código del grupo de movimiento deja un ciclo activo.
+   */
+  ciclosDeMovimiento?: { codigos: string[]; letrasQueEjecutan: string[]; referencia: Referencia };
+  /**
    * Códigos que devuelven campos del estado al valor del ajuste de máquina (torno Haas: G170, M02 y M30
    * devuelven la programación de X al ajuste 285, pág. 439).
    */
@@ -242,7 +255,20 @@ export interface DatosInterprete {
    * letra de repetición (L) repite el movimiento y el ciclo, y L0 impide ejecutarlo en ese bloque. Sin este dato
    * (Fagor) cada bloque se mueve con el movimiento modal y la repetición es N.
    */
-  ciclosModales?: { letraRepeticion: string; referencia: Referencia };
+  ciclosModales?: {
+    letraRepeticion: string;
+    /**
+     * Letras que sitúan el ciclo (el agujero) y se mueven en rápido antes de ejecutarlo. Sin este dato, X e Y (fresa); en
+     * el torno solo X: Z es la profundidad y C e Y son de herramienta motorizada (págs. 409-413).
+     */
+    letrasPosicion?: string[];
+    /**
+     * Letras de eje con las que el ciclo es de herramienta motorizada y no se simula (torno Haas: C e Y, págs. 409-413):
+     * el ciclo no se dibuja y se dice el motivo.
+     */
+    sinSimular?: { letras: string[]; motivo: string };
+    referencia: Referencia;
+  };
 }
 
 /** Elemento de la cabecera de seguridad mínima de un dialecto (regla E100). */
@@ -375,7 +401,7 @@ export function validarDialecto(d: DialectoJSON, idsDudas: ReadonlySet<string>):
     if (c.usoCotas !== undefined && c.trayectoria !== undefined) {
       errores.push(`${donde}: usoCotas y trayectoria no pueden ir juntos.`);
     }
-    if (c.grupoModal === 'movimiento' && c.simulado && c.trayectoria === undefined) {
+    if (c.grupoModal === 'movimiento' && c.simulado && c.trayectoria === undefined && !d.estadoModal?.ciclosDeMovimiento?.codigos.includes(c.codigo)) {
       errores.push(`${donde}: código de movimiento simulado sin trayectoria.`);
     }
     if (c.suprimeMovimiento !== undefined) {
@@ -387,6 +413,9 @@ export function validarDialecto(d: DialectoJSON, idsDudas: ReadonlySet<string>):
     }
     revisaAproximacion(donde, c.suprimeMovimiento === 'aproximacion', c.aproximacion);
     if (c.sinEjes !== undefined && c.sinEjes !== 'todos') errores.push(`${donde}: sinEjes no válido «${c.sinEjes}».`);
+    if (c.letraPasoRosca !== undefined && ![...c.parametros.obligatorios, ...c.parametros.opcionales].includes(c.letraPasoRosca)) {
+      errores.push(`${donde}: letraPasoRosca «${c.letraPasoRosca}» no es un parámetro del código.`);
+    }
   }
 
   const ciclos = new Set<string>();
@@ -419,7 +448,15 @@ export function validarDialecto(d: DialectoJSON, idsDudas: ReadonlySet<string>):
     for (const g of [c.grupo, ...c.anula]) if (!grupos.includes(g)) errores.push(`estadoModal.cancelaciones.${c.grupo}: grupo modal desconocido «${g}».`);
   }
   if (em) revisaDato('estadoModal.cancelanCiclo', em.cancelanCiclo?.referencia, 'verificado');
+  if (em?.ciclosDeMovimiento) {
+    revisaDato('estadoModal.ciclosDeMovimiento', em.ciclosDeMovimiento.referencia, 'verificado');
+    for (const c of em.ciclosDeMovimiento.codigos) {
+      if (!d.ciclos.some((x) => x.codigo === c)) errores.push(`estadoModal.ciclosDeMovimiento: ${c} no es un ciclo del dialecto.`);
+      if (d.codigos.find((x) => x.codigo === c)?.grupoModal !== 'movimiento') errores.push(`estadoModal.ciclosDeMovimiento: ${c} no es del grupo movimiento.`);
+    }
+  }
   for (const [c, r] of Object.entries(em?.destinoS ?? {})) revisaDato(`estadoModal.destinoS.${c}`, r.referencia, 'verificado');
+  if (d.interprete?.ciclosModales) revisaDato('interprete.ciclosModales', d.interprete.ciclosModales.referencia, 'verificado');
   if (d.interprete) {
     revisaDato('interprete.referenciaRpt', d.interprete.referenciaRpt, 'verificado');
     if (!idsDudas.has(d.interprete.gotoFinDeRpt.idDuda)) errores.push(`interprete.gotoFinDeRpt: la duda ${d.interprete.gotoFinDeRpt.idDuda} no existe en docs/DUDAS.md.`);

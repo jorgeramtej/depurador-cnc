@@ -1,5 +1,5 @@
 (SINTETICO)
-(Prueba: E050 y E001: un programa del 8055T ejecutado como Haas - G71 sin P ni Q y G88 no existe)
+(Prueba: E050 y E001: un programa del 8055T ejecutado como Haas - G71 sin P ni Q, G92 S2500 que en Haas es el ciclo de roscado sin X, Z ni F, y G88 no existe)
 G90 G71 G95 G40
 G54
 G92 S2500

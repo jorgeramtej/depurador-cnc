@@ -414,7 +414,8 @@ describe('contraste con otro control: solo con indicios de otro control y si el 
   });
   it('torno Haas: G90 junto a otro G (costumbre de Fagor) contrasta; el ciclo G90 bien escrito, no', () => {
     expect(de('haas-torno', 'G90 G00 X20. Z2.\n', 'E110')[0]!.porque).toContain(ELEGIDO);
-    expect(de('haas-torno', 'G90 X20. Z-10. F0.1\n', 'E110')[0]!.porque).not.toContain(ELEGIDO);
+    // Desde la fase 6 el ciclo G90 bien escrito se simula y no da E110 (antes era «no simulado»).
+    expect(de('haas-torno', 'G90 X20. Z-10. F0.1\n', 'E110')).toHaveLength(0);
   });
   it('torno Haas: G71 sin P ni Q (milímetros en Fagor) contrasta', () => {
     expect(de('haas-torno', 'G90 G71 G95 G40\n', 'E050')[0]!.porque).toContain(ELEGIDO);

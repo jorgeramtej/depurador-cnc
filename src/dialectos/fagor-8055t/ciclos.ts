@@ -107,7 +107,8 @@ class Trazado {
   }
 
   rapido(hasta: Posicion): void { this.agrega({ tipo: 'rapido', hasta }); }
-  lineal(hasta: Posicion): void { this.agrega({ tipo: 'lineal', hasta }); }
+  /** Avance lineal; `pasoRosca` (mm) solo en los tramos de roscado. */
+  lineal(hasta: Posicion, pasoRosca?: number): void { this.agrega({ tipo: 'lineal', hasta, ...(pasoRosca !== undefined ? { pasoRosca } : {}) }); }
   arco(hasta: Posicion, centro: Posicion, sentido: 'horario' | 'antihorario'): void {
     this.agrega({ tipo: 'arco', hasta, centro, sentido, plano: 'ZX' });
   }
@@ -573,6 +574,8 @@ function expandirRoscado(t: DefRoscado, e: EstadoModal, p: Record<string, number
   /** Cota b de la recta de la rosca (prolongada) en la cota a. */
   const rosca = (a: number): number => P0.b + ((P1.b - P0.b) * (a - P0.a)) / (P1.a - P0.a);
   const profundidad = aMm(Math.abs(p.I), e);
+  /** Paso de la rosca (C, mm): lo lleva cada pasada de roscado. */
+  const pasoRosca = aMm(Math.abs(p.C), e);
   const demasia = aMm(p.L, e);
   const acabadoDesbaste = profundidad - Math.abs(demasia);
 
@@ -618,12 +621,12 @@ function expandirRoscado(t: DefRoscado, e: EstadoModal, p: Record<string, number
       let fin: PuntoAB;
       if (salida > 0) {
         const aj = P1.a - sa * salida + delta;
-        tr.lineal(aPos({ a: aj, b: rosca(aj) - lado * h }));                      // 2.2 hasta la salida
+        tr.lineal(aPos({ a: aj, b: rosca(aj) - lado * h }), pasoRosca);          // 2.2 hasta la salida
         fin = { a: a1, b: rosca(a1) };
-        tr.conDudas(['D-020'], () => tr.lineal(aPos(fin)));                       // salida de rosca
+        tr.conDudas(['D-020'], () => tr.lineal(aPos(fin), pasoRosca));            // salida de rosca
       } else {
         fin = { a: a1, b: rosca(a1) - lado * h };
-        tr.lineal(aPos(fin));                                                      // 2.2
+        tr.lineal(aPos(fin), pasoRosca);                                          // 2.2
       }
       tr.rapido(aPos({ a: fin.a, b: rosca(fin.a) + lado * d }));                  // 2.3 a la distancia D
       tr.rapido(aproximacion);                                                     // por la paralela a la rosca
