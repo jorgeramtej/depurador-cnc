@@ -1,3 +1,4 @@
+import { expandirCirculo } from './circulos';
 import type { ExpansionCiclo, ExpansorCiclo, OpcionesExpansor } from '../../nucleo/ciclos-tipos';
 import { retrocesoCiclo, type EstadoModal, type Posicion } from '../../nucleo/estado-modal';
 import type { Incidencia, Segmento, TipoIncidencia } from '../../nucleo/trayectoria';
@@ -278,4 +279,7 @@ export const expansores: Record<string, ExpansorCiclo> = {
   G85: conPlano('G85', (e, p) => expandirRetornoEnAvance('G85', e, p)),
   G86: conPlano('G86', (e, p) => expandirG86(e, p)),
   G89: conPlano('G89', (e, p) => expandirRetornoEnAvance('G89', e, p)),
+  // Cajeras circulares (pág. 368): no modales, siempre en XY; su propio expansor revisa el plano.
+  G12: (e, p, _programa, _def, o) => expandirCirculo('G12', e, p, o),
+  G13: (e, p, _programa, _def, o) => expandirCirculo('G13', e, p, o),
 };

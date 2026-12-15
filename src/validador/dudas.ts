@@ -49,6 +49,11 @@ export const RESUMEN_DUDAS: Readonly<Record<string, string>> = {
   'D-064': 'el manual no dice qué hace G76 sin P, el recorrido de P2 y P4, el lado del flanco con A ni el ajuste 86',
   'D-065': 'el manual no dice hacia dónde se separa D en G74 y G75, dónde acaban ni cuánto retrocede el picoteo',
   'D-066': 'los asteriscos y los obligatorios de G74, G75, G76, G81 y G82 no coinciden con sus ejemplos',
+  'D-067': 'las figuras de G87 y G88 muestran enlaces redondeados, entrada y salida tangenciales y el sentido de J sin dar radios ni más detalle, y no se dice qué cambia con L negativa',
+  'D-068': 'el texto de G87 mide I incremental desde el plano de partida y su figura (pág. 181) la acota desde el plano de referencia',
+  'D-069': 'el manual no dice qué hace el CNC si la fresa no cabe en la cajera, si L es demasiado grande, si B, J o K valen 0 o si I no pasa de la superficie',
+  'D-070': 'la figura F7.7 de G12 y G13 no muestra la entrada, la salida ni la vuelta al centro, no se dice dónde acaba la herramienta y D puede ser radio o diámetro',
+  'D-071': 'el manual no dice qué paso usa G12 o G13 con K sin Q, qué hace L0 ni L con G90, si siguen en XY con G18 o G19, ni qué hace X o Y en su bloque',
   'D-039': 'el manual dice que G79 no admite más funciones en su bloque, pero no dice si el CNC da error o las ignora',
 };
 

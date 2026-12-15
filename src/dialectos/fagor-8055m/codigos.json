@@ -2165,18 +2165,37 @@
       "fresa"
     ],
     "parametros": {
-      "obligatorios": [],
-      "opcionales": []
+      "obligatorios": [
+        "I",
+        "J",
+        "K",
+        "B"
+      ],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "C",
+        "D",
+        "H",
+        "L",
+        "V",
+        "F",
+        "S",
+        "T",
+        "M",
+        "N"
+      ]
     },
-    "simulado": false,
+    "simulado": true,
     "referencia": {
       "manual": "8055M",
       "pagina": 178,
       "seccion": "9.13 Ciclo fijo de cajera rectangular"
     },
-    "estado": "verificado",
-    "notas": "No simulado: Cajera rectangular: el alcance acordado con el profesor solo simula los ciclos de taladrado (G81-G86, G89, G69).",
-    "suprimeMovimiento": "destinoDesconocido"
+    "estado": "pendiente",
+    "notas": "Ciclo fijo MODAL: zona de influencia en la pág. 145 (cada bloque con movimiento repite el mecanizado; N repite y N0 solo mueve). Parámetros y reglas en ciclos.json. Se dibuja el vaciado en espiral y la pasada de acabado con el radio de la fresa de la tabla de herramientas del alumno; los enlaces se dibujan rectos (D-067).",
+    "idDuda": "D-067"
   },
   {
     "codigo": "G88",
@@ -2187,18 +2206,36 @@
       "fresa"
     ],
     "parametros": {
-      "obligatorios": [],
-      "opcionales": []
+      "obligatorios": [
+        "I",
+        "J",
+        "B"
+      ],
+      "opcionales": [
+        "X",
+        "Y",
+        "Z",
+        "C",
+        "D",
+        "H",
+        "L",
+        "V",
+        "F",
+        "S",
+        "T",
+        "M",
+        "N"
+      ]
     },
-    "simulado": false,
+    "simulado": true,
     "referencia": {
       "manual": "8055M",
       "pagina": 184,
       "seccion": "9.14 Ciclo fijo de cajera circular"
     },
-    "estado": "verificado",
-    "notas": "No simulado: Cajera circular: el alcance acordado con el profesor solo simula los ciclos de taladrado (G81-G86, G89, G69).",
-    "suprimeMovimiento": "destinoDesconocido"
+    "estado": "pendiente",
+    "notas": "Ciclo fijo MODAL: zona de influencia en la pág. 145 (cada bloque con movimiento repite el mecanizado; N repite y N0 solo mueve). Parámetros y reglas en ciclos.json. Se dibuja el vaciado en espiral y la pasada de acabado con el radio de la fresa de la tabla de herramientas del alumno; los enlaces se dibujan rectos (D-067).",
+    "idDuda": "D-067"
   },
   {
     "codigo": "G89",

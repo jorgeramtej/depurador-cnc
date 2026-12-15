@@ -108,19 +108,19 @@ describe('dialecto fagor-8055m: muestreo de códigos', () => {
   });
 
   it('los ciclos de mecanizado múltiple, cajeras y palpador solo se reconocen', () => {
-    // Págs. 62-64: G60-G68, G75, G76, G87, G88 y G210-G212 existen en la lista; el alcance acordado
+    // Págs. 62-64: G60-G68, G75, G76 y G210-G212 existen en la lista (G87 y G88 se simulan desde la F6); el alcance acordado
     // con el profesor solo simula los ciclos de taladrado.
     const d = cargar();
-    for (const c of ['G60', 'G61', 'G62', 'G63', 'G64', 'G65', 'G66', 'G67', 'G68', 'G75', 'G76', 'G87', 'G88', 'G210', 'G211', 'G212']) {
+    for (const c of ['G60', 'G61', 'G62', 'G63', 'G64', 'G65', 'G66', 'G67', 'G68', 'G75', 'G76', 'G210', 'G211', 'G212']) {
       expect(d.codigos.get(c)?.simulado, c).toBe(false);
       expect(d.ciclos.has(c), c).toBe(false);
     }
   });
 
   it('los ciclos simulados tienen su tabla de parámetros y son modales', () => {
-    // Págs. 153-191: G69, G81-G86 y G89. G79 y G80 son códigos (págs. 146 y 148).
+    // Págs. 153-191: G69, G81-G89 (G87 y G88, cajeras). G79 y G80 son códigos (págs. 146 y 148).
     const d = cargar();
-    expect([...d.ciclos.keys()].sort()).toEqual(['G69', 'G81', 'G82', 'G83', 'G84', 'G85', 'G86', 'G89']);
+    expect([...d.ciclos.keys()].sort()).toEqual(['G69', 'G81', 'G82', 'G83', 'G84', 'G85', 'G86', 'G87', 'G88', 'G89']);
     for (const c of d.ciclos.values()) {
       expect(c.modal, c.codigo).toBe(true);
       expect(d.codigos.get(c.codigo)?.simulado, c.codigo).toBe(true);

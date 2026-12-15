@@ -882,5 +882,311 @@
       "pagina": 145,
       "seccion": "9.2 Zona de influencia de ciclo fijo"
     }
+  },
+  {
+    "codigo": "G87",
+    "nombre": "Ciclo fijo de cajera rectangular",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto de mecanizado, el centro de la cajera (opcional; cartesianas o polares, en absolutas o incrementales según G90/G91). Si no se programa, el ciclo se hace donde está la herramienta (pág. 178).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Cota Y del punto de mecanizado (opcional; ver X, pág. 178).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Plano de referencia, absoluto o incremental respecto al plano de partida. Si no se programa, es la posición que ocupa la herramienta (pág. 178).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "I",
+        "significado": "Profundidad del mecanizado, absoluta o incremental respecto al plano de partida (pág. 179; la figura de la pág. 181 acota I(G91) desde el plano de referencia: D-068). El manual no da valor por defecto: se trata como obligatoria (D-034).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "J",
+        "significado": "Media anchura de la cajera según el eje de abscisas: distancia del centro al borde de la cajera. El signo da el sentido del fresado: con J positiva, a derechas (horario) y con J negativa, a izquierdas (pág. 179; sentido tomado de la figura, D-067). El manual no da valor por defecto: se trata como obligatoria (D-034).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "K",
+        "significado": "Media anchura de la cajera según el eje de ordenadas: distancia del centro al borde (pág. 179). El manual no da valor por defecto: se trata como obligatoria (D-034).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "B",
+        "significado": "Paso de profundización según el eje longitudinal: con signo positivo, todos los pasos son iguales y no mayores que B; con signo negativo, todos de |B| y el último con el resto (pág. 179). El manual no da valor por defecto: se trata como obligatorio (D-034).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "C",
+        "significado": "Paso de fresado en el plano: con signo positivo, todos los pasos son iguales y no mayores que C; con signo negativo, todos de |C| y el último con el resto. Si no se programa, 3/4 del diámetro de la herramienta; mayor que el diámetro o 0, el CNC da error (págs. 179 y 180).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "D",
+        "significado": "Distancia entre el plano de referencia y la superficie de la pieza; en la primera profundización se suma a B. Si no se programa, vale 0 (pág. 180).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "H",
+        "significado": "Avance de la pasada de acabado; sin H o con H0, el avance de trabajo (pág. 180). No cambia la geometría.",
+        "obligatorio": false
+      },
+      {
+        "letra": "L",
+        "significado": "Demasía para el acabado, según el plano principal: la pasada de vaciado se queda a L de la pared y la de acabado quita L. Con signo positivo, la pasada de acabado es en arista viva (G07); con signo negativo, en arista matada (G05). Sin L o con L0, no hay pasada de acabado (pág. 180).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "V",
+        "significado": "Avance de profundización; sin V o con V0, el 50 % del avance F (pág. 180). No cambia la geometría.",
+        "obligatorio": false
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "movimientoNoLineal",
+        "descripcion": "No se puede definir un ciclo fijo en un bloque con G02, G03, G08, G09, G33 o G34, ni ejecutarlo con G02, G03, G33 o G34 activas: el CNC da error. Una vez definido, en los bloques siguientes sí se pueden programar G02, G03, G08 y G09 (pág. 144)."
+      },
+      {
+        "id": "ejeProfundizacion",
+        "descripcion": "La profundización es según el eje longitudinal de G15 o, si no, el eje perpendicular al plano activo: Z con G17, Y con G18, X con G19. El formato del bloque no depende del plano (págs. 143 y 151)."
+      },
+      {
+        "id": "zonaInfluencia",
+        "descripcion": "El ciclo es modal: cada bloque con movimiento de ejes ejecuta el desplazamiento y después el mecanizado; con N se repite N veces; con N0 solo se desplaza; un bloque sin movimiento no mecaniza, salvo el de llamada (pág. 145)."
+      },
+      {
+        "id": "anulacion",
+        "descripcion": "Lo anulan G80, la definición de otro ciclo, M02, M30, emergencia, reset, G74 y G16, G17, G18, G19 (pág. 148)."
+      },
+      {
+        "id": "efectosGenerales",
+        "descripcion": "Ejecutar un ciclo equivale a G40 (anula la compensación de radio), no altera la historia de las funciones G, no cambia el sentido de giro del cabezal (si estaba parado arranca a derechas, M03) y altera el parámetro global P299 (pág. 149)."
+      },
+      {
+        "id": "compLongitud",
+        "descripcion": "Si se usa G43, debe programarse en el mismo bloque de definición del ciclo o en uno anterior (pág. 149)."
+      },
+      {
+        "id": "retroceso",
+        "descripcion": "G98 retrocede hasta el plano de partida y G99 hasta el plano de referencia; se pueden programar en el bloque de definición y en los de la zona de influencia (pág. 150)."
+      },
+      {
+        "id": "secuencia",
+        "descripcion": "Rápido del eje longitudinal al plano de referencia; primera bajada al avance V hasta B + D; fresado de la superficie en pasos C desde el centro hasta dejar L de la pared; pasada de acabado L; rápido al centro separándose 1 mm de la superficie; nuevas bajadas hasta B de la superficie anterior hasta la profundidad I; retroceso en rápido al plano de partida (G98) o de referencia (G99) (pág. 181)."
+      },
+      {
+        "id": "radioDeLaHerramienta",
+        "descripcion": "J y K son la distancia del centro al borde de la cajera (pág. 179): al recorrido de la fresa se le descuenta su radio, que sale del diámetro de la tabla de herramientas del alumno. Sin diámetro no se dibuja (no es una duda del control)."
+      },
+      {
+        "id": "pasoDeFresadoNoNulo",
+        "descripcion": "C no puede valer 0 ni ser mayor que el diámetro de la herramienta: el CNC da error (págs. 179 y 180)."
+      },
+      {
+        "id": "sinDefecto",
+        "descripcion": "El manual no da valor por defecto para I, J, K ni B: se tratan como obligatorios (D-034)."
+      },
+      {
+        "id": "iIncremental",
+        "descripcion": "I incremental parte del plano de partida según el texto (pág. 179); la figura de la pág. 181 acota I(G91) desde el plano de referencia: se sigue el texto y se avisa (D-068)."
+      },
+      {
+        "id": "casosSinDefinir",
+        "descripcion": "El manual no dice qué hace el CNC si la fresa no cabe en la cajera, si L es mayor que lo que queda hasta el centro, si B, J o K valen 0 o si la profundidad I no pasa de la superficie: no se dibuja el ciclo (D-069)."
+      },
+      {
+        "id": "recorridoDelVaciado",
+        "descripcion": "Los enlaces redondeados de la espiral, la entrada y salida tangenciales de la pasada de acabado y la arista matada de L negativa no tienen radios ni más detalle en el manual: se dibujan rectos (D-067)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 178,
+      "seccion": "9.13 G87. Ciclo fijo de cajera rectangular"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-067",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055M",
+      "pagina": 181,
+      "seccion": "9.13.1 Funcionamiento básico, paso 8: retroceso al plano de partida o de referencia"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "8055M",
+      "pagina": 145,
+      "seccion": "9.2 Zona de influencia de ciclo fijo"
+    }
+  },
+  {
+    "codigo": "G88",
+    "nombre": "Ciclo fijo de cajera circular",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "X",
+        "significado": "Cota X del punto de mecanizado, el centro de la cajera (opcional; cartesianas o polares, en absolutas o incrementales según G90/G91). Si no se programa, el ciclo se hace donde está la herramienta (pág. 184).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Y",
+        "significado": "Cota Y del punto de mecanizado (opcional; ver X, pág. 184).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Plano de referencia, absoluto o incremental respecto al plano de partida. Si no se programa, es la posición que ocupa la herramienta (pág. 184).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "I",
+        "significado": "Profundidad del mecanizado, absoluta o incremental respecto al plano de referencia (pág. 184). El manual no da valor por defecto: se trata como obligatoria (D-034).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "J",
+        "significado": "Radio de la cajera: distancia del centro al borde. El signo da el sentido del fresado: con J positiva, a derechas (horario) y con J negativa, a izquierdas (pág. 185; sentido tomado de la figura, D-067). El manual no da valor por defecto: se trata como obligatoria (D-034).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "B",
+        "significado": "Paso de profundización según el eje longitudinal: con signo positivo, todos los pasos son iguales y no mayores que B; con signo negativo, todos de |B| y el último con el resto (pág. 185). El manual no da valor por defecto: se trata como obligatorio (D-034).",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "C",
+        "significado": "Paso de fresado en el plano: con signo positivo, todos los pasos son iguales y no mayores que C; con signo negativo, todos de |C| y el último con el resto. Si no se programa, 3/4 del diámetro de la herramienta; mayor que el diámetro o 0, el CNC da error (pág. 185).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "D",
+        "significado": "Distancia entre el plano de referencia y la superficie de la pieza; en la primera profundización se suma a B. Si no se programa, vale 0 (pág. 186).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "H",
+        "significado": "Avance de la pasada de acabado; sin H o con H0, el avance de trabajo (pág. 186). No cambia la geometría.",
+        "obligatorio": false
+      },
+      {
+        "letra": "L",
+        "significado": "Demasía para el acabado, según el plano principal: la pasada de vaciado se queda a L de la pared y la de acabado quita L. Sin L o con L0, no hay pasada de acabado (pág. 186).",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "V",
+        "significado": "Avance de profundización; sin V o con V0, el 50 % del avance F (pág. 187). No cambia la geometría.",
+        "obligatorio": false
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "movimientoNoLineal",
+        "descripcion": "No se puede definir un ciclo fijo en un bloque con G02, G03, G08, G09, G33 o G34, ni ejecutarlo con G02, G03, G33 o G34 activas: el CNC da error. Una vez definido, en los bloques siguientes sí se pueden programar G02, G03, G08 y G09 (pág. 144)."
+      },
+      {
+        "id": "ejeProfundizacion",
+        "descripcion": "La profundización es según el eje longitudinal de G15 o, si no, el eje perpendicular al plano activo: Z con G17, Y con G18, X con G19. El formato del bloque no depende del plano (págs. 143 y 151)."
+      },
+      {
+        "id": "zonaInfluencia",
+        "descripcion": "El ciclo es modal: cada bloque con movimiento de ejes ejecuta el desplazamiento y después el mecanizado; con N se repite N veces; con N0 solo se desplaza; un bloque sin movimiento no mecaniza, salvo el de llamada (pág. 145)."
+      },
+      {
+        "id": "anulacion",
+        "descripcion": "Lo anulan G80, la definición de otro ciclo, M02, M30, emergencia, reset, G74 y G16, G17, G18, G19 (pág. 148)."
+      },
+      {
+        "id": "efectosGenerales",
+        "descripcion": "Ejecutar un ciclo equivale a G40 (anula la compensación de radio), no altera la historia de las funciones G, no cambia el sentido de giro del cabezal (si estaba parado arranca a derechas, M03) y altera el parámetro global P299 (pág. 149)."
+      },
+      {
+        "id": "compLongitud",
+        "descripcion": "Si se usa G43, debe programarse en el mismo bloque de definición del ciclo o en uno anterior (pág. 149)."
+      },
+      {
+        "id": "retroceso",
+        "descripcion": "G98 retrocede hasta el plano de partida y G99 hasta el plano de referencia; se pueden programar en el bloque de definición y en los de la zona de influencia (pág. 150)."
+      },
+      {
+        "id": "secuencia",
+        "descripcion": "Rápido del eje longitudinal al plano de referencia; primera bajada al avance V hasta B + D; fresado de la superficie en pasos C desde el centro hasta dejar L de la pared; pasada de acabado L; rápido al centro separándose 1 mm de la superficie; nuevas bajadas hasta B de la superficie anterior hasta la profundidad I; retroceso en rápido al plano de partida (G98) o de referencia (G99) (pág. 188)."
+      },
+      {
+        "id": "radioDeLaHerramienta",
+        "descripcion": "J es la distancia del centro al borde de la cajera (pág. 185): al recorrido de la fresa se le descuenta su radio, que sale del diámetro de la tabla de herramientas del alumno. Sin diámetro no se dibuja (no es una duda del control)."
+      },
+      {
+        "id": "pasoDeFresadoNoNulo",
+        "descripcion": "C no puede valer 0 ni ser mayor que el diámetro de la herramienta: el CNC da error (pág. 185)."
+      },
+      {
+        "id": "sinDefecto",
+        "descripcion": "El manual no da valor por defecto para I, J ni B: se tratan como obligatorios (D-034)."
+      },
+      {
+        "id": "iIncremental",
+        "descripcion": "I incremental parte del plano de referencia (pág. 184), a diferencia de G87."
+      },
+      {
+        "id": "casosSinDefinir",
+        "descripcion": "El manual no dice qué hace el CNC si la fresa no cabe en la cajera, si L es mayor que lo que queda hasta el centro, si B, J o K valen 0 o si la profundidad I no pasa de la superficie: no se dibuja el ciclo (D-069)."
+      },
+      {
+        "id": "recorridoDelVaciado",
+        "descripcion": "Los enlaces redondeados de la espiral, la entrada y salida tangenciales de la pasada de acabado y la arista matada de L negativa no tienen radios ni más detalle en el manual: se dibujan rectos (D-067)."
+      }
+    ],
+    "referencia": {
+      "manual": "8055M",
+      "pagina": 184,
+      "seccion": "9.14 G88. Ciclo fijo de cajera circular"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-067",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "8055M",
+      "pagina": 188,
+      "seccion": "9.14.1 Funcionamiento básico, paso 8: retroceso al plano de partida o de referencia"
+    },
+    "modal": true,
+    "referenciaModal": {
+      "manual": "8055M",
+      "pagina": 145,
+      "seccion": "9.2 Zona de influencia de ciclo fijo"
+    }
   }
 ]

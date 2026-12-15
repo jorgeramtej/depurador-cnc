@@ -69,7 +69,7 @@ describe('dialecto haas-fresa: G81 y los ciclos fijos', () => {
       expect(d.ciclos.has(c), c).toBe(true);
       expect(codigo(c).grupoModal, c).toBe('ciclo');
     }
-    for (const c of ['G74', 'G76', 'G77', 'G12', 'G13', 'G150', 'G156', 'G31', 'G35', 'G36', 'G37', 'G174', 'G184']) {
+    for (const c of ['G74', 'G76', 'G77', 'G150', 'G156', 'G31', 'G35', 'G36', 'G37', 'G174', 'G184']) {
       expect(codigo(c).simulado, c).toBe(false);
       expect(d.ciclos.has(c), c).toBe(false);
     }

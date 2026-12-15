@@ -197,25 +197,27 @@
       "fresa"
     ],
     "parametros": {
-      "obligatorios": [],
+      "obligatorios": [
+        "I",
+        "Z",
+        "F"
+      ],
       "opcionales": [
         "D",
-        "F",
-        "I",
         "K",
-        "Q",
         "L",
-        "Z"
+        "Q"
       ]
     },
-    "simulado": false,
+    "simulado": true,
     "referencia": {
       "manual": "HAAS-FRESA",
       "pagina": 368,
       "seccion": "7.1.7 Fresado de cavidades circulares G12 en sentido horario / Fresado de cavidades circulares"
     },
-    "estado": "verificado",
-    "notas": "Grupo 00: no modal (pág. 463). Usa el plano XY (G17) y la compensación de radio sin programar G41 o G42; D es el desplazamiento del radio o diámetro de la herramienta (pág. 368). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+    "estado": "pendiente",
+    "notas": "Grupo 00: no modal (pág. 463). Usa el plano XY (G17) y la compensación de radio sin programar G41 o G42 (pág. 368). Se simula con el diámetro de la tabla de herramientas del alumno; entrada, salida y vuelta al centro rectas (D-070, D-071).",
+    "idDuda": "D-070"
   },
   {
     "codigo": "G13",
@@ -226,25 +228,27 @@
       "fresa"
     ],
     "parametros": {
-      "obligatorios": [],
+      "obligatorios": [
+        "I",
+        "Z",
+        "F"
+      ],
       "opcionales": [
         "D",
-        "F",
-        "I",
         "K",
-        "Q",
         "L",
-        "Z"
+        "Q"
       ]
     },
-    "simulado": false,
+    "simulado": true,
     "referencia": {
       "manual": "HAAS-FRESA",
       "pagina": 368,
       "seccion": "7.1 Fresado de cajera circular en sentido antihorario"
     },
-    "estado": "verificado",
-    "notas": "Grupo 00: no modal (pág. 463). Igual que G12 en sentido contrario (pág. 368). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+    "estado": "pendiente",
+    "notas": "Grupo 00: no modal (pág. 463). Usa el plano XY (G17) y la compensación de radio sin programar G41 o G42 (pág. 368). Se simula con el diámetro de la tabla de herramientas del alumno; entrada, salida y vuelta al centro rectas (D-070, D-071).",
+    "idDuda": "D-070"
   },
   {
     "codigo": "G17",

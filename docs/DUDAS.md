@@ -290,7 +290,7 @@ Las pruebas completas, con programas ya escritos y normas de seguridad, están e
 - Resultado: (pendiente)
 
 ## D-034 · 8055M · profundidad (I, J, B) de los ciclos de taladrado sin valor por defecto
-- Dónde: manual 8055M, págs. 153 (G69), 158 (G81), 161 (G82), 164-165 (G83), 168 (G84), 173 (G85), 175 (G86) y 190 (G89)
+- Dónde: manual 8055M, págs. 153 (G69), 158 (G81), 161 (G82), 164-165 (G83), 168 (G84), 173 (G85), 175 (G86), 178-189 (G87 y G88: I, J, K y B) y 190 (G89)
 - Qué no está claro: para X, Y, Z, K y otros parámetros el manual dice qué valor toman si no se programan; para I (profundidad), J de G83 y B de G69 no dice nada, y no dice si es un error. Solo lo dice para ciclos distintos (G210: «el CNC visualizará el error», pág. 192).
 - Qué hace la herramienta mientras tanto: trata esos parámetros como obligatorios y avisa de que falta uno, con el texto «Comportamiento pendiente de validar en la máquina.».
 - Cómo comprobarlo en la máquina: ejecutar `G81 G99 X10 Y10 Z2` sin I y anotar si da error.
@@ -512,4 +512,39 @@ Las pruebas completas, con programas ya escritos y normas de seguridad, están e
 - Qué no está claro: los asteriscos de «opcional» no coinciden entre el texto y el listado, y varios ejemplos omiten parámetros que el listado da como obligatorios (X en O60741, Z en O60751, R en el ejemplo de G82).
 - Qué hace la herramienta mientras tanto: marca como obligatorios los que no llevan asterisco en el texto, salvo los que los ejemplos del manual omiten, que son opcionales; G76 sin X, Z, U o W no se dibuja y lo avisa.
 - Cómo comprobarlo en la máquina: ejecutar cada ciclo omitiendo uno de esos parámetros en el simulador gráfico, sin pieza, y anotar si el control da alarma.
+- Resultado: (pendiente)
+
+## D-067 · 8055M · G87 y G88: recorrido del vaciado y de la pasada de acabado
+- Dónde: manual 8055M, págs. 178-189 (G87 y G88); figuras de las págs. 179, 180, 181, 185, 186 y 188
+- Qué no está claro: (1) las figuras dibujan la espiral con enlaces redondeados y una entrada y salida tangenciales de la pasada de acabado, pero no dan sus radios ni por dónde se enlaza con la pared; (2) el sentido del fresado según el signo de J solo está en las figuras (en G87, con una flecha; en G88, sin ella) y no se dice por dónde empieza la espiral; (3) con L negativa la pasada de acabado es en arista matada (G05, pág. 180), pero no se dice qué cambia en el recorrido; (4) la entrada y salida tangenciales las nombra solo el texto de G87 (pág. 178), no el de G88; (5) con J distinta de K el manual no dice cómo se reparte el vaciado entre los dos ejes.
+- Qué hace la herramienta mientras tanto: J positiva, a derechas (horario) desde +abscisa; J negativa, la imagen simétrica. G87 hace vueltas rectangulares que crecen un paso C por cada lado hasta dejar L de la pared; G88, semicircunferencias sucesivas con un paso C entre vueltas, cerradas con una semicircunferencia hacia el enlace. Los enlaces y la entrada de la pasada de acabado son rectos, la salida es el rápido al centro, y la esquina de la cajera la deja el radio de la fresa con cualquier signo de L. Los tramos afectados llevan la marca de la duda.
+- Cómo comprobarlo en la máquina: en el simulador gráfico, sin pieza, ejecutar el ejemplo de la pág. 182 (G87) y el de la pág. 189 (G88), con J positiva y con J negativa y con L positiva y negativa, y mirar el sentido, el enlace y la esquina.
+- Resultado: (pendiente)
+
+## D-068 · 8055M · G87: referencia de I incremental
+- Dónde: manual 8055M, pág. 179 (I de G87), pág. 181 (figura) y pág. 184 (I de G88)
+- Qué no está claro: el texto de G87 dice que I incremental se refiere al plano de partida, pero la figura de la pág. 181 acota I(G91) desde el plano de referencia, como el texto de G88 (pág. 184).
+- Qué hace la herramienta mientras tanto: sigue el texto: G87 mide I incremental desde el plano de partida y G88 desde el de referencia. Solo avisa en G87 cuando ambos planos no coinciden.
+- Cómo comprobarlo en la máquina: en el simulador gráfico, sin pieza, ejecutar `G91 G87 G98 X10 Y10 Z-5 I-20 J10 K10 B5 F100` desde Z0 y mirar hasta qué Z baja (Z-20 si I parte de la partida, Z-25 si parte de la referencia).
+- Resultado: (pendiente)
+
+## D-069 · 8055M · G87 y G88: casos que el manual no define
+- Dónde: manual 8055M, págs. 178-189 (G87 y G88)
+- Qué no está claro: qué hace el CNC si (1) la fresa es más ancha que la cajera, (2) L es mayor que lo que queda entre la fresa y el centro, (3) B, J o K valen 0, (4) la profundidad I no pasa de la superficie (a D del plano de referencia) o coincide con la referencia. El manual solo dice que da error con C a 0 o mayor que el diámetro.
+- Qué hace la herramienta mientras tanto: no dibuja el ciclo y lo avisa (noSimulado) con el motivo.
+- Cómo comprobarlo en la máquina: en el simulador gráfico, sin pieza, ejecutar un G88 con J menor que el radio de la fresa y otro con L mayor que J, y anotar si el control da error.
+- Resultado: (pendiente)
+
+## D-070 · Haas fresa · G12 y G13: entrada, salida, vuelta al centro y valor de D
+- Dónde: manual HAAS-FRESA, págs. 368-370 (G12 y G13, figura F7.7, ejemplos O60121 y O60131)
+- Qué no está claro: (1) la figura F7.7 solo dibuja los círculos: no muestra entrada ni salida del círculo, ni el desplazamiento entre círculos, ni la vuelta al centro; (2) no se dice dónde acaba la herramienta (los ejemplos la sacan con `G00 Z0.1` y van a otro centro); (3) el valor del corrector D puede ser radio o diámetro de la herramienta y D01 es un corrector de la máquina, no de la tabla del alumno; (4) sin ningún D programado antes no se dice qué corrector se usa.
+- Qué hace la herramienta mientras tanto: baja en Z en el centro; va recto en avance al primer círculo por +X; recorre los círculos completos (G12 horario, G13 antihorario) pasando de uno al siguiente en recta por +X; vuelve recto al centro, donde acaba, a la profundidad Z. El radio programado es el del borde de la cajera y al trayecto se le resta el radio de la herramienta (diámetro de la tabla del alumno entre 2) con D distinto de 0; D0, trayectoria programada. Sin ningún D no se dibuja. Los tramos llevan la marca de la duda.
+- Cómo comprobarlo en la máquina: en el simulador gráfico, sin pieza, ejecutar el ejemplo O60121 y mirar cómo entra, cómo sale y dónde acaba; repetirlo con D0 y con D01.
+- Resultado: (pendiente)
+
+## D-071 · Haas fresa · G12 y G13: K sin Q, L, plano y X o Y en el bloque
+- Dónde: manual HAAS-FRESA, págs. 368-371 (G12 y G13) y 463
+- Qué no está claro: (1) qué paso lateral usa K sin Q; (2) qué hace L0 o un L no entero, y L con G90 (¿repite a la misma Z?); (3) la pág. 371 dice que G12 y G13 son siempre del plano XY aunque haya G18 o G19 activo; (4) qué hace G12 con X o Y en su bloque (los ejemplos los ponen en otro bloque).
+- Qué hace la herramienta mientras tanto: K sin Q, L0 y L no entero no se dibujan; Q sin K, I igual o menor que el radio de la herramienta o I mayor o igual que K se dan como parámetros incoherentes (el manual dice «debe»). Con G90 y L se repite el ciclo a la misma Z. Con G18 o G19 no se dibuja. X e Y del bloque se ignoran.
+- Cómo comprobarlo en la máquina: en el simulador gráfico, sin pieza, ejecutar `G12 I0.3 K1.0 F10. Z-0.1 D01` (K sin Q) y `G12 G90 I0.5 F10. Z-0.1 L2 D01`, y anotar la alarma o el recorrido.
 - Resultado: (pendiente)

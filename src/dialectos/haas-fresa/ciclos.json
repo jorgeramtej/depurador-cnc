@@ -927,5 +927,183 @@
       "pagina": 463,
       "seccion": "7.5 Cancelación de un ciclo enlatado: permanece activo hasta G80, G00 o G01"
     }
+  },
+  {
+    "codigo": "G12",
+    "nombre": "Fresado de cajera circular en sentido horario",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "I",
+        "significado": "Radio del primer círculo (o del de acabado si no hay K); mayor que el radio de la herramienta y menor que K (pág. 368). Obligatorio: no lleva asterisco.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Profundidad de corte; con G91, incremento por repetición (págs. 368 y 370). Obligatorio: no lleva asterisco.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance (pág. 368). Obligatoria: no lleva asterisco. No cambia la geometría.",
+        "obligatorio": true
+      },
+      {
+        "letra": "D",
+        "significado": "Selección del tamaño de la herramienta con el que se corrige el radio programado; D0, sin corrección; sin D, el último D programado (pág. 368). Opcional. Aquí se usa el diámetro de la tabla del alumno (D-070).",
+        "obligatorio": false
+      },
+      {
+        "letra": "K",
+        "significado": "Radio del círculo terminado, si se especifica (pág. 368). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Q",
+        "significado": "Incremento de radio o paso lateral; se usa con K (pág. 368). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "L",
+        "significado": "Número de bucles para cortes más profundos repetitivos, con G91 (págs. 368 y 370). Opcional.",
+        "obligatorio": false,
+        "unidad": "veces",
+        "minimo": 0
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "noModal",
+        "descripcion": "Grupo 00: no son modales (pág. 368)."
+      },
+      {
+        "id": "planoXY",
+        "descripcion": "Usan el plano XY (G17) y la compensación de la herramienta (G42 en G12 y G41 en G13) sin programarla (págs. 368 y 369). Con G18 o G19 no se dibujan (D-071)."
+      },
+      {
+        "id": "centro",
+        "descripcion": "La herramienta se coloca antes, en rápido, en el centro del círculo (pág. 368); G12 y G13 no mueven X ni Y hasta ahí."
+      },
+      {
+        "id": "restricciones",
+        "descripcion": "I debe ser mayor que el radio de la herramienta y menor que K; Q se usa con K (pág. 368)."
+      },
+      {
+        "id": "repeticion",
+        "descripcion": "Con G91 y L, el ciclo se repite L veces bajando el incremento Z en cada una (pág. 370, ejemplo O60131)."
+      },
+      {
+        "id": "recorrido",
+        "descripcion": "La figura F7.7 solo dibuja los círculos: la entrada, la salida, la vuelta al centro y el valor de D (radio o diámetro) están en D-070."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 368,
+      "seccion": "7.1.7 Fresado de cavidades circulares G12 en sentido horario / G13 en sentido antihorario"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-070",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-FRESA",
+      "pagina": 370,
+      "seccion": "7.1.7 Ejemplos O60121 y O60131: la herramienta se retira con G00 Z0.1 (D-070)"
+    }
+  },
+  {
+    "codigo": "G13",
+    "nombre": "Fresado de cajera circular en sentido antihorario",
+    "tipos": [
+      "fresa"
+    ],
+    "parametros": [
+      {
+        "letra": "I",
+        "significado": "Radio del primer círculo (o del de acabado si no hay K); mayor que el radio de la herramienta y menor que K (pág. 368). Obligatorio: no lleva asterisco.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Z",
+        "significado": "Profundidad de corte; con G91, incremento por repetición (págs. 368 y 370). Obligatorio: no lleva asterisco.",
+        "obligatorio": true,
+        "unidad": "mm"
+      },
+      {
+        "letra": "F",
+        "significado": "Velocidad de avance (pág. 368). Obligatoria: no lleva asterisco. No cambia la geometría.",
+        "obligatorio": true
+      },
+      {
+        "letra": "D",
+        "significado": "Selección del tamaño de la herramienta con el que se corrige el radio programado; D0, sin corrección; sin D, el último D programado (pág. 368). Opcional. Aquí se usa el diámetro de la tabla del alumno (D-070).",
+        "obligatorio": false
+      },
+      {
+        "letra": "K",
+        "significado": "Radio del círculo terminado, si se especifica (pág. 368). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "Q",
+        "significado": "Incremento de radio o paso lateral; se usa con K (pág. 368). Opcional.",
+        "obligatorio": false,
+        "unidad": "mm"
+      },
+      {
+        "letra": "L",
+        "significado": "Número de bucles para cortes más profundos repetitivos, con G91 (págs. 368 y 370). Opcional.",
+        "obligatorio": false,
+        "unidad": "veces",
+        "minimo": 0
+      }
+    ],
+    "reglasCoherencia": [
+      {
+        "id": "noModal",
+        "descripcion": "Grupo 00: no son modales (pág. 368)."
+      },
+      {
+        "id": "planoXY",
+        "descripcion": "Usan el plano XY (G17) y la compensación de la herramienta (G42 en G12 y G41 en G13) sin programarla (págs. 368 y 369). Con G18 o G19 no se dibujan (D-071)."
+      },
+      {
+        "id": "centro",
+        "descripcion": "La herramienta se coloca antes, en rápido, en el centro del círculo (pág. 368); G12 y G13 no mueven X ni Y hasta ahí."
+      },
+      {
+        "id": "restricciones",
+        "descripcion": "I debe ser mayor que el radio de la herramienta y menor que K; Q se usa con K (pág. 368)."
+      },
+      {
+        "id": "repeticion",
+        "descripcion": "Con G91 y L, el ciclo se repite L veces bajando el incremento Z en cada una (pág. 370, ejemplo O60131)."
+      },
+      {
+        "id": "recorrido",
+        "descripcion": "La figura F7.7 solo dibuja los círculos: la entrada, la salida, la vuelta al centro y el valor de D (radio o diámetro) están en D-070."
+      }
+    ],
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 368,
+      "seccion": "7.1.7 Fresado de cavidades circulares G12 en sentido horario / G13 en sentido antihorario"
+    },
+    "estado": "pendiente",
+    "idDuda": "D-070",
+    "terminaEn": "puntoLlamada",
+    "referenciaFin": {
+      "manual": "HAAS-FRESA",
+      "pagina": 370,
+      "seccion": "7.1.7 Ejemplos O60121 y O60131: la herramienta se retira con G00 Z0.1 (D-070)"
+    }
   }
 ]

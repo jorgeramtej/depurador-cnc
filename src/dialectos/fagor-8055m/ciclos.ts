@@ -1,4 +1,5 @@
 import type { ExpansionCiclo, ExpansorCiclo } from '../../nucleo/ciclos-tipos';
+import { expandirCajera, planosDeCajera } from './cajeras';
 import { ejeLongitudinal, retrocesoCiclo, type EstadoModal, type Posicion } from '../../nucleo/estado-modal';
 import type { Incidencia, Segmento, TipoIncidencia } from '../../nucleo/trayectoria';
 
@@ -314,12 +315,15 @@ export const expansores: Record<string, ExpansorCiclo> = {
   G85: (e, p) => expandirRetornoEnAvance('G85', e, p),
   G86: (e, p) => expandirG86(e, p),
   G89: (e, p) => expandirRetornoEnAvance('G89', e, p),
+  // Cajeras (págs. 178-189): el diámetro de la fresa sale de la tabla de herramientas del alumno.
+  G87: (e, p, _programa, _def, o) => expandirCajera('G87', e, p, o),
+  G88: (e, p, _programa, _def, o) => expandirCajera('G88', e, p, o),
 };
 
 // ---------------------------------------------------------------- coherencia de los planos
 
-/** Ciclos cuya I es la profundidad total desde el plano de referencia (G83 usa I como paso de cada pasada). */
-const CON_PROFUNDIDAD_TOTAL: ReadonlySet<string> = new Set(['G81', 'G82', 'G84', 'G85', 'G86', 'G89', 'G69']);
+/** Ciclos cuya I es la profundidad total (G83 usa I como paso de cada pasada; las cajeras G87 y G88, la profundidad de la cajera). */
+const CON_PROFUNDIDAD_TOTAL: ReadonlySet<string> = new Set(['G81', 'G82', 'G84', 'G85', 'G86', 'G89', 'G69', 'G87', 'G88']);
 
 /** Los tres planos de un ciclo, en mm y en cotas absolutas del eje longitudinal. */
 export interface PlanosDeCiclo {
@@ -339,6 +343,11 @@ export function planosDeCiclo(codigo: string, e: EstadoModal, p: Record<string, 
   if (!CON_PROFUNDIDAD_TOTAL.has(codigo) || p.I === undefined) return undefined;
   const eje = ejeLongitudinal(e);
   if (p[LETRA[eje]] === undefined) return undefined;
+  if (codigo === 'G87' || codigo === 'G88') {
+    // Cajeras: I incremental parte del plano de partida en G87 (pág. 179) y del de referencia en G88 (pág. 184).
+    const c = planosDeCajera(codigo, e, p);
+    return { letra: LETRA[eje], partida: c.partida, referencia: c.ref, profundidad: c.fondo };
+  }
   const m = marco(e, p);
   return { letra: LETRA[eje], partida: m.partida, referencia: m.ref, profundidad: m.cota(p.I, m.ref) };
 }
