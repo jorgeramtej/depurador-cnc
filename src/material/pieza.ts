@@ -2,6 +2,7 @@ import type { Segmento } from '../nucleo/trayectoria';
 import type { Traza } from '../nucleo/interprete';
 import type { Bruto, Herramienta } from '../validador/regla';
 import { crearFalta, type FaltaMaterial, type MotivoFaltaMaterial } from './falta';
+import { compensarTraza, type PlanCompensado } from './compensacion';
 import { PiezaFresa } from './fresa';
 import { PiezaTorno } from './torno';
 
@@ -75,6 +76,8 @@ export function simularPieza(traza: Traza, bruto: Bruto, herramientas: Herramien
     : { tipo: 'fresa', pieza: new PiezaFresa(bruto), faltas: [], incierta: false };
 
   const n = traza.pasos.length;
+  // Fresa: el centro de la herramienta, con la compensación de radio aplicada (ver compensacion.ts).
+  const plan: PlanCompensado | null = bruto.tipo === 'prisma' ? compensarTraza(traza, tabla) : null;
   let vivo: Interno = clonar(inicial);
   let cursor = -1;
   const instantaneas: { indice: number; estado: Interno }[] = [{ indice: -1, estado: inicial }];
@@ -86,10 +89,11 @@ export function simularPieza(traza: Traza, bruto: Bruto, herramientas: Herramien
   const avanzar = (destino: number): void => {
     for (let i = cursor + 1; i <= destino; i++) {
       let corte = false;
-      for (const s of traza.pasos[i]!.segmentos) {
+      for (const s of plan ? plan.pasos[i]! : traza.pasos[i]!.segmentos) {
         if (s.tipo !== 'rapido') corte = true;
         aplicar(vivo, s, tabla);
       }
+      if (plan && !vivo.incierta) for (const c of plan.noCabe[i] ?? []) anotar(vivo, 'noCabe', c.herramienta);
       cursor = i;
       if (corte && i > ultimaGuardada && ++cortesDesde >= cortesEntre) {
         cortesDesde = 0;

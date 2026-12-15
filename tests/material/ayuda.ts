@@ -36,3 +36,35 @@ export function trazaDe(segmentos: Segmento[]): Traza {
     })),
   };
 }
+
+export type Comp = 'ninguna' | 'izquierda' | 'derecha';
+
+/** Traza con estado de compensación y plano por paso (antes = el `despues` del paso anterior). */
+export function trazaConComp(pasos: { segs: Segmento[]; comp: Comp }[], plano: 'XY' | 'ZX' | 'YZ' = 'XY'): Traza {
+  let previo: Comp = 'ninguna';
+  return {
+    completa: true,
+    pasos: pasos.map((p, i) => {
+      const antes = { compRadio: previo, plano } as never;
+      const despues = { compRadio: p.comp, plano } as never;
+      previo = p.comp;
+      return { indiceBloque: i, ordenEjecucion: i, antes, despues, segmentos: p.segs, incidencias: [] };
+    }),
+  };
+}
+
+/** Contorno cerrado de la fresa (z fija) con entrada en rápido y salida con G40: lista de vértices. */
+export function perfilCompensado(vertices: [number, number][], comp: Comp, z: number, entrada: [number, number], salida: [number, number]): { segs: Segmento[]; comp: Comp }[] {
+  const [v0] = vertices as [[number, number]];
+  const pasos: { segs: Segmento[]; comp: Comp }[] = [
+    { segs: [lin3(entrada[0], entrada[1], z, entrada[0], entrada[1], z, { tipo: 'rapido' })], comp: 'ninguna' },
+    { segs: [lin3(entrada[0], entrada[1], z, v0[0], v0[1], z, { tipo: 'rapido' })], comp },
+  ];
+  for (let k = 1; k < vertices.length; k++) {
+    const a = vertices[k - 1]!, b = vertices[k]!;
+    pasos.push({ segs: [lin3(a[0], a[1], z, b[0], b[1], z)], comp });
+  }
+  const ult = vertices[vertices.length - 1]!;
+  pasos.push({ segs: [lin3(ult[0], ult[1], z, salida[0], salida[1], z, { tipo: 'rapido' })], comp: 'ninguna' });
+  return pasos;
+}
