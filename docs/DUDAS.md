@@ -468,7 +468,7 @@ Las pruebas completas, con programas ya escritos y normas de seguridad, están e
 ## D-060 · Haas torno · G81, G82 y G83: plano de vuelta, G98 y G99, R omitida y picoteo
 - Dónde: manual HAAS-TORNO, págs. 409-413 (G81, G82 y G83), 424 (G98 y G99) y 463 (ciclos predefinidos)
 - Qué no está claro: (1) a qué plano vuelve el ciclo al terminar: en la fresa G98 y G99 eligen entre el plano inicial y R, pero en el torno son avance por minuto y por vuelta; (2) el ejemplo O60821 de G82 (pág. 410) no lleva R aunque el listado la da como obligatoria; (3) G83 sin Q ni I: no se dice qué profundidad de picoteo usa.
-- Qué hace la herramienta mientras tanto: vuelve siempre a la Z inicial (la de la figura de cada ciclo); sin R toma la Z inicial como plano R y avisa; G83 sin Q ni I no se dibuja y lo avisa. Los tramos afectados llevan la marca de la duda.
+- Qué hace la herramienta mientras tanto: vuelve siempre a la Z inicial (la de la figura de cada ciclo); sin R no se dibuja el ciclo y avisa de que falta; G83 sin Q ni I no se dibuja y lo avisa. Los tramos afectados llevan la marca de la duda.
 - Cómo comprobarlo en la máquina: en el simulador gráfico, sin pieza, ejecutar `G81 Z-0.5 R0.1 F0.005`, `G82 Z-0.5 P1. F0.005` (sin R) y `G83 Z-0.5 F0.005`, con G98 y con G99, y mirar a qué Z vuelve la herramienta o qué alarma aparece.
 - Resultado: (pendiente)
 
@@ -510,7 +510,7 @@ Las pruebas completas, con programas ya escritos y normas de seguridad, están e
 ## D-066 · Haas torno · asteriscos y parámetros obligatorios de G74, G75, G76, G81 y G82 que los ejemplos no cumplen
 - Dónde: manual HAAS-TORNO, págs. 399-413 (listados y ejemplos de G74, G75, G76, G81, G82 y G83)
 - Qué no está claro: los asteriscos de «opcional» no coinciden entre el texto y el listado, y varios ejemplos omiten parámetros que el listado da como obligatorios (X en O60741, Z en O60751, R en el ejemplo de G82).
-- Qué hace la herramienta mientras tanto: marca como obligatorios los que no llevan asterisco en el texto, salvo los que los ejemplos del manual omiten, que son opcionales; G76 sin X, Z, U o W no se dibuja y lo avisa.
+- Qué hace la herramienta mientras tanto: marca como obligatorios los que no llevan asterisco en el texto, salvo los que los ejemplos del manual omiten, que son opcionales (la R de G82 sigue como obligatoria, pero solo da un aviso, D-060); G76 sin X, Z, U o W no se dibuja y lo avisa.
 - Cómo comprobarlo en la máquina: ejecutar cada ciclo omitiendo uno de esos parámetros en el simulador gráfico, sin pieza, y anotar si el control da alarma.
 - Resultado: (pendiente)
 

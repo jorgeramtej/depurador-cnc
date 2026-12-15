@@ -1,13 +1,13 @@
 # Depurador CNC
 
-Página web para que el alumnado de fabricación mecánica entienda los fallos de sus programas CNC. Se pega o se abre un programa y la herramienta dice en qué bloque está cada fallo, qué pasa, por qué y cómo corregirlo. También dibuja la trayectoria en 2D y en 3D.
+Página web para que el alumnado de fabricación mecánica entienda los fallos de sus programas CNC. Se pega o se abre un programa y la herramienta dice en qué bloque está cada fallo, qué pasa, por qué y cómo corregirlo. También dibuja la trayectoria en 2D y en 3D, y la pieza que va quedando según avanza el programa.
 
 | Control | Máquina | Ciclos que dibuja |
 |---|---|---|
 | Fagor 8055T | Torno | G66, G68, G69 y G81 a G89 |
-| Fagor 8055M | Fresadora | G69, G81 a G86 y G89 |
-| Haas | Torno | G70, G71 y G72 |
-| Haas | Fresadora | G73, G81 a G86 y G89 |
+| Fagor 8055M | Fresadora | G69, G81 a G89 |
+| Haas | Torno | G70 a G72, G74 a G76, G81 a G83, G90, G92 y G94 |
+| Haas | Fresadora | G12, G13, G73, G81 a G86 y G89 |
 
 Todo ocurre en el navegador: no hay servidor, ni cuentas, ni se envía ningún programa a ninguna parte.
 
@@ -22,6 +22,12 @@ Todo ocurre en el navegador: no hay servidor, ni cuentas, ni se envía ningún p
 El programa y los ajustes se guardan en el navegador de cada equipo. En un ordenador compartido, el siguiente alumno verá el último programa: guarda el tuyo con «Guardar».
 
 Cuando se publica una versión nueva, sale un aviso. Entra al cerrar todas las páginas del depurador y volver a abrirlo; recargar no basta.
+
+### Ver la pieza mecanizada
+
+Rellena el bruto y las herramientas en «Máquina y herramientas», y activa «Material» en la vista. Los ejemplos ya traen los suyos. Si a una herramienta le falta un dato (el diámetro de la broca o de la fresa, o la anchura de la de ranurar), lo que corta no se quita y la página lo dice.
+
+Es una aproximación: la punta de torno no tiene radio, y las brocas y fresas tienen el fondo plano. Sirve para ver la forma, no para medir.
 
 ## Prepararla en Windows 11
 
@@ -149,6 +155,7 @@ Un comportamiento visto en una máquina puede depender de sus parámetros. Anót
 |---|---|
 | `src/nucleo` | Lectura del programa y cálculo de la trayectoria |
 | `src/dialectos` | Datos de cada control: códigos, ciclos y sintaxis |
+| `src/material` | Cálculo de la pieza mecanizada |
 | `src/validador` | Reglas de diagnóstico (`E001`, `E002`…) |
 | `src/ui` | La página: editor, diagnósticos, vistas 2D y 3D |
 | `src/ejemplos` | Programas de ejemplo |

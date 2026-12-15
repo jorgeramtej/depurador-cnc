@@ -18,7 +18,7 @@ try {
       if (!nombre.startsWith(filtro)) continue;
       const id = control === 'haas-macros' ? 'haas-fresa' : control;
       const torno = id === 'fagor-8055t' || id === 'haas-torno';
-      const r = depurar(texto, id);
+      const r = depurar(texto, id, torno ? {} : { herramientas: [{ numero: 1, diametro: 10 }] });
       console.log(`\n## ${nombre}`);
       for (const d of r.diagnosticos) console.log(`  ${d.gravedad} ${d.codigo} L${d.indiceBloque + 1} ${d.idDuda ?? ''} ${d.que.slice(0, 190)}`);
       const s = r.contexto.traza.pasos.flatMap((p) => p.segmentos).filter((x) => x.deCiclo);

@@ -494,7 +494,9 @@ export function interpretar(p: Programa, d: Dialecto, o: OpcionesInterprete): Tr
       return conPosicion();
     }
     if (!tray) {
-      nota('noSimulado', `La trayectoria de ${e.movimiento} no se simula; no se dibuja el tramo.`);
+      // Torno Haas: tras G80 el grupo 01 se queda en G90, G92 o G94 sin ciclo, y el manual no dice cómo se mueve una cota suelta (D-061).
+      if (e.movimiento && d.estadoModal.ciclosDeMovimiento?.codigos.includes(e.movimiento)) nota('noSimulado', `G80 ha anulado el ciclo ${e.movimiento} y no hay otro movimiento activo: escribe G00 o G01 en el bloque. El manual no dice qué haría la máquina (D-061), así que no se dibuja el tramo.`);
+      else nota('noSimulado', `La trayectoria de ${e.movimiento} no se simula; no se dibuja el tramo.`);
       return conPosicion();
     }
     if (tray === 'rapido' || tray === 'lineal') {
