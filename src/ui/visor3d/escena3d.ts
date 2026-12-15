@@ -11,7 +11,7 @@
  * θ, el punto (Z, X) va a (Z, X·cos θ, X·sin θ).
  */
 import type { Posicion } from '../../nucleo/estado-modal';
-import { cajaPieza, type Escena, type TramoEscena } from '../visor2d/escena';
+import { cajaPieza, conMarcaPendiente, type Escena, type TramoEscena } from '../visor2d/escena';
 
 export type Punto3 = [number, number, number];
 
@@ -182,11 +182,10 @@ export function lineasResaltadas(g: Geometria3d, bloques: ReadonlySet<number>, p
   return g.lineas.filter((l) => bloques.has(l.indiceBloque));
 }
 
-/** Punto medio (por longitud) de cada línea pendiente de validar: ahí va la marca «?». */
+/** Punto medio (por longitud) de las líneas pendientes de validar que llevan la marca «?» (ver `conMarcaPendiente`). */
 export function marcasPendientes(g: Geometria3d): Punto3[] {
   const salida: Punto3[] = [];
-  for (const l of g.lineas) {
-    if (!l.pendiente || l.puntos.length < 2) continue;
+  for (const l of conMarcaPendiente(g.lineas.filter((x) => x.puntos.length >= 2))) {
     let total = 0;
     for (let k = 1; k < l.puntos.length; k++) total += distancia(l.puntos[k - 1]!, l.puntos[k]!);
     let resto = total / 2;

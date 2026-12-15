@@ -10,7 +10,7 @@
  */
 import { numeroEs } from '../../comun/formato';
 import type { Camara } from './camara';
-import { ejesDePlano, salidasDeVista, type Escena, type TramoEscena } from './escena';
+import { conMarcaPendiente, ejesDePlano, salidasDeVista, type Escena, type TramoEscena } from './escena';
 import { COLOR_INCIERTO, estiloHerramienta, type Marcador } from './paleta';
 import { dibujarMaterial, type MaterialDibujo } from './material2d';
 
@@ -419,8 +419,8 @@ export function dibujarEscena(ctx: CanvasRenderingContext2D, escena: Escena, cam
 
   // ---------------------------------------------------------------- pendiente de validar
   const pendientes: { x: number; y: number }[] = [];
-  for (const t of dibujados) {
-    if (!t.pendiente || pendientes.length >= MAX_PENDIENTES) continue;
+  for (const t of conMarcaPendiente(dibujados)) {
+    if (pendientes.length >= MAX_PENDIENTES) break;
     const p = t.puntos[Math.floor(t.puntos.length / 2)]!;
     const q = t.puntos.length === 2 ? t.puntos[1]! : p;
     const x = t.puntos.length === 2 ? X((p.h + q.h) / 2) : X(p.h);

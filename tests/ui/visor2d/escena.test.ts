@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { avisoNoDibujados, cajaPieza, construirEscena, cotaXEn, discretizarArco, resumenEscena, salidasDeVista, textoCoordenadas, type TramoEscena } from '../../../src/ui/visor2d/escena';
+import { avisoNoDibujados, cajaPieza, construirEscena, cotaXEn, discretizarArco, resumenEscena, salidasDeVista, textoCoordenadas, type TramoEscena, conMarcaPendiente } from '../../../src/ui/visor2d/escena';
 import { PALETA_HERRAMIENTAS, COLOR_INCIERTO } from '../../../src/ui/visor2d/paleta';
 import { depurar } from '../../../src/validador/depurar';
 import type { PasoTraza, Segmento, Traza } from '../../../src/nucleo/interprete';
@@ -321,5 +321,13 @@ describe('cotaXEn: X como la programó el alumno en ese punto', () => {
     const e = construirEscena({ pasos: [paso('diametro', 0, -10), paso('radio', -20, -30)], completa: true }, undefined, 'radio');
     expect(cotaXEn(e, -5, 11)).toBe('diametro');
     expect(cotaXEn(e, -25, 9)).toBe('radio');
+  });
+});
+
+describe('marcas «?» de pendiente de validar', () => {
+  const tramos = (n: number, indicePaso: number) => Array.from({ length: n }, () => ({ pendiente: true, indicePaso }));
+  it('una por tramo si son pocos y una por paso si son muchos', () => {
+    expect(conMarcaPendiente([...tramos(3, 0), { pendiente: false, indicePaso: 0 }])).toHaveLength(3);
+    expect(conMarcaPendiente([...tramos(60, 1), ...tramos(2, 2)])).toHaveLength(3);
   });
 });

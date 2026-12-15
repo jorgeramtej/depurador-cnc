@@ -54,6 +54,16 @@ describe('app montada', () => {
     expect(raiz.querySelector('.tarjeta--elegida')).toBeNull();
   });
 
+  it('al cambiar de máquina, el editor colorea los comentarios del control nuevo', () => {
+    const raiz = montar();
+    const sel = raiz.querySelector<HTMLSelectElement>('.campo--maquina select')!;
+    sel.value = 'haas-torno';
+    sel.dispatchEvent(new Event('change'));
+    abrirEjemplo(raiz, 'haas-casquillo');
+    const linea = [...raiz.querySelectorAll('.cm-line')].find((l) => l.textContent!.startsWith('(Bruto'))!;
+    expect(linea.querySelectorAll('span')).toHaveLength(1);
+  });
+
   it('el paso a paso se recoloca si el programa nuevo tiene menos pasos', () => {
     const raiz = montar();
     abrirEjemplo(raiz, 'eje-escalonado');

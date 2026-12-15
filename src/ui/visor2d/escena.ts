@@ -461,3 +461,23 @@ function distancia2Segmento(h: number, v: number, a: PuntoEscena, b: PuntoEscena
   const y = a.v + dv * t - v;
   return x * x + y * y;
 }
+
+/** A partir de este número de tramos pendientes en un mismo paso, basta una marca «?» para todos. */
+const MAX_MARCAS_POR_PASO = 4;
+
+/**
+ * Tramos pendientes de validar que llevan la marca «?». Un ciclo con muchos tramos pendientes (una cajera o un
+ * taladrado con picoteo) lleva solo una: decenas de marcas taparían la pieza sin decir nada más.
+ */
+export function conMarcaPendiente<T extends { pendiente: boolean; indicePaso: number }>(tramos: readonly T[]): T[] {
+  const porPaso = new Map<number, number>();
+  const pendientes = tramos.filter((t) => t.pendiente);
+  for (const t of pendientes) porPaso.set(t.indicePaso, (porPaso.get(t.indicePaso) ?? 0) + 1);
+  const puestos = new Set<number>();
+  return pendientes.filter((t) => {
+    if (porPaso.get(t.indicePaso)! <= MAX_MARCAS_POR_PASO) return true;
+    if (puestos.has(t.indicePaso)) return false;
+    puestos.add(t.indicePaso);
+    return true;
+  });
+}

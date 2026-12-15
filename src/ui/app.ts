@@ -781,7 +781,7 @@ export function iniciarApp(raiz: HTMLElement): void {
     const p = previo;
     previo = e;
     if (e.modoProyector !== p.modoProyector) aplicarProyector(e.modoProyector);
-    if (e.dialecto !== p.dialecto) { pintarEjemplos(); encajarTrasAnalisis = true; if (cursor.paso !== null) salirDeEjecucion(false); }
+    if (e.dialecto !== p.dialecto) { editor.ponerSintaxis(cargarDialecto(e.dialecto).sintaxis); pintarEjemplos(); encajarTrasAnalisis = true; if (cursor.paso !== null) salirDeEjecucion(false); }
     if (e.diagnosticoSeleccionado !== p.diagnosticoSeleccionado) {
       lista.seleccionar(e.diagnosticoSeleccionado);
       if (e.diagnosticoSeleccionado === null) editor.quitarResalte();

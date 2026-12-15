@@ -1,4 +1,4 @@
-import { Annotation, EditorState, StateEffect, StateField, type Extension } from '@codemirror/state';
+import { Annotation, Compartment, EditorState, StateEffect, StateField, type Extension } from '@codemirror/state';
 import {
   Decoration, EditorView, drawSelection, highlightActiveLine, highlightActiveLineGutter, highlightSpecialChars, keymap, lineNumbers,
   type DecorationSet,
@@ -37,6 +37,8 @@ export interface Editor {
   texto(): string;
   /** Sustituye todo el programa (cargar fichero o ejemplo). */
   ponerTexto(fuente: string): void;
+  /** Cambia el coloreado al de otro control (comentarios con «;» o entre paréntesis, palabras clave…). */
+  ponerSintaxis(sintaxis: SintaxisDialecto): void;
   /** Pinta los diagnósticos: subrayado y marca en el margen por gravedad. */
   ponerDiagnosticos(ds: Diagnostico[]): void;
   /** Lleva el cursor al rango, lo centra y resalta la línea. */
@@ -61,6 +63,7 @@ export interface Editor {
 }
 
 export function crearEditor(padre: HTMLElement, fuente: string, sintaxis: SintaxisDialecto, alCambiar: (texto: string) => void): Editor {
+  const lenguaje = new Compartment();
   const extensiones: Extension[] = [
     lineNumbers(),
     highlightActiveLineGutter(),
@@ -68,7 +71,7 @@ export function crearEditor(padre: HTMLElement, fuente: string, sintaxis: Sintax
     history(),
     drawSelection(),
     highlightActiveLine(),
-    lenguajeIso(sintaxis),
+    lenguaje.of(lenguajeIso(sintaxis)),
     resaltadoIso,
     lintGutter(),
     lineaSeleccionada,
@@ -101,6 +104,9 @@ export function crearEditor(padre: HTMLElement, fuente: string, sintaxis: Sintax
     texto: () => vista.state.doc.toString(),
     ponerTexto(f) {
       vista.dispatch({ changes: { from: 0, to: vista.state.doc.length, insert: f }, effects: marcarLinea.of(null) });
+    },
+    ponerSintaxis(s) {
+      vista.dispatch({ effects: lenguaje.reconfigure(lenguajeIso(s)) });
     },
     ponerDiagnosticos(ds) {
       vista.dispatch(setDiagnostics(vista.state, diagnosticosACodeMirror(vista.state.doc, ds)));
