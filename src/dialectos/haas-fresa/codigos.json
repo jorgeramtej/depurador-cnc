@@ -144,7 +144,8 @@
       "seccion": "7.1.4 G04 Tiempo de permanencia (Grupo 00)"
     },
     "estado": "verificado",
-    "notas": "Grupo 00: no modal (pág. 463). P: tiempo de espera en segundos o milisegundos (pág. 366). Los valores P son modales: sirven también a un ciclo fijo activo."
+    "notas": "Grupo 00: no modal (pág. 463). P: tiempo de espera en segundos o milisegundos (pág. 366). Los valores P son modales: sirven también a un ciclo fijo activo.",
+    "usoCotas": "parametros"
   },
   {
     "codigo": "G09",
@@ -186,7 +187,8 @@
       "seccion": "7.1.6 Desplazamientos de conjunto G10 (Grupo 00)"
     },
     "estado": "verificado",
-    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "usoCotas": "parametros"
   },
   {
     "codigo": "G12",
@@ -731,7 +733,8 @@
       "seccion": "7.1.23 G52 Establecer sistema de coordenadas de trabajo (Grupo 00 o 12)"
     },
     "estado": "verificado",
-    "notas": "Grupo 00 o 12 según el ajuste 33 (con FANUC, grupo 00) (pág. 392). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+    "notas": "Grupo 00 o 12 según el ajuste 33 (con FANUC, grupo 00) (pág. 392). No se simula: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "usoCotas": "parametros"
   },
   {
     "codigo": "G53",
@@ -970,7 +973,8 @@
       "seccion": "7.1.29 Opción de llamada a subprograma macro G65 (Grupo 00)"
     },
     "estado": "verificado",
-    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce)."
+    "notas": "Grupo 00: no modal (pág. 463). No se simula: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "usoCotas": "parametros"
   },
   {
     "codigo": "G66",

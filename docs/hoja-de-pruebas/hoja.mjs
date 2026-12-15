@@ -33,8 +33,8 @@ export const MAQUINAS = [
   {
     clave: 'fagor-8055m', nombre: 'Fresadora Alecop Odisea', control: 'Fagor 8055M', primero: 'la lectura de parámetros, M1 y M12',
     leer: {
-      titulo: 'Parámetros máquina: solo se leen, no se cambia nada', dudas: ['D-029', 'D-030', 'D-035', 'D-040'],
-      filas: [['IPLANE', 'plano al encender'], ['INCHES', 'unidades'], ['ISYSTEM', 'absolutas o incrementales'], ['IFEED', 'tipo de avance'], ['IMOVE', 'G00 o G01 al encender'], ['ICORNER', 'esquina al encender'], ['ILCOMP', 'compensación de longitud al encender'], ['INPOSW1 (eje Z)', 'aproximación en G83'], ['INPOSW2 (eje Z)', 'aproximación en G83'], ['SREVM05', 'inversión del giro en G84'], ['STOPTAP', 'paradas en G84']],
+      titulo: 'Parámetros máquina: solo se leen, no se cambia nada', dudas: ['D-029', 'D-030', 'D-035', 'D-040', 'D-073'],
+      filas: [['IPLANE', 'plano al encender'], ['INCHES', 'unidades'], ['ISYSTEM', 'absolutas o incrementales'], ['IFEED', 'tipo de avance'], ['IMOVE', 'G00 o G01 al encender'], ['ICORNER', 'esquina al encender'], ['ILCOMP', 'compensación de longitud al encender'], ['INPOSW1 (eje Z)', 'aproximación en G83'], ['INPOSW2 (eje Z)', 'aproximación en G83'], ['SREVM05', 'inversión del giro en G84'], ['STOPTAP', 'paradas en G84'], ['TOFFM06 (general)', 'cambio de herramienta con M06']],
     },
     pruebas: [
       P('M1', ['D-008', 'D-029'], 'Movimiento sin G00 ni G01', ['M1-sin-g00-ni-g01'], 'Haz un RESET, simula el programa y mira el bloque X20 Y5.', ['Va en rápido', 'Va con avance', 'Da error'], 'no dibuja el movimiento y avisa', { prioridad: true }),
@@ -57,7 +57,7 @@ export const MAQUINAS = [
     clave: 'haas-torno', nombre: 'Torno Haas TL-1', control: 'Haas NGC', primero: 'la lectura de ajustes, L2, L3, L8 y L9',
     leer: {
       titulo: 'Ajustes: anota el valor antes de tocar nada', dudas: ['D-045', 'D-046', 'D-048', 'D-054'],
-      filas: [['Ajuste 9', 'pulgadas o milímetros'], ['Ajuste 33', 'Fanuc o Haas'], ['Ajuste 285', 'X en diámetros o radios'], ['Ajuste 286', 'profundidad de pasada sin D'], ['Ajuste 287', 'retirada en G71 y G72'], ['Ajuste 22', 'retroceso en G74 y G75'], ['Ajustes 95 y 96', 'chaflán de salida de la rosca'], ['Ajustes 99 y 289', 'corte mínimo y acabado de la rosca']],
+      filas: [['Ajuste 9', 'pulgadas o milímetros'], ['Ajuste 33', 'Fanuc o Haas'], ['Ajuste 285', 'X en diámetros o radios'], ['Ajuste 286', 'profundidad de pasada sin D'], ['Ajuste 287', 'retirada en G71 y G72'], ['Ajuste 22', 'retroceso en G74 y G75'], ['Ajustes 95 y 96', 'chaflán de salida de la rosca'], ['Ajustes 99 y 289', 'corte mínimo y acabado de la rosca'], ['Ajuste 232', 'P de G76 por defecto']],
     },
     pruebas: [
       P('L2', ['D-054', 'D-055'], 'G71 y G70: retirada y bloques P a Q', ['L2-g71-g70'], 'a) En cada retirada a 45°, ¿cuánto sube X? b) Entre el G71 y el G70, ¿recorre el perfil N10-N20? c) Repítelo con otro valor del ajuste 287 y anota si cambia a).', ['a) X sube ______', 'b) No lo recorre', 'b) Sí lo recorre', 'c) Cambia a ______'], 'X sube 3 (la D de 1,5 en radio) y no recorre el perfil entre los dos ciclos', { prioridad: true, restaurar: 'ajuste 287' }),
@@ -70,7 +70,7 @@ export const MAQUINAS = [
       P('L9', ['D-061'], 'G90 repetido y G80', ['L9-g90-repetido'], 'Simula en bloque a bloque. ¿«X26.» repite el ciclo? ¿Desde qué punto? Tras G80, ¿qué hace «X24.»?', ['X26 repite desde X32 Z2', 'X26 repite desde X ____ Z ____', 'X24 repite el ciclo', 'X24 va en rápido', 'X24 va con avance', 'Alarma n.º ______'], 'X26 repite desde X32 Z2; X24 no lo dibuja y avisa', { prioridad: true }),
       P('L10', ['D-062'], 'G94 con K', ['L10-g94-con-k'], '¿La cara sale inclinada? Anota dónde empieza y dónde acaba el corte.', ['Empieza en X ____ Z ____', 'Acaba en X ____ Z ____', 'Alarma n.º ______'], 'corta de X32 Z-2 a X10 Z0'),
       P('L11', ['D-063'], 'G92: chaflán de salida', ['L11a-g92-m23', 'L11b-g92-m24'], 'a) ¿Dónde empieza el chaflán de salida y dónde acaba? b) ¿Sale sin chaflán?', ['a) Empieza en Z ______', 'a) Acaba en X ____ Z ____', 'b) Sin chaflán', 'b) Con chaflán'], 'a) de X28 Z-18,5 a X31 Z-20; b) sin chaflán'),
-      P('L12', ['D-064'], 'G76: P y A', ['L12a-g76-sin-p', 'L12b-g76-p1-a60', 'L12c-g76-p2-a60', 'L12d-g76-p4-a60'], 'Cuenta las pasadas de cada uno y mira si cada pasada empieza en la misma Z o se desplaza.', ['a) Pasadas ____', 'a) Alarma n.º ____', 'b) Pasadas ____ hacia Z+ / Z-', 'c) Pasadas ____ hacia Z+ / Z-', 'd) Pasadas ____ hacia Z+ / Z-'], 'a) 15 pasadas sin desplazarse; b) 15 desplazadas hacia Z+; c) 15 y d) 4 sin desplazarse'),
+      P('L12', ['D-064'], 'G76: P y A', ['L12a-g76-sin-p', 'L12b-g76-p1-a60', 'L12c-g76-p2-a60', 'L12d-g76-p4-a60'], 'Cuenta las pasadas de cada uno y mira si cada pasada empieza en la misma Z o se desplaza.', ['a) Pasadas ____', 'a) Alarma n.º ____', 'b) Pasadas ____ hacia Z+ / Z-', 'c) Pasadas ____ hacia Z+ / Z-', 'd) Pasadas ____ hacia Z+ / Z-'], 'a) 15 pasadas sin desplazarse; b) 15, cada una más hacia Z-, y la última acaba en Z-26; c) 15 y d) 4 sin desplazarse'),
       P('L13', ['D-065', 'D-066'], 'G74 y G75 con D', ['L13a-g74-sin-x', 'L13b-g75-sin-z'], 'Al llegar al fondo, ¿hacia dónde se separa? ¿Dónde acaba el ciclo? ¿Cuánto retrocede en cada picoteo?', ['a) Se separa hacia X ______', 'a) Acaba en X ____ Z ____', 'b) Se separa hacia Z ______', 'b) Acaba en X ____ Z ____', 'Retroceso ______', 'Alarma n.º ______'], 'a) se separa a X22 y acaba en X20 Z2; b) se separa a Z-14 y acaba en X32 Z-15; sin retroceso entre picoteos'),
       P('L14', ['D-072'], 'T con una sola cifra', ['L14-t1'], '¿Qué herramienta y qué corrector quedan activos tras T1?', ['Herramienta ____, corrector ____', 'Alarma n.º ______'], 'herramienta 1, sin cambiar el corrector'),
     ],

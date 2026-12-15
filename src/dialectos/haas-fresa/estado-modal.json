@@ -162,6 +162,14 @@
       "seccion": "7.5 Cancelación de un ciclo enlatado: G80; G00 y G01 también lo cancelan"
     }
   },
+  "cambioDeHerramienta": {
+    "codigo": "M06",
+    "referencia": {
+      "manual": "HAAS-FRESA",
+      "pagina": 245,
+      "seccion": "5.24 Funciones de la herramienta (Tnn)"
+    }
+  },
   "destinoS": {},
   "correctorLongitud": {
     "letra": "H",

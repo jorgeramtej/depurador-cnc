@@ -15,7 +15,7 @@ const fresa = (e: ReturnType<ReturnType<typeof simularPieza>['hasta']>): PiezaFr
   return e.pieza;
 };
 
-const TABLA: Herramienta[] = [{ numero: 1 }, { numero: 2, tipo: 'ranurar', ancho: 3 }, { numero: 3, tipo: 'broca', diametro: 10 }];
+const TABLA: Herramienta[] = [{ numero: 1, tipo: 'exterior' }, { numero: 2, tipo: 'ranurar', ancho: 3 }, { numero: 3, tipo: 'broca', diametro: 10 }];
 
 describe('simularPieza (torno)', () => {
   const pasadas = Array.from({ length: 30 }, (_, k) => lin(2, 24.5 - k * 0.5, -40, 24.5 - k * 0.5));

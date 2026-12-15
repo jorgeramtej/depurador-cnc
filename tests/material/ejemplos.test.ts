@@ -7,6 +7,7 @@ import { BARRA } from './ayuda';
 
 const BRUTO_TORNO: Bruto = { tipo: 'cilindro', diametro: 60, longitud: 100, zCara: 2, zAmarre: -60 };
 const BRUTO_FRESA: Bruto = { tipo: 'prisma', min: { x: 0, y: 0, z: -20 }, max: { x: 100, y: 60, z: 0 } };
+const EXTERIORES: Herramienta[] = [1, 2, 3].map((numero) => ({ numero, tipo: 'exterior' }));
 const FRESAS: Herramienta[] = [1, 2, 3, 4, 5, 6].map((numero) => ({ numero, diametro: 6 }));
 
 function simular(id: string, bruto: Bruto, herramientas: Herramienta[]) {
@@ -33,7 +34,7 @@ describe('ejemplos de la aplicación', () => {
   });
 
   it('torno: el eje escalonado queda con Ø30 hasta Z-25 y Ø48 hasta Z-40', () => {
-    const e = simular('eje-escalonado', BARRA, []);
+    const e = simular('eje-escalonado', BARRA, EXTERIORES);
     if (e.tipo !== 'torno') throw new Error('torno');
     expect(e.pieza.radioExteriorEn(0.5)).toBe(0); // refrentado: la cara queda en Z0
     expect(e.pieza.radioExteriorEn(-5)).toBeCloseTo(15, 1);
@@ -44,7 +45,7 @@ describe('ejemplos de la aplicación', () => {
   });
 
   it('torno: el tornillo M20 tiene la rosca (valles) en su tramo', () => {
-    const e = simular('rosca-m20', BRUTO_TORNO, []);
+    const e = simular('rosca-m20', BRUTO_TORNO, EXTERIORES);
     if (e.tipo !== 'torno') throw new Error('torno');
     expect(e.pieza.radioExteriorEn(-5)).toBeLessThan(10);
   });

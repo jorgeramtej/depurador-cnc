@@ -68,7 +68,7 @@ describe('solidoRevolucion', () => {
 
   it('un escalón tiene aristas vivas (normales axiales y radiales) y un taladro mira al eje', () => {
     const p = new PiezaTorno(BARRA);
-    p.quitar(lin(2, 15, -20, 15), { numero: 1 });
+    p.quitar(lin(2, 15, -20, 15), { numero: 1, tipo: 'exterior' });
     p.quitar(lin(2, 0, -30, 0), { numero: 2, tipo: 'broca', diametro: 10 });
     const m = solidoRevolucion(p.revolucion());
     expect(mal(m)).toBe(0);

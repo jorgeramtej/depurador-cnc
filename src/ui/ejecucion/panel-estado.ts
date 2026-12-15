@@ -141,6 +141,8 @@ const CAMPOS: readonly DefCampo[] = [
   {
     clave: 'herramienta', etiqueta: 'Herramienta',
     texto: (e) => {
+      // Fresa Haas: la T espera al M06.
+      if (e.reglas.cambioDeHerramienta && e.herramientaPreparada !== null) return `${e.herramienta === null ? 'ninguna en el husillo' : `T${numeroEs(e.herramienta)}`}; T${numeroEs(e.herramientaPreparada)} preparada, a falta de ${e.reglas.cambioDeHerramienta.codigo}`;
       if (e.herramienta === null) return e.corrector === null ? SIN_DEFINIR : `sin definir, corrector D${numeroEs(e.corrector)}`;
       // Torno Haas: el corrector va dentro de la T (T101), sin letra propia.
       if (e.reglas.herramientaConCorrector) return `T${numeroEs(e.herramienta)}, ${e.corrector ? `corrector ${numeroEs(e.corrector)}` : 'sin corrector'}`;

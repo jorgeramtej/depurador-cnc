@@ -46,7 +46,7 @@ export const RESUMEN_DUDAS: Readonly<Record<string, string>> = {
   'D-061': 'el manual no dice qué conservan G90, G92 y G94 entre bloques ni si G80 los anula',
   'D-062': 'el texto de G94 pone K en X y su listado y su figura lo ponen en Z',
   'D-063': 'el manual no describe el chaflán de salida de G76 y G92, cómo sale el ciclo ni el paso con G98',
-  'D-064': 'el manual no dice qué hace G76 sin P, el recorrido de P2 y P4, el lado del flanco con A ni el ajuste 86',
+  'D-064': 'G76 sin P depende del ajuste 232 de la máquina, y el manual no dice el recorrido de P2 y P4, en qué Z acaban las pasadas con A ni qué es el ajuste 86',
   'D-065': 'el manual no dice hacia dónde se separa D en G74 y G75, dónde acaban ni cuánto retrocede el picoteo',
   'D-066': 'los asteriscos y los obligatorios de G74, G75, G76, G81 y G82 no coinciden con sus ejemplos',
   'D-067': 'las figuras de G87 y G88 muestran enlaces redondeados, entrada y salida tangenciales y el sentido de J sin dar radios ni más detalle, y no se dice qué cambia con L negativa',
@@ -55,6 +55,7 @@ export const RESUMEN_DUDAS: Readonly<Record<string, string>> = {
   'D-070': 'la figura F7.7 de G12 y G13 no muestra la entrada, la salida ni la vuelta al centro, no se dice dónde acaba la herramienta y D puede ser radio o diámetro',
   'D-071': 'el manual no dice qué paso usa G12 o G13 con K sin Q, qué hace L0 ni L con G90, si siguen en XY con G18 o G19, ni qué hace X o Y en su bloque',
   'D-072': 'el manual solo describe la T de cuatro cifras (Tnnoo) y no dice qué hace una T de una o dos',
+  'D-073': 'el manual no dice con qué herramienta corta el 8055M entre una T y su M06',
   'D-039': 'el manual dice que G79 no admite más funciones en su bloque, pero no dice si el CNC da error o las ignora',
 };
 

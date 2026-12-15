@@ -14,14 +14,14 @@ import { puntosDelTramo } from './trayectos';
  * dibuja es la programada. El error de forma es como mucho una rodaja (0,1 mm; más ancha si
  * el bruto pasa de 400 mm de largo, porque hay 4000 rodajas como máximo).
  *
- * Qué quita cada tramo de trabajo según el `tipo` de la herramienta T (sin tabla o sin tipo,
- * 'exterior'; sin tipo, los ciclos de ranurar G88 y G89 del 8055T se tratan como 'ranurar'):
+ * Qué quita cada tramo de trabajo según el `tipo` de la herramienta T (sin tabla o sin tipo
+ * no se quita nada, 'sinTipo'; los ciclos de ranurar G88 y G89 del 8055T se tratan como 'ranurar'):
  * - exterior: en cada rodaja que barre, todo el radio ≥ el de la trayectoria (el menor dentro de
  *   la rodaja). Un tramo de REFRENTADO (Z constante o hacia +Z, |x| disminuye y más radial que
  *   axial) quita además hacia +Z, hasta LONGITUD_FILO, todo lo que tenga radio ≥ el de la punta
  *   (las creces de la cara). Excepción, el HOMBRO: si la herramienta llega a ese punto
- *   cilindrando hacia −Z por la superficie del material (la pasada anterior es axial, entra
- *   en el material más de UMBRAL_HOMBRO y acaba donde empieza este tramo), el tramo es un escalón
+ *   siguiendo el perfil (los tramos seguidos anteriores, rectos, inclinados o en arco, suman más
+ *   de UMBRAL_HOMBRO hacia −Z dentro del material y este lo sigue teniendo justo detrás), es un escalón
  *   hacia dentro de un contorno descendente y el material de +Z pertenece a la pieza: no se
  *   limpia hacia +Z. Límite: un refrentado que parte justo del radio del bruto tras un
  *   avance de más de UMBRAL_HOMBRO dentro del material se toma por hombro.
@@ -79,10 +79,8 @@ interface UltimoCorte {
   herramienta: number | null;
   z: number;
   r: number;
-  /** El último tramo iba cilindrando hacia −Z. */
-  axialMenosZ: boolean;
-  /** mm de su recorrido en Z que estaban dentro del bruto. */
-  enMaterial: number;
+  /** mm que lleva avanzados hacia −Z dentro del bruto desde que empezó esta serie de tramos seguidos. */
+  avance: number;
 }
 
 type Rodaja = readonly number[];
@@ -226,7 +224,7 @@ export class PiezaTorno {
     const sobreEje = rMax <= TOLERANCIA_EJE;
     const hayZ = zhi - zlo > EPS_Z;
     const ciclo = tramo.deCiclo;
-    const tipo = herramienta?.tipo ?? (ciclo !== undefined && CICLOS_RANURA.has(ciclo) ? 'ranurar' : 'exterior');
+    const tipo = herramienta?.tipo ?? (ciclo !== undefined && CICLOS_RANURA.has(ciclo) ? 'ranurar' : undefined);
     const nTool = tramo.herramienta;
 
     const previo = this.ultimo;
@@ -253,23 +251,40 @@ export class PiezaTorno {
       this.ranurar(pts, ancho, ciclo);
       return null;
     }
+    if (tipo === undefined) return this.tocaMaterial(pts) ? 'sinTipo' : null; // en el aire no hay nada que avisar
     this.punta(pts, tipo === 'interior', previo, nTool);
     return null;
+  }
+
+  /** ¿Pasa la punta por dentro del material en algún punto del recorrido? */
+  private tocaMaterial(pts: PuntaZR[]): boolean {
+    for (let k = 0; k + 1 < pts.length; k++) {
+      const A = pts[k]!, B = pts[k + 1]!;
+      const n = Math.max(1, Math.ceil(Math.hypot(B.z - A.z, B.r - A.r) / Math.max(this.ancho, 0.1)));
+      for (let q = 0; q <= n; q++) {
+        const z = A.z + ((B.z - A.z) * q) / n, rr = A.r + ((B.r - A.r) * q) / n;
+        if (z <= this.zMin + EPS_Z || z >= this.zMax - EPS_Z) continue;
+        const iv = this.rodajas[this.indice(z)]!;
+        for (let i = 0; i < iv.length; i += 2) if (rr > iv[i]! + 1e-3 && rr < iv[i + 1]! - 1e-3) return true;
+      }
+    }
+    return false;
   }
 
   /** Recuerda cómo acabó el tramo, para reconocer después un hombro. */
   private registrarUltimo(herramienta: number | null, pts: PuntaZR[], zlo: number, zhi: number): void {
     const a = pts[0]!, b = pts[pts.length - 1]!;
-    const dz = b.z - a.z, dr = b.r - a.r;
-    const dentro = Math.max(0, Math.min(zhi, this.zMax) - Math.max(zlo, this.zMin));
-    this.ultimo = { herramienta, z: b.z, r: b.r, axialMenosZ: dz < -EPS_Z && Math.abs(dz) > Math.abs(dr), enMaterial: dentro };
+    const p = this.ultimo;
+    const seguido = p !== null && p.herramienta === herramienta && Math.hypot(p.z - a.z, p.r - a.r) <= 0.01;
+    const dentro = b.z < a.z - EPS_Z ? Math.max(0, Math.min(zhi, this.zMax) - Math.max(zlo, this.zMin)) : 0;
+    this.ultimo = { herramienta, z: b.z, r: b.r, avance: (seguido ? p.avance : 0) + dentro };
   }
 
-  /** ¿La herramienta llega a (z, r) cilindrando por la superficie del material? */
+  /** ¿La herramienta llega a (z, r) siguiendo el perfil, con material de la pieza justo detrás (hacia +Z)? */
   private esHombro(previo: UltimoCorte | null, herramienta: number | null, z: number, r: number): boolean {
     if (!previo || previo.herramienta !== herramienta) return false;
     if (Math.hypot(previo.z - z, previo.r - r) > 0.01) return false;
-    if (!previo.axialMenosZ || previo.enMaterial < UMBRAL_HOMBRO) return false;
+    if (previo.avance < UMBRAL_HOMBRO) return false;
     const j = this.indice(z + this.ancho / 2);
     return this.radioExteriorRodaja(j) >= r - 0.05;
   }
@@ -357,7 +372,7 @@ export class PiezaTorno {
   }
 
   /** Rosca en anillos sobre la retícula de múltiplos del paso. */
-  private roscar(pts: PuntaZR[], paso: number, tipo: string): void {
+  private roscar(pts: PuntaZR[], paso: number, tipo: string | undefined): void {
     for (let k = 0; k + 1 < pts.length; k++) {
       const A = pts[k]!, B = pts[k + 1]!;
       const dz = B.z - A.z;

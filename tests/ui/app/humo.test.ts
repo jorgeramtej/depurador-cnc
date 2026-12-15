@@ -64,6 +64,13 @@ describe('app montada', () => {
     expect(linea.querySelectorAll('span')).toHaveLength(1);
   });
 
+  it('abrir otro ejemplo tras recargar la página no pregunta si los datos son los de un ejemplo', () => {
+    abrirEjemplo(montar(), 'eje-escalonado');
+    vi.mocked(window.confirm).mockClear();
+    abrirEjemplo(montar(), 'rosca-m20');
+    expect(window.confirm).not.toHaveBeenCalled();
+  });
+
   it('el paso a paso se recoloca si el programa nuevo tiene menos pasos', () => {
     const raiz = montar();
     abrirEjemplo(raiz, 'eje-escalonado');

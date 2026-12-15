@@ -79,7 +79,14 @@ export function compensarTraza(traza: Traza, herramientas: ReadonlyMap<number, H
     const paso = traza.pasos[i]!;
     const a = paso.antes?.compRadio ?? 'ninguna', d = paso.despues?.compRadio ?? 'ninguna';
     if (paso.segmentos.every((s) => s.deCiclo !== undefined)) continue;
-    if (a === 'ninguna' && d === 'ninguna') { cerrar(null); continue; }
+    if (a === 'ninguna' && d === 'ninguna') {
+      // G40 solo en su bloque: la salida es el primer paso que se mueve después en el plano; si antes sube, sube donde está.
+      if (g) {
+        const items = itemsDe(i, paso.segmentos, g);
+        if (items.every((it) => it.tipo !== 'plano')) g.items.push(...items); else cerrar(i);
+      }
+      continue;
+    }
     if (d === 'ninguna') { cerrar(i); continue; } // paso de salida (G40)
     const lado: 1 | -1 = d === 'izquierda' ? 1 : -1;
     const plano = paso.despues?.plano ?? 'XY';

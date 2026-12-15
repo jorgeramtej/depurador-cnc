@@ -407,7 +407,9 @@ export function iniciarApp(raiz: HTMLElement): void {
   /** Un ejemplo trae su bruto y sus herramientas: si el alumno ha puesto los suyos, se pregunta antes de cambiarlos. */
   function puedeSustituirPieza(): boolean {
     const { bruto, herramientas } = almacen.obtener();
-    const igual = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+    // Sin depender del orden de los campos, que cambia al guardar y volver a leer.
+    const igual = (a: unknown, b: unknown): boolean => a === b || (typeof a === 'object' && typeof b === 'object' && a !== null && b !== null
+      && [...new Set([...Object.keys(a), ...Object.keys(b)])].every((k) => igual((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k])));
     const propioBruto = bruto !== undefined && !EJEMPLOS.some((e) => igual(e.contexto.bruto, bruto));
     const propiasHerramientas = herramientas.length > 0 && !EJEMPLOS.some((e) => igual(e.contexto.herramientas, herramientas));
     if (!propioBruto && !propiasHerramientas) return true;

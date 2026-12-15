@@ -21,6 +21,8 @@ export interface EstadoModal {
   /** Código del traslado de origen activo (G54-G57…). */
   origen: string | null;
   herramienta: number | null;
+  /** T preparada a la espera del cambio (`cambioDeHerramienta`, fresa Haas: M06); null si no hay. */
+  herramientaPreparada: number | null;
   corrector: number | null;
   /** Corrector de longitud activo (H de G43/G44 en la fresa Haas, pág. 380); null sin compensación o sin la regla del dialecto. */
   correctorLongitud: number | null;
@@ -230,7 +232,8 @@ export function aplicarPalabras(e: EstadoModal, palabras: readonly Palabra[], co
     const campo = PALABRA_A_CAMPO[p.letra];
     if (campo) {
       const v = valorDe(p, e, avisos);
-      if (v !== null && campo === 'herramienta' && e.reglas.herramientaConCorrector && v >= 100) {
+      if (v !== null && campo === 'herramienta' && e.reglas.cambioDeHerramienta) nuevo.herramientaPreparada = v;
+      else if (v !== null && campo === 'herramienta' && e.reglas.herramientaConCorrector && v >= 100) {
         // Tnnoo: herramienta nn y corrector oo. Con una o dos cifras el manual no dice qué es: se deja como herramienta (D-072).
         nuevo.herramienta = Math.floor(v / 100);
         nuevo.corrector = v % 100;
@@ -242,6 +245,11 @@ export function aplicarPalabras(e: EstadoModal, palabras: readonly Palabra[], co
       if (destinoS === 'limiteRpm') nuevo.limiteRpm = v;
       else nuevo.velocidad = v;
     }
+  }
+  const cambio = e.reglas.cambioDeHerramienta;
+  if (cambio && nuevo.herramientaPreparada !== null && codigos.some((c) => c.codigo === cambio.codigo)) {
+    nuevo.herramienta = nuevo.herramientaPreparada;
+    nuevo.herramientaPreparada = null;
   }
   return { estado: nuevo, avisos };
 }
@@ -269,6 +277,7 @@ export function estadoInicial(d: Dialecto, config: Record<string, string>): Esta
     compLongitud: false,
     origen: null,
     herramienta: null,
+    herramientaPreparada: null,
     corrector: null,
     correctorLongitud: null,
     avance: null,

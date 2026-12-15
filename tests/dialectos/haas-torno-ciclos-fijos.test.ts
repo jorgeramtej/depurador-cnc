@@ -140,17 +140,24 @@ describe('G76 (págs. 405-408)', () => {
     const s = deCiclo(t, 'G76').filter((x) => x.tipo === 'lineal');
     expect(s[0].hasta.x / 25.4).toBeCloseTo(0.5 - 0 , 4);
   });
-  it('con A60 las pasadas se desplazan h·tan(30°) en Z (D-064)', () => {
+  it('con A60 cada pasada avanza en el sentido del roscado (corta el borde delantero, pág. 407) y la última acaba en Z (D-064)', () => {
     const t = ejecutar(`${PRE}M24\nG00 X1.1 Z0.2\nG76 X0.913 Z-0.85 K0.042 D0.0115 F0.0714 A60`);
     const primera = deCiclo(t, 'G76')[0];
-    expect(primera.hasta.z / 25.4).toBeCloseTo(0.2 + 0.0115 * Math.tan(Math.PI / 6), 4);
+    expect(primera.hasta.z / 25.4).toBeCloseTo(0.2 + (0.042 - 0.0115) * Math.tan(Math.PI / 6), 4);
+    const finales = deCiclo(t, 'G76').filter((s) => s.tipo === 'lineal').map((s) => s.hasta.z / 25.4);
+    for (let k = 1; k < finales.length; k++) expect(finales[k]!).toBeLessThan(finales[k - 1]!);
+    expect(finales.at(-1)).toBeCloseTo(-0.85, 4);
     expect(incidencias(t).some((i) => i.idDuda === 'D-064')).toBe(true);
   });
   it('parámetros no válidos o sin posibilidad de dibujar', () => {
     const tipos = (g: string) => incidencias(ejecutar(`${PRE}G00 X1.1 Z0.2\n${g}`)).map((i) => i.tipo);
     expect(tipos('G76 X0.913 Z-0.85 K0.042 D0 F0.0714')).toContain('cicloInvalido');
     expect(tipos('G76 X0.913 Z-0.85 K-0.042 D0.01 F0.0714')).toContain('cicloInvalido');
-    expect(tipos('G76 X0.913 Z-0.85 K0.042 D0.01 F0.0714 P5')).toContain('cicloInvalido');
+    // P fuera de 1 a 4: manda el ajuste 232 (pág. 526), no es un error.
+    expect(tipos('G76 X0.913 Z-0.85 K0.042 D0.01 F0.0714 P5')).not.toContain('cicloInvalido');
+    const p5 = `${PRE}G00 X1.1 Z0.2\nG76 X0.913 Z-0.85 K0.042 D0.014 F0.0714 P5`;
+    const pasadas = (cfg?: Record<string, string>) => deCiclo(ejecutar(p5, cfg), 'G76').filter((s) => s.tipo === 'rapido' && s.hasta.x < s.desde.x).length;
+    expect(pasadas({ ajuste232: '3' })).toBeLessThan(pasadas());
     expect(tipos('G76 X0.913 Z-0.85 K0.042 D0.01 F0.0714 A121')).toContain('cicloInvalido');
     expect(tipos('G76 Z-0.85 K0.042 D0.01 F0.0714')).toContain('noSimulado');
     expect(tipos('G76 X0.913 K0.042 D0.01 F0.0714')).toContain('noSimulado');

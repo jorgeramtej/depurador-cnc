@@ -45,7 +45,7 @@ export function columnaHabilitada(c: Pick<Columna, 'paraTipo'>, h: Pick<Herramie
   return c.paraTipo === undefined || h.tipo === c.paraTipo;
 }
 
-export const AYUDA_TORNO = 'Tipo, diámetro de la broca y ancho de la plaquita sirven para dibujar la pieza mecanizada: sin ellos, lo que corta esa herramienta no se quita de la pieza. '
+export const AYUDA_TORNO = 'Tipo, diámetro de la broca y ancho de la plaquita sirven para dibujar la pieza mecanizada: sin ellos, lo que corta esa herramienta no se quita de la pieza. En la de ranurar, la cota Z programada es la de la esquina izquierda de la plaquita (la del lado del plato); si la tuya se calibra por la derecha, la ranura saldrá desplazada su ancho. '
   + 'El factor de forma F indica la forma de la herramienta y cómo se ha calibrado (F0 a F10; F10 para brocas) según el manual, pág. 335.';
 export const AYUDA_FRESA = 'El diámetro de la fresa (o de la broca) sirve para dibujar la pieza mecanizada: sin él, lo que corta esa herramienta no se quita de la pieza.';
 
@@ -56,7 +56,7 @@ export const AYUDA_FRESA = 'El diámetro de la fresa (o de la broca) sirve para 
 export function tablaHerramientas(almacen: Almacen): HTMLElement {
   const cuerpo = el('tbody');
   const caja = el('div', { class: 'herramientas' });
-  const vacia = el('p', { class: 'campo-ayuda' }, 'Sin tabla, no se comprueba si las herramientas existen ni si tienen radio de punta, y no se dibuja la pieza mecanizada.');
+  const vacia = el('p', { class: 'campo-ayuda' }, 'Sin tabla, no se comprueba si las herramientas existen ni si tienen radio de punta, y lo que cortan no se quita de la pieza.');
   const anadir = el('button', { type: 'button', class: 'boton boton--secundario' }, 'Añadir herramienta');
   const cabeza = el('tr');
   const ayuda = el('p', { class: 'campo-ayuda' });

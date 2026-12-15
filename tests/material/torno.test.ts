@@ -3,7 +3,8 @@ import { PiezaTorno } from '../../src/material/torno';
 import type { Herramienta } from '../../src/validador/regla';
 import { arco, BARRA, lin, rap } from './ayuda';
 
-const T = (extra: Partial<Herramienta> = {}): Herramienta => ({ numero: 1, ...extra });
+const T = (extra: Partial<Herramienta> = {}): Herramienta => ({ numero: 1, tipo: 'exterior', ...extra });
+const SIN_TIPO: Herramienta = { numero: 1 };
 const nuevo = (): PiezaTorno => new PiezaTorno(BARRA);
 const cerca = (a: number, b: number, tol = 0.15): void => expect(Math.abs(a - b)).toBeLessThanOrEqual(tol);
 
@@ -100,9 +101,9 @@ describe('PiezaTorno: ranurar, taladrar y roscar', () => {
   });
   it('un ciclo G88 sin tipo se trata como ranurar y pide el ancho', () => {
     const p = nuevo();
-    expect(p.quitar(lin(-20, 26, -20, 15, { deCiclo: 'G88' }), T())).toBe('sinAncho');
+    expect(p.quitar(lin(-20, 26, -20, 15, { deCiclo: 'G88' }), SIN_TIPO)).toBe('sinAncho');
     expect(p.version).toBe(0);
-    expect(p.quitar(lin(-20, 26, -20, 15, { deCiclo: 'G88' }), T({ ancho: 3 }))).toBeNull();
+    expect(p.quitar(lin(-20, 26, -20, 15, { deCiclo: 'G88' }), { ...SIN_TIPO, ancho: 3 })).toBeNull();
     expect(p.radioExteriorEn(-19)).toBe(15);
   });
   it('tronzado: la plaquita llega a X0 y separa la pieza', () => {
@@ -133,7 +134,7 @@ describe('PiezaTorno: ranurar, taladrar y roscar', () => {
   });
   it('un ciclo de taladrado a X0 es una broca aunque la tabla no diga el tipo', () => {
     const p = nuevo();
-    p.quitar(lin(2, 0, -10, 0, { deCiclo: 'G83' }), T({ diametro: 6 }));
+    p.quitar(lin(2, 0, -10, 0, { deCiclo: 'G83' }), { ...SIN_TIPO, diametro: 6 });
     expect(p.intervalosEn(-5)).toEqual([[3, 25]]);
   });
   it('broca fuera del eje o sin diámetro: no quita y dice por qué', () => {
@@ -210,5 +211,34 @@ describe('PiezaTorno: consultas', () => {
     expect(c.version).toBeGreaterThan(p.version);
     expect(p.radioExteriorEn(-10)).toBe(20);
     expect(c.radioExteriorEn(-10)).toBe(10);
+  });
+});
+
+describe('PiezaTorno: hallazgos de la revisión de la fase 6', () => {
+  it('sin tipo no quita nada y lo dice; en el aire no avisa', () => {
+    const p = nuevo();
+    expect(p.quitar(lin(2, 10, -30, 10), SIN_TIPO)).toBe('sinTipo');
+    expect(p.quitar(lin(2, 10, -30, 10))).toBe('sinTipo');
+    expect(p.radioExteriorEn(-10)).toBe(25);
+    expect(p.quitar(lin(2, 30, -30, 30), SIN_TIPO)).toBeNull();
+  });
+  it('chaflán o collar corto seguidos de una bajada: el material de delante se conserva', () => {
+    const a = nuevo();
+    for (const t of [lin(2, 20, -20, 20), lin(-20, 20, -21, 19), lin(-21, 19, -21, 15), lin(-21, 15, -30, 15)]) a.quitar(t, T());
+    expect(a.radioExteriorEn(-10)).toBeCloseTo(20, 6);
+    expect(a.radioExteriorEn(-19)).toBeCloseTo(20, 6);
+    expect(a.radioExteriorEn(-25)).toBeCloseTo(15, 6);
+    const b = nuevo();
+    for (const t of [lin(2, 15, -20, 15), lin(-20, 15, -20, 20), lin(-20, 20, -21.5, 20), lin(-21.5, 20, -21.5, 15), lin(-21.5, 15, -30, 15)]) b.quitar(t, T());
+    expect(b.radioExteriorEn(-21)).toBeCloseTo(20, 6);
+    expect(b.radioExteriorEn(-10)).toBeCloseTo(15, 6);
+  });
+  it('refrentar en zigzag con avance o acercarse con avance sigue limpiando la cara', () => {
+    const p = nuevo();
+    for (const t of [lin(2, 22, 0, 22), lin(0, 22, 0, 0)]) p.quitar(t, T());
+    expect(p.radioExteriorEn(0.5)).toBe(0);
+    const q = nuevo();
+    for (const t of [lin(0, 26, 0, 0), lin(0, 0, -1, 0), lin(-1, 0, -1, 26), lin(-1, 26, -2, 26), lin(-2, 26, -2, 0)]) q.quitar(t, T());
+    expect(q.radioExteriorEn(-1.5)).toBe(0);
   });
 });

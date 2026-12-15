@@ -302,7 +302,8 @@ export function interpretar(p: Programa, d: Dialecto, o: OpcionesInterprete): Tr
       }
       const palabrasEstado: Palabra[] = b.palabras.filter((w) => !LETRAS_CODIGO.has(w.letra) && !letrasCiclo.has(w.letra));
       const letraLongitud = e.reglas.correctorLongitud?.letra;
-      if (palabrasEstado.some((w) => w.letra === 'F' || w.letra === 'S' || w.letra === 'T' || w.letra === 'D' || w.letra === letraLongitud)) {
+      if (palabrasEstado.some((w) => w.letra === 'F' || w.letra === 'S' || w.letra === 'T' || w.letra === 'D' || w.letra === letraLongitud)
+        || defs.some((x) => x.codigo === e.reglas.cambioDeHerramienta?.codigo)) {
         const r = aplicarPalabras(e, palabrasEstado, defs);
         e = r.estado;
         for (const a of r.avisos) nota('noSimulado', a);
@@ -322,6 +323,9 @@ export function interpretar(p: Programa, d: Dialecto, o: OpcionesInterprete): Tr
         const otras = [...defs.filter((x) => x.codigo !== MODIFICA_CICLO).map((x) => x.codigo), ...(e.ciclo ? [...valores.keys()].filter((l) => !d.ciclos.get(e.ciclo!.codigo)?.parametros.some((x) => x.letra === l)) : [])];
         if (otras.length > 0) nota('pendienteValidar', `${MODIFICA_CICLO} lleva otras funciones en su bloque (${otras.join(', ')}); el manual dice que no se pueden definir (pág. 146) pero no dice si es un error. Se aplica G79 y se mantiene el resto como se programó. Comportamiento pendiente de validar en la máquina.`, undefined, 'D-039');
         e = modificarCiclo(valores, e, nota);
+      } else if (cicloActivo?.modal && !defineModal && defs.some((x) => x.usoCotas || x.suprimeMovimiento)) {
+        // Las cotas son de ese código (G28, G53, G04, G10…), no una posición en la que repetir el ciclo.
+        e = mover(valores, palabrasRango, defs, e, b, nota, segmentos);
       } else if (cicloActivo?.modal) {
         e = ejecutarModal(cicloActivo, defineModal, valores, palabrasRango, defs, veces, e, b, nota, segmentos);
       } else if (ciclo) {
@@ -461,7 +465,7 @@ export function interpretar(p: Programa, d: Dialecto, o: OpcionesInterprete): Tr
         const letras = [...supresor.parametros.obligatorios, ...supresor.parametros.opcionales];
         return finAproximacion(e, valores, supresor.aproximacion, letras, supresor.codigo, supresor.referencia, nota);
       }
-      return volverInciertos(e, programados, `${supresor.codigo} (${supresor.descripcion}) mueve a un punto que la simulación no conoce`, nota);
+      return volverInciertos(e, [...programados, ...incrementales.map(([, eje]) => eje)], `${supresor.codigo} (${supresor.descripcion}) mueve a un punto que la simulación no conoce`, nota);
     }
     if (supresor) {
       // Sin cotas: solo se mueve si la tabla lo dice (8055T: G74 sola busca la referencia de todos los ejes, pág. 264).

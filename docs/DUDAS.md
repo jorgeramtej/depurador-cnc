@@ -493,10 +493,10 @@ Las pruebas completas, con programas ya escritos y normas de seguridad, están e
 - Cómo comprobarlo en la máquina: en el simulador gráfico, sin pieza, ejecutar `G92 X0.9 Z-1. F0.0833` con M23 y con M24 y mirar el final de la rosca.
 - Resultado: (pendiente)
 
-## D-064 · Haas torno · pasadas de G76: P omitida, recorrido de P2 y P4, flanco de A y ajuste 86
-- Dónde: manual HAAS-TORNO, págs. 405-408 (G76, figuras F7.36 a F7.38) y 519 (ajuste 99), 534 (ajuste 289)
-- Qué no está claro: (1) qué hace G76 si no se programa P; (2) cómo se mueve la herramienta en P2 y P4 (doble filo); (3) hacia qué lado se desplaza cada pasada con A (solo la figura); (4) el texto habla del «ajuste 86» para el margen de acabado, pero la lista de ajustes solo tiene el 289 («tolerancia de acabado de rosca»); (5) el ajuste 99 (incremento mínimo, 0,0010 pulgadas por defecto) aparece sin explicar cómo interviene en la pasada.
-- Qué hace la herramienta mientras tanto: P omitida se toma como P1; P2 y P4 se dibujan con pasadas radiales; con A cada pasada se retrasa h·tan(A/2) en Z; el margen de acabado se lee de `ajuste86` (0 por defecto); el incremento entre pasadas nunca baja del ajuste 99. Los tramos llevan la marca de la duda.
+## D-064 · Haas torno · pasadas de G76: P omitida, recorrido de P2 y P4, posición de las pasadas con A y ajuste 86
+- Dónde: manual HAAS-TORNO, págs. 405-408 (G76, figuras F7.36 a F7.38) y 519 (ajuste 99), 526 (ajuste 232), 534 (ajuste 289)
+- Qué no está claro: (1) sin P, o con P fuera de 1 a 4, el control usa el ajuste 232 (pág. 526), cuyo valor depende de la máquina; (2) cómo se mueve la herramienta en P2 y P4 (doble filo); (3) con A corta el borde delantero (pág. 407), así que cada pasada avanza en el sentido del roscado, pero no se dice si la Z programada es la de la primera pasada o la de la última; (4) el texto habla del «ajuste 86» para el margen de acabado, pero la lista de ajustes solo tiene el 289 («tolerancia de acabado de rosca»); (5) el ajuste 99 (incremento mínimo, 0,0010 pulgadas por defecto) aparece sin explicar cómo interviene en la pasada.
+- Qué hace la herramienta mientras tanto: sin P válida usa `ajuste232` de la configuración y, si no está, P1 con aviso; P2 y P4 se dibujan con pasadas radiales; con A cada pasada avanza en el sentido del roscado y la última acaba en la Z programada; el margen de acabado se lee de `ajuste86` (0 por defecto); el incremento entre pasadas nunca baja del ajuste 99. Los tramos llevan la marca de la duda.
 - Cómo comprobarlo en la máquina: en el simulador gráfico, sin pieza, ejecutar el ejemplo O60761 (pág. 408) con P1 a P4, con y sin A60, y con el ajuste 289 distinto de cero.
 - Resultado: (pendiente)
 
@@ -554,4 +554,11 @@ Las pruebas completas, con programas ya escritos y normas de seguridad, están e
 - Qué no está claro: el manual describe la T como Tnnoo (herramienta y corrector) y no dice qué hace `T1` o `T12`: si elige la herramienta, solo el corrector o da alarma.
 - Qué hace la herramienta mientras tanto: T101 es la herramienta 1 con el corrector 1; una T menor que 100 se toma como número de herramienta, sin cambiar el corrector.
 - Cómo comprobarlo en la máquina: con la torreta alejada del plato y sin pieza, ejecutar `T1` en el simulador gráfico y anotar qué herramienta y qué corrector quedan activos, o la alarma.
+- Resultado: (pendiente)
+
+## D-073 · 8055M · T sin M06: cuándo entra la herramienta
+- Dónde: manual 8055M, apartados 5.6 (T y D) y 5.7.6 (M06, pág. 77)
+- Qué no está claro: el manual dice que T «permite seleccionar la herramienta» y que el cambio con M06 depende del parámetro máquina TOFFM06 (centro de mecanizado), pero no dice con qué herramienta se corta entre una T y su M06.
+- Qué hace la herramienta mientras tanto: la T cuenta como activa desde su bloque, lleve o no M06.
+- Cómo comprobarlo en la máquina: leer el parámetro TOFFM06 y, en el simulador gráfico y sin pieza, programar `T2` sin M06 y mirar qué herramienta muestra la pantalla.
 - Resultado: (pendiente)

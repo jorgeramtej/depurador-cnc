@@ -152,7 +152,8 @@
       "seccion": "7.1 Temporización (tiempo de espera)"
     },
     "estado": "verificado",
-    "notas": "No modal (grupo 00). P: tiempo de espera (pág. 365)."
+    "notas": "No modal (grupo 00). P: tiempo de espera (pág. 365).",
+    "usoCotas": "parametros"
   },
   {
     "codigo": "G09",
@@ -205,7 +206,8 @@
       "seccion": "7.1 Programar valores de los desplazamientos (offsets)"
     },
     "estado": "verificado",
-    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "usoCotas": "parametros"
   },
   {
     "codigo": "G12",
@@ -668,7 +670,8 @@
       "seccion": "7.1 Sistema de coordenadas local (FANUC)"
     },
     "estado": "verificado",
-    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "usoCotas": "parametros"
   },
   {
     "codigo": "G53",
@@ -887,7 +890,8 @@
       "seccion": "7.1 Llamada a macrosubprograma con argumentos"
     },
     "estado": "verificado",
-    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce)."
+    "notas": "Grupo 00. No simulado: fuera del alcance acordado con el profesor (solo se reconoce).",
+    "usoCotas": "parametros"
   },
   {
     "codigo": "G66",

@@ -43,7 +43,8 @@ export const E113: Regla = {
         if (!paso.despues.compLongitud) g43SinH = null;
       }
       if (paso.despues.compLongitud && g43SinH === null && canceladaEn === null) { anulada = true; avisado = false; continue; }
-      if (avisado || paso.despues.herramienta === null || !mecaniza(paso)) continue;
+      const nT = paso.despues.herramienta ?? paso.despues.herramientaPreparada;
+      if (avisado || nT === null || !mecaniza(paso)) continue;
       const b = ctx.programa.bloques[paso.indiceBloque];
       if (!b) continue;
       avisado = true;
@@ -57,8 +58,8 @@ export const E113: Regla = {
         rango: rangoDelBloque(b),
         indiceBloque: b.indice,
         que: nunca
-          ? `El bloque «${texto}» mecaniza con la herramienta T${paso.despues.herramienta} y el programa no ha activado la compensación de longitud (G43).`
-          : `El bloque «${texto}» mecaniza con la herramienta T${paso.despues.herramienta} después de anular la compensación de longitud con G44.`,
+          ? `El bloque «${texto}» mecaniza con la herramienta T${nT} y el programa no ha activado la compensación de longitud (G43).`
+          : `El bloque «${texto}» mecaniza con la herramienta T${nT} después de anular la compensación de longitud con G44.`,
         porque: 'La compensación de longitud sirve para corregir la diferencia entre la longitud de la herramienta programada y la de la herramienta que se usa. ' +
           'G43 solo indica que se desea aplicarla: el CNC toma la longitud del corrector D y la aplica en el eje longitudinal a partir del primer desplazamiento de ese eje; G44 la anula (pág. 140). ' +
           'Con los ciclos fijos hay que activarla antes de empezar el ciclo (pág. 140). ' +
@@ -77,13 +78,13 @@ export const E113: Regla = {
       const refH = referenciaDe(ctx.dialecto, 'corrector');
       // G43 actúa en el primer movimiento del eje Z (pág. 380): se activa en la aproximación en Z, nunca en un corte en X o en Y.
       const conZ = b.palabras.some((w) => w.letra === 'Z');
-      const aproximacion = `G43 H${String(paso.despues.herramienta).padStart(2, '0')} Z${paso.despues.unidades === 'pulgadas' ? '2.' : '50.'}`;
-      const propHaas = conZ && !conCiclo ? `G43 H${String(paso.despues.herramienta).padStart(2, '0')} ${texto}` : `${aproximacion}\n${texto}`;
+      const aproximacion = `G43 H${String(nT).padStart(2, '0')} Z${paso.despues.unidades === 'pulgadas' ? '2.' : '50.'}`;
+      const propHaas = conZ && !conCiclo ? `G43 H${String(nT).padStart(2, '0')} ${texto}` : `${aproximacion}\n${texto}`;
       ds.push({
         ...dx,
         que: canceladaEn !== null
-          ? `El bloque «${texto}» mecaniza con la herramienta T${paso.despues.herramienta} y la compensación de longitud está cancelada desde la línea ${canceladaEn} (G49 o H00).`
-          : `El bloque «${texto}» mecaniza con la herramienta T${paso.despues.herramienta} y el programa no ha activado la compensación de longitud (G43 con H).`,
+          ? `El bloque «${texto}» mecaniza con la herramienta T${nT} y la compensación de longitud está cancelada desde la línea ${canceladaEn} (G49 o H00).`
+          : `El bloque «${texto}» mecaniza con la herramienta T${nT} y el programa no ha activado la compensación de longitud (G43 con H).`,
         porque: `G43 con una H distinta de cero aplica la longitud de la herramienta guardada en la entrada H de la tabla de compensaciones (pág. ${refH.pagina})${p49 ? `, y G49 la cancela (pág. ${p49})` : ''}. ` +
           (canceladaEn !== null
             ? 'Con la compensación cancelada, el eje Z se mueve sin tener en cuenta la longitud de la herramienta: la punta no queda en la cota que has escrito y puede chocar con la pieza.'
@@ -94,11 +95,11 @@ export const E113: Regla = {
         pendiente: undefined,
         idDuda: undefined,
         ...(g43SinH !== null ? {
-          que: `El bloque «${texto}» mecaniza con la herramienta T${paso.despues.herramienta} después de un G43 sin H en la línea ${g43SinH}.`,
+          que: `El bloque «${texto}» mecaniza con la herramienta T${nT} después de un G43 sin H en la línea ${g43SinH}.`,
           porque: `G43 necesita una dirección H distinta de cero para elegir la entrada de la tabla de compensaciones (pág. ${refH.pagina}). El manual no dice qué longitud usa el control si falta. ${textoComun('pendiente')}`,
           pendiente: true,
           idDuda: 'D-057',
-          como: `Escribe la H de tu herramienta en el mismo bloque que G43, por ejemplo G43 H${paso.despues.herramienta} Z50.`,
+          como: `Escribe la H de tu herramienta en el mismo bloque que G43, por ejemplo G43 H${nT} Z50.`,
         } : {}),
       });
     }

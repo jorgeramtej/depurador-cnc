@@ -25,7 +25,7 @@ Cuando se publica una versión nueva, sale un aviso. Entra al cerrar todas las p
 
 ### Ver la pieza mecanizada
 
-Rellena el bruto y las herramientas en «Máquina y herramientas», y activa «Material» en la vista. Los ejemplos ya traen los suyos. Si a una herramienta le falta un dato (el diámetro de la broca o de la fresa, o la anchura de la de ranurar), lo que corta no se quita y la página lo dice.
+Rellena el bruto y las herramientas en «Máquina y herramientas», y activa «Material» en la vista. Los ejemplos ya traen los suyos. Si a una herramienta le falta un dato (el tipo en el torno, el diámetro de la broca o de la fresa, o la anchura de la de ranurar), lo que corta no se quita y la página lo dice.
 
 Es una aproximación: la punta de torno no tiene radio, y las brocas y fresas tienen el fondo plano. Sirve para ver la forma, no para medir.
 

@@ -310,8 +310,11 @@ function expandirG76(e: EstadoModal, p: Record<string, number>, o?: OpcionesExpa
   if (!(p.D > 0)) return mal(`la profundidad de la primera pasada D debe ser positiva (pág. 405); se programó D${p.D}`);
   if (!(p.K > 0)) return mal(`la altura de la rosca K debe ser positiva (pág. 405); se programó K${p.K}`);
   if (!(p.F > 0)) return mal(`el avance F, que es el paso de la rosca, debe ser positivo (pág. 405); se programó F${p.F}`);
-  const modo = p.P ?? 1;
-  if (![1, 2, 3, 4].includes(modo)) return mal(`P solo admite 1, 2, 3 o 4 (pág. 407); se programó P${p.P}`);
+  // Sin P, o con P fuera de 1 a 4, el control usa el ajuste 232 (pág. 526); si no se conoce, se toma P1 y se avisa (D-064).
+  const pValida = p.P !== undefined && [1, 2, 3, 4].includes(p.P);
+  const ajuste232 = ajusteNumero(o, 'ajuste232', 0);
+  const conocido232 = [1, 2, 3, 4].includes(ajuste232);
+  const modo = pValida ? p.P! : conocido232 ? ajuste232 : 1;
   if (p.A !== undefined && !(p.A >= 0 && p.A <= 120)) return mal(`el ángulo de la punta A va de 0 a 120 grados (pág. 405); se programó A${p.A}`);
   if (p.X === undefined && p.U === undefined) {
     return noSimuladoPorDuda(e, 'D-064', 'G76 sin X ni U: el listado marca X y U como opcionales (pág. 405), pero sin ellas no hay diámetro del fondo de la rosca');
@@ -351,13 +354,14 @@ function expandirG76(e: EstadoModal, p: Record<string, number>, o?: OpcionesExpa
   const chaflan = chaflanDeSalida(e, paso, largo, o);
   const tanFlanco = Math.tan(((p.A ?? 0) * Math.PI) / 360);
   const flanco = (modo === 1 || modo === 3) && (p.A ?? 0) > 0;
-  const dudasPasada = [...(flanco ? ['D-064'] : []), ...(modo === 2 || modo === 4 ? ['D-064'] : [])];
+  const dudasPasada = flanco || modo === 2 || modo === 4 || (!pValida && !conocido232) ? ['D-064'] : [];
   const t = new Trazado(e, 'G76');
   // Recta del fondo de la rosca: X(z) = X + I · (z − Z) / (Z de S − Z).
   const fondoEn = (z: number): number => xFondo + (conicidad * (z - zFin)) / (S.z - zFin);
   for (const h of profundidades) {
-    // La punta entra por el flanco que mira hacia donde avanza el roscado: cada pasada se retrasa h·tan(A/2) (D-064).
-    const desplazamiento = flanco ? -dirZ * h * tanFlanco : 0;
+    // Corta el borde delantero (pág. 407): cada pasada más honda avanza h·tan(A/2) en el sentido del roscado y el flanco
+    // trasero no se toca. La última pasada acaba en la Z programada (D-064).
+    const desplazamiento = flanco ? -dirZ * (altura - h) * tanFlanco : 0;
     const x = (z: number): number => fondoEn(z) + lado * (altura - h);
     const z0 = S.z + desplazamiento;
     const z1 = zFin + desplazamiento;

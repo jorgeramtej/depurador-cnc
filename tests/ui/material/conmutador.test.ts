@@ -70,9 +70,13 @@ describe('conmutador «Material»', () => {
   });
 
   it('con bruto y todos los datos no hay aviso; sin el diámetro de la fresa, dice qué falta', async () => {
-    const torno = montar({ bruto: BRUTO_TORNO, fuente: fuenteDe('eje-escalonado'), herramientas: [] });
+    const torno = montar({ bruto: BRUTO_TORNO, fuente: fuenteDe('eje-escalonado'), herramientas: [{ numero: 1, tipo: 'exterior' }, { numero: 2, tipo: 'exterior' }] });
     await esperar();
     expect(aviso(torno).hidden).toBe(true);
+
+    const sinTipo = montar({ bruto: BRUTO_TORNO, fuente: fuenteDe('eje-escalonado'), herramientas: [{ numero: 1 }] });
+    await esperar();
+    expect(aviso(sinTipo).textContent).toContain('Falta el tipo de T1');
 
     const fresa = montar({ dialecto: 'fagor-8055m', bruto: BRUTO_FRESA, fuente: fuenteDe('placa-taladros-g81'), herramientas: [] });
     await esperar();

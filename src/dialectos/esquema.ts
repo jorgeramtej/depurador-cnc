@@ -238,6 +238,8 @@ export interface ReglasEstadoModal {
   correctorLongitud?: { letra: string; codigos: string[]; cancelan: string[]; referencia: Referencia };
   /** La T lleva la herramienta y el corrector juntos, Tnnoo (torno Haas, pág. 219): T202 es la herramienta 2 con el 02. */
   herramientaConCorrector?: { referencia: Referencia };
+  /** La T solo prepara la herramienta y este código la pone en el husillo (fresa Haas: M06, pág. 245). Sin este dato, la T la activa. */
+  cambioDeHerramienta?: { codigo: string; referencia: Referencia };
   /** Destino de la palabra S según el código del bloque; sin ninguno, S es la velocidad. */
   destinoS: Record<string, { destino: 'limiteRpm' | 'ninguno'; referencia: Referencia }>;
 }
