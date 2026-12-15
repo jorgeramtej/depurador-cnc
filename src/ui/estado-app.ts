@@ -3,7 +3,7 @@ import type { Programa } from '../nucleo/ast';
 import type { Traza } from '../nucleo/interprete';
 import type { IdDialecto } from '../nucleo/tipos';
 import { depurar } from '../validador/depurar';
-import type { Bruto, Diagnostico, Herramienta } from '../validador/regla';
+import type { Bruto, Diagnostico, Herramienta, TipoHerramientaTorno } from '../validador/regla';
 import { EJEMPLOS } from './ficheros/ejemplos';
 import { FIN_LINEA_POR_DEFECTO, type FinLinea } from './ficheros/cargar-guardar';
 
@@ -19,6 +19,8 @@ export interface EstadoApp {
   herramientas: Herramienta[];
   toleranciaArco: number;
   modoProyector: boolean;
+  /** Enseñar la pieza mecanizada (material que queda) en la trayectoria 2D y 3D. Común a las dos vistas. */
+  mostrarMaterial: boolean;
   diagnosticoSeleccionado: number | null;
   /** Índice del bloque resaltado en el editor, la lista y la trayectoria (null: ninguno). No se guarda. */
   bloqueSeleccionado: number | null;
@@ -37,6 +39,7 @@ export function estadoPorDefecto(): EstadoApp {
     herramientas: [],
     toleranciaArco: TOLERANCIA_POR_DEFECTO,
     modoProyector: false,
+    mostrarMaterial: true,
     diagnosticoSeleccionado: null,
     bloqueSeleccionado: null,
   };
@@ -134,9 +137,10 @@ export function leerEstado(almacen: Almacenamiento | null = almacenamientoDelNav
   if (typeof c.fuente === 'string') estado.fuente = c.fuente;
   if (c.finLinea === 'crlf' || c.finLinea === 'lf') estado.finLinea = c.finLinea;
   if (esObjeto(c.config) && Object.values(c.config).every((v) => typeof v === 'string')) estado.config = { ...(c.config as Record<string, string>) };
-  if (Array.isArray(c.herramientas) && c.herramientas.every(esHerramienta)) estado.herramientas = c.herramientas as Herramienta[];
+  if (Array.isArray(c.herramientas) && c.herramientas.every(esHerramienta)) estado.herramientas = (c.herramientas as Herramienta[]).map(limpiarHerramienta);
   if (typeof c.toleranciaArco === 'number' && Number.isFinite(c.toleranciaArco) && c.toleranciaArco > 0 && c.toleranciaArco <= 1) estado.toleranciaArco = c.toleranciaArco;
   if (typeof c.modoProyector === 'boolean') estado.modoProyector = c.modoProyector;
+  if (typeof c.mostrarMaterial === 'boolean') estado.mostrarMaterial = c.mostrarMaterial; // sin el campo (estado antiguo): activado
   if (esBruto(c.bruto)) estado.bruto = c.bruto;
   return estado;
 }
@@ -164,6 +168,21 @@ function esDialectoUsable(id: string): boolean {
 function esHerramienta(x: unknown): x is Herramienta {
   return esObjeto(x) && Number.isInteger(x.numero) && (x.numero as number) >= 0
     && opcional(x.diametro) && opcional(x.radioPunta) && opcional(x.longitud) && opcional(x.orientacion);
+}
+
+/** Los cinco tipos de herramienta de torno (ver `TipoHerramientaTorno`). */
+export const TIPOS_HERRAMIENTA: readonly TipoHerramientaTorno[] = ['exterior', 'interior', 'ranurar', 'roscar', 'broca'];
+
+/**
+ * El `tipo` y el `ancho` de una herramienta guardada: si no valen (otro tipo, ancho no positivo o no numérico) se
+ * ignoran y se conserva el resto de la herramienta y de la tabla.
+ */
+function limpiarHerramienta(h: Herramienta): Herramienta {
+  const { tipo, ancho, ...resto } = h as Herramienta & Record<string, unknown>;
+  const limpia: Herramienta = { ...resto };
+  if (typeof tipo === 'string' && (TIPOS_HERRAMIENTA as readonly string[]).includes(tipo)) limpia.tipo = tipo as TipoHerramientaTorno;
+  if (numeroFinito(ancho) && ancho > 0) limpia.ancho = ancho;
+  return limpia;
 }
 
 function esBruto(x: unknown): x is Bruto {

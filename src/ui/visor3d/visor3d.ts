@@ -11,7 +11,7 @@
  *   lo ejecutado y lo que falta comparten el búfer y se separan con drawRange.
  */
 import {
-  AmbientLight, BoxGeometry, BufferGeometry, EdgesGeometry, CanvasTexture, CylinderGeometry, DirectionalLight, DoubleSide, Float32BufferAttribute,
+  AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, Color, EdgesGeometry, CanvasTexture, CylinderGeometry, DirectionalLight, DoubleSide, Float32BufferAttribute,
   FrontSide, Group, LineBasicMaterial, LineDashedMaterial, LineLoop, LineSegments, Mesh, MeshLambertMaterial,
   OrthographicCamera, Points, PointsMaterial, Scene, SRGBColorSpace, Spherical, Vector3, WebGLRenderer, type Material,
 } from 'three';
@@ -24,6 +24,8 @@ import { leerColores, type ColoresTema } from '../visor2d/dibujar';
 import { resumenEscena, type Escena } from '../visor2d/escena';
 import type { Posicion } from '../../nucleo/estado-modal';
 import { estiloHerramienta } from '../visor2d/paleta';
+import type { EstadoPieza } from '../../material/pieza';
+import { bandasSeccion, mallaFresa, mallaSeccion, solidoRevolucion, type Malla } from '../material/geometria';
 import { numeroEs } from '../../comun/formato';
 import {
   agruparPorEstilo, contornoEncuadre, encuadre3d, geometria3d, lineasResaltadas, marcasPendientes, segmentosHasta,
@@ -34,6 +36,9 @@ export interface OpcionesVisor3d {
   /** Giro inicial del plano XZ (grados): se conserva entre una apertura y otra de la 3D. */
   angulo?: number;
   alCambiarAngulo?(angulo: number): void;
+  /** «Corte» (un cuarto de la pieza quitado para ver el interior): se conserva entre una apertura y otra de la 3D. */
+  corte?: boolean;
+  alCambiarCorte?(corte: boolean): void;
 }
 
 export interface DetallePaso3d {
@@ -51,6 +56,11 @@ export interface Visor3d {
   ponerPaso(paso: number | null, detalle?: DetallePaso3d): void;
   /** Nota pequeña sobre el dibujo (la misma que la 2D: «La línea N no genera trayectoria»). */
   ponerNota(texto: string | null): void;
+  /**
+   * La pieza mecanizada en ese momento (null: solo el bruto translúcido, como antes). Una pieza distinta rehace la
+   * malla (suelta antes la anterior); la misma no hace nada.
+   */
+  ponerMaterial(estado: EstadoPieza | null): void;
   ponerTema(): void;
   encajar(): void;
   angulo(): number;
@@ -77,6 +87,8 @@ export function webglDisponible(): boolean {
 
 const RAD = Math.PI / 180;
 const OPACIDAD_PENDIENTE = 0.2;
+/** Opacidad de la trayectoria que queda dentro o detrás del material (se ve atenuada a través del sólido). */
+const OPACIDAD_TRAS_MATERIAL = 0.3;
 /** Grados por segundo con «Girar». */
 const VELOCIDAD_GIRO = 18;
 const PASO_TECLA = 6 * RAD;
@@ -132,7 +144,11 @@ export function crearVisor3d(opciones: OpcionesVisor3d = {}): Visor3d {
   const bEncajar = boton('Encajar', null, iconoEncajar());
   const bAcercar = boton('', 'Acercar', iconoMas());
   const bAlejar = boton('', 'Alejar', iconoMenos());
-  const mandos = el('div', { class: 'visor-mandos', role: 'toolbar', 'aria-label': 'Vista 3D' }, bEncajar, bAcercar, bAlejar);
+  const bCorte = el('button', {
+    type: 'button', class: 'boton visor-boton', 'aria-pressed': String(!!opciones.corte), hidden: true,
+    title: 'Quita un cuarto de la pieza para ver el interior (taladros y mandrinados)',
+  }, 'Corte');
+  const mandos = el('div', { class: 'visor-mandos', role: 'toolbar', 'aria-label': 'Vista 3D' }, bEncajar, bAcercar, bAlejar, bCorte);
 
   // ------------------------------------------------------------- escena de three.js
   const escena3 = new Scene();
@@ -143,7 +159,8 @@ export function crearVisor3d(opciones: OpcionesVisor3d = {}): Visor3d {
   controles.minZoom = 0.05;
   controles.maxZoom = 400;
   controles.zoomToCursor = true;
-  escena3.add(new AmbientLight(0xffffff, 1.9));
+  const ambiente = new AmbientLight(0xffffff, 1.9);
+  escena3.add(ambiente);
   const luz = new DirectionalLight(0xffffff, 1.4);
   luz.position.set(0.3, 1, 0.8);
   escena3.add(luz);
@@ -160,8 +177,13 @@ export function crearVisor3d(opciones: OpcionesVisor3d = {}): Visor3d {
 
   let escena: Escena | null = null;
   let geo: Geometria3d | null = null;
+  let material: EstadoPieza | null = null;
+  let corte = !!opciones.corte;
+  /** ¿Hay pieza mecanizada que dibujar y es de este tipo de máquina? */
+  const hayMaterial = (): boolean => !!material && !!geo && (material.tipo === 'torno') === (geo.modo === 'revolucion');
+  let conMaterialPintado = false;
   const esFresa = () => geo?.modo === 'fresa';
-  let grupos: { g: GrupoLineas; firme: LineSegments; resto: LineSegments }[] = [];
+  let grupos: { g: GrupoLineas; firme: LineSegments; resto: LineSegments; velo: LineSegments }[] = [];
   let resaltados: ReadonlySet<number> = new Set();
   let paso: number | null = null;
   let detalle: DetallePaso3d = {};
@@ -179,6 +201,7 @@ export function crearVisor3d(opciones: OpcionesVisor3d = {}): Visor3d {
   const capaFija = crearCapa(fijo);
   const capaLineas = crearCapa(plano);
   const capaSiluetas = crearCapa(fijo);
+  const capaMaterial = crearCapa(fijo);
   let siluetas: { radio: number; z0: number; z1: number; geometria: BufferGeometry }[] = [];
 
   // ------------------------------------------------------------- dibujo bajo demanda
@@ -316,6 +339,13 @@ export function crearVisor3d(opciones: OpcionesVisor3d = {}): Visor3d {
   bEncajar.addEventListener('click', () => encajar());
   bAcercar.addEventListener('click', () => zoom(FACTOR_ZOOM));
   bAlejar.addEventListener('click', () => zoom(1 / FACTOR_ZOOM));
+  bCorte.addEventListener('click', () => {
+    corte = !corte;
+    construirMaterial();
+    actualizarResumen();
+    opciones.alCambiarCorte?.(corte);
+    pedir();
+  });
 
   // ------------------------------------------------------------- giro del plano XZ
   function ponerAngulo(a: number, avisar = true) {
@@ -367,7 +397,8 @@ export function crearVisor3d(opciones: OpcionesVisor3d = {}): Visor3d {
     siluetas = [];
     if (!geo) return;
     const c = colores;
-    if (geo.modo === 'fresa') { if (geo.caja) caja(geo.caja.min, geo.caja.max, c.brutoBorde, tema() === 'proyector' ? 0.12 : 0.15); return; }
+    conMaterialPintado = hayMaterial();
+    if (geo.modo === 'fresa') { if (geo.caja) caja(geo.caja.min, geo.caja.max, c.brutoBorde, tema() === 'proyector' ? 0.12 : 0.15, conMaterialPintado); return; }
     // Eje de giro: trazo largo y corto, como el eje de un plano.
     const eje = new BufferGeometry();
     eje.setAttribute('position', new Float32BufferAttribute([geo.eje.zMin, 0, 0, geo.eje.zMax, 0, 0], 3));
@@ -380,33 +411,37 @@ export function crearVisor3d(opciones: OpcionesVisor3d = {}): Visor3d {
     }
     if (geo.bruto) {
       const b = geo.bruto;
-      cilindro(b.radio, b.zCara - b.longitud, b.zCara, c.brutoBorde, tema() === 'proyector' ? 0.1 : 0.13, c.brutoBorde);
+      cilindro(b.radio, b.zCara - b.longitud, b.zCara, c.brutoBorde, tema() === 'proyector' ? 0.1 : 0.13, c.brutoBorde, conMaterialPintado);
     }
   }
 
   /** Fresa: el bruto como caja translúcida con sus aristas. */
-  function caja(min: readonly number[], max: readonly number[], color: string, opacidad: number) {
+  function caja(min: readonly number[], max: readonly number[], color: string, opacidad: number, soloAristas = false) {
     const g = new BoxGeometry(Math.max(1e-3, max[0]! - min[0]!), Math.max(1e-3, max[1]! - min[1]!), Math.max(1e-3, max[2]! - min[2]!));
     g.translate((min[0]! + max[0]!) / 2, (min[1]! + max[1]!) / 2, (min[2]! + max[2]!) / 2);
-    capaFija.poner(Object.assign(new Mesh(g, new MeshLambertMaterial({ color, transparent: true, opacity: opacidad, depthWrite: false, side: DoubleSide })), { renderOrder: 0 }));
-    const aristas = new LineSegments(new EdgesGeometry(g), new LineBasicMaterial({ color, transparent: true, opacity: 0.85 }));
+    // Con la pieza mecanizada, el bruto es solo su contorno: la caja translúcida taparía lo que se ha quitado.
+    if (!soloAristas) capaFija.poner(Object.assign(new Mesh(g, new MeshLambertMaterial({ color, transparent: true, opacity: opacidad, depthWrite: false, side: DoubleSide })), { renderOrder: 0 }));
+    const aristas = new LineSegments(new EdgesGeometry(g), new LineBasicMaterial({ color, transparent: true, opacity: soloAristas ? 0.6 : 0.85 }));
     capaFija.poner(aristas);
+    if (soloAristas) g.dispose(); // las aristas ya tienen la suya
   }
 
   /** Cilindro sobre el eje de giro, de z0 a z1: superficie translúcida, círculos en los extremos y silueta. */
-  function cilindro(radio: number, z0: number, z1: number, relleno: string, opacidad: number, borde: string) {
-    const largo = Math.max(1e-3, z1 - z0);
-    const g = new CylinderGeometry(radio, radio, largo, 96, 1, true);
-    g.rotateZ(Math.PI / 2);
-    g.translate((z0 + z1) / 2, 0, 0);
-    const m = new MeshLambertMaterial({ color: relleno, transparent: true, opacity: opacidad, depthWrite: false, side: DoubleSide });
-    const malla = new Mesh(g, m);
-    malla.renderOrder = 0;
-    capaFija.poner(malla);
-    const tapa = new CylinderGeometry(radio, radio, 0.0001, 96, 1, false);
-    tapa.rotateZ(Math.PI / 2);
-    tapa.translate(z1, 0, 0);
-    capaFija.poner(Object.assign(new Mesh(tapa, new MeshLambertMaterial({ color: relleno, transparent: true, opacity: opacidad * 0.6, depthWrite: false, side: FrontSide })), { renderOrder: 0 }));
+  function cilindro(radio: number, z0: number, z1: number, relleno: string, opacidad: number, borde: string, soloContorno = false) {
+    if (!soloContorno) {
+      const largo = Math.max(1e-3, z1 - z0);
+      const g = new CylinderGeometry(radio, radio, largo, 96, 1, true);
+      g.rotateZ(Math.PI / 2);
+      g.translate((z0 + z1) / 2, 0, 0);
+      const m = new MeshLambertMaterial({ color: relleno, transparent: true, opacity: opacidad, depthWrite: false, side: DoubleSide });
+      const malla = new Mesh(g, m);
+      malla.renderOrder = 0;
+      capaFija.poner(malla);
+      const tapa = new CylinderGeometry(radio, radio, 0.0001, 96, 1, false);
+      tapa.rotateZ(Math.PI / 2);
+      tapa.translate(z1, 0, 0);
+      capaFija.poner(Object.assign(new Mesh(tapa, new MeshLambertMaterial({ color: relleno, transparent: true, opacity: opacidad * 0.6, depthWrite: false, side: FrontSide })), { renderOrder: 0 }));
+    }
     for (const z of [z0, z1]) {
       const pts: number[] = [];
       for (let i = 0; i < 96; i++) { const a = (i / 96) * Math.PI * 2; pts.push(z, radio * Math.cos(a), radio * Math.sin(a)); }
@@ -438,6 +473,31 @@ export function crearVisor3d(opciones: OpcionesVisor3d = {}): Visor3d {
     }
   }
 
+  /** La pieza mecanizada: sólido de revolución (torno) o mapa de alturas (fresa), opaco y con luz. */
+  function construirMaterial() {
+    capaMaterial.vaciar();
+    const hay = hayMaterial();
+    ambiente.intensity = hay ? 1.15 : 1.9;
+    luz.intensity = hay ? 2.5 : 1.4;
+    luz.position.set(hay ? -0.45 : 0.3, 1, hay ? 0.7 : 0.8);
+    bCorte.hidden = !(hay && material!.tipo === 'torno');
+    bCorte.setAttribute('aria-pressed', String(corte));
+    if (!hay || !material) return;
+    const c = colores;
+    // El sólido va un poco atrás en profundidad: la trayectoria que coincide con su superficie (la pieza acabada) se ve.
+    const solido = (color: string | null) => new MeshLambertMaterial({
+      ...(color ? { color } : { vertexColors: true }), side: FrontSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+    });
+    if (material.tipo === 'torno') {
+      capaMaterial.poner(malla(solidoRevolucion(material.pieza.revolucion(), { corte }), solido(c.piezaRelleno)));
+      if (corte) capaMaterial.poner(malla(mallaSeccion(bandasSeccion(material.pieza)), solido(c.piezaCorte)));
+      return;
+    }
+    const alto = new Color(c.piezaAlto), bajo = new Color(c.piezaBajo);
+    const r = mallaFresa(material.pieza, { rampa: { bajo: [bajo.r, bajo.g, bajo.b], alto: [alto.r, alto.g, alto.b] } });
+    capaMaterial.poner(malla(r.malla, solido(null)));
+  }
+
   function construirLineas() {
     capaLineas.vaciar();
     grupos = [];
@@ -462,13 +522,26 @@ export function crearVisor3d(opciones: OpcionesVisor3d = {}): Visor3d {
       mRest.opacity = OPACIDAD_PENDIENTE;
       mRest.depthWrite = false;
       const resto = new LineSegments(restoG, mRest);
+      // Con la pieza mecanizada: la misma trayectoria atenuada y sin prueba de profundidad, para verla dentro del sólido.
+      const velG = new BufferGeometry();
+      velG.setAttribute('position', firmeG.getAttribute('position'));
+      if (firmeG.getAttribute('lineDistance')) velG.setAttribute('lineDistance', firmeG.getAttribute('lineDistance'));
+      const mVel = material();
+      mVel.transparent = true;
+      mVel.opacity = OPACIDAD_TRAS_MATERIAL;
+      mVel.depthTest = false;
+      mVel.depthWrite = false;
+      const velo = new LineSegments(velG, mVel);
       firme.renderOrder = 2 + orden[g.trazo]!;
       resto.renderOrder = 1;
+      velo.renderOrder = 1.7;
       firme.frustumCulled = false;
       resto.frustumCulled = false;
+      velo.frustumCulled = false;
       capaLineas.poner(firme);
       capaLineas.poner(resto);
-      grupos.push({ g, firme, resto });
+      capaLineas.poner(velo);
+      grupos.push({ g, firme, resto, velo });
     }
     // Marcas «pendiente de validar»: un punto con «?» del color de aviso en la mitad de cada tramo.
     const marcas = marcasPendientes(geo).slice(0, 2000);
@@ -486,9 +559,12 @@ export function crearVisor3d(opciones: OpcionesVisor3d = {}): Visor3d {
 
   /** Lo ejecutado en firme y lo que falta atenuado (programa completo: todo en firme). */
   function aplicarPaso() {
-    for (const { g, firme, resto } of grupos) {
+    const conMaterial = hayMaterial();
+    for (const { g, firme, resto, velo } of grupos) {
       const k = segmentosHasta(g, paso);
       firme.geometry.setDrawRange(0, k * 2);
+      velo.geometry.setDrawRange(0, k * 2);
+      velo.visible = conMaterial && k > 0;
       resto.geometry.setDrawRange(k * 2, (g.segmentos - k) * 2);
       resto.visible = k < g.segmentos;
     }
@@ -547,6 +623,7 @@ export function crearVisor3d(opciones: OpcionesVisor3d = {}): Visor3d {
     puntaMaterial.size = MEDIDAS[tema()].punta;
     renderer.setClearColor(colores.hoja, 1);
     construirFijo();
+    construirMaterial();
     construirLineas();
     construirResalte();
     construirPunta();
@@ -578,18 +655,20 @@ export function crearVisor3d(opciones: OpcionesVisor3d = {}): Visor3d {
 
   function actualizarResumen() {
     if (!escena) return;
+    const conPieza = hayMaterial() ? ' Se muestra la pieza mecanizada.' : '';
+    const conCorte = hayMaterial() && corte && material?.tipo === 'torno' ? ' Con un cuarto de la pieza cortado para ver el interior.' : '';
     if (geo?.caja) {
       const { min, max } = geo.caja;
       const dx = numeroEs(max[0] - min[0]);
       const dy = numeroEs(max[2] - min[2]);
       const dz = numeroEs(max[1] - min[1]);
-      resumen.textContent = `${resumenEscena(escena)} Vista 3D con la trayectoria real en X, Y y Z. Bruto: caja de ${dx} por ${dy} por ${dz} mm.`;
+      resumen.textContent = `${resumenEscena(escena)} Vista 3D con la trayectoria real en X, Y y Z. Bruto: caja de ${dx} por ${dy} por ${dz} mm.${conPieza}`;
       return;
     }
-    if (esFresa()) { resumen.textContent = `${resumenEscena(escena)} Vista 3D con la trayectoria real en X, Y y Z. Sin bruto definido.`; return; }
+    if (esFresa()) { resumen.textContent = `${resumenEscena(escena)} Vista 3D con la trayectoria real en X, Y y Z. Sin bruto definido.${conPieza}`; return; }
     const b = geo?.bruto;
     const bruto = b ? ` Bruto de Ø${numeroEs(2 * b.radio)} de Z${numeroEs(b.zCara)} a Z${numeroEs(b.zCara - b.longitud)}.` : ' Sin bruto definido.';
-    resumen.textContent = `${resumenEscena(escena)}${bruto} Plano XZ girado ${Math.round(angulo)} grados.`;
+    resumen.textContent = `${resumenEscena(escena)}${bruto}${conPieza}${conCorte} Plano XZ girado ${Math.round(angulo)} grados.`;
   }
 
   ponerAngulo(angulo, false);
@@ -609,6 +688,7 @@ export function crearVisor3d(opciones: OpcionesVisor3d = {}): Visor3d {
       if (!coloresLeidos && raiz.isConnected) { colores = leerColores(raiz); coloresLeidos = true; }
       renderer.setClearColor(colores.hoja, 1);
       construirFijo();
+      construirMaterial();
       construirLineas();
       construirResalte();
       construirPunta();
@@ -633,6 +713,15 @@ export function crearVisor3d(opciones: OpcionesVisor3d = {}): Visor3d {
       pedir();
     },
     ponerNota(texto) { nota.textContent = texto ?? ''; nota.hidden = !texto; },
+    ponerMaterial(estado) {
+      if (estado === material) return;
+      material = estado;
+      if (hayMaterial() !== conMaterialPintado) construirFijo(); // el bruto pasa de caja translúcida a contorno, o al revés
+      construirMaterial();
+      aplicarPaso();
+      actualizarResumen();
+      pedir();
+    },
     ponerTema() { aplicarTema(); },
     encajar,
     angulo: () => angulo,
@@ -655,7 +744,7 @@ export function crearVisor3d(opciones: OpcionesVisor3d = {}): Visor3d {
       reducido.removeEventListener('change', aplicarReducido);
       controles.removeEventListener('change', pedir);
       controles.dispose();
-      for (const c of [capaFija, capaLineas, capaSiluetas]) c.vaciar();
+      for (const c of [capaFija, capaLineas, capaSiluetas, capaMaterial]) c.vaciar();
       halo.geometry.dispose();
       haloMaterial.dispose();
       puntaGeometria.dispose();
@@ -691,6 +780,19 @@ function crearCapa(padre: Group) {
       texturas.length = 0;
     },
   };
+}
+
+/** Malla de three.js con los búferes de una malla pura (la geometría la suelta quien vacía la capa). */
+function malla(m: Malla, material: Material): Mesh {
+  const g = new BufferGeometry();
+  g.setAttribute('position', new BufferAttribute(m.posiciones, 3));
+  g.setAttribute('normal', new BufferAttribute(m.normales, 3));
+  if (m.colores) g.setAttribute('color', new BufferAttribute(m.colores, 3));
+  g.setIndex(new BufferAttribute(m.indices, 1));
+  g.computeBoundingSphere();
+  const o = new Mesh(g, material);
+  o.renderOrder = 0;
+  return o;
 }
 
 function guiones(color: string, patron: 'guion' | 'punto', opacidad: number): LineDashedMaterial {

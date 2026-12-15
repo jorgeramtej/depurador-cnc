@@ -12,6 +12,7 @@ import { numeroEs } from '../../comun/formato';
 import type { Camara } from './camara';
 import { ejesDePlano, salidasDeVista, type Escena, type TramoEscena } from './escena';
 import { COLOR_INCIERTO, estiloHerramienta, type Marcador } from './paleta';
+import { dibujarMaterial, type MaterialDibujo } from './material2d';
 
 /** Colores neutros de la hoja: salen de las propiedades CSS del tema (ver `leerColores`). */
 export interface ColoresTema {
@@ -26,6 +27,14 @@ export interface ColoresTema {
   brutoRelleno: string;
   brutoBorde: string;
   amarre: string;
+  /** Pieza mecanizada: sección del torno, silueta del alzado y su borde. */
+  piezaRelleno: string;
+  piezaBorde: string;
+  /** Pieza mecanizada: el corte (por la Y de la herramienta, o el plano de corte del 3D). */
+  piezaCorte: string;
+  /** Pieza mecanizada de la fresa: la cara superior y la cota más profunda (el sombreado por profundidad). */
+  piezaAlto: string;
+  piezaBajo: string;
   letra: string;
 }
 
@@ -41,6 +50,11 @@ export const COLORES_POR_DEFECTO: ColoresTema = {
   brutoRelleno: '#eef1f4',
   brutoBorde: '#6b7682',
   amarre: '#4b5663',
+  piezaRelleno: '#c9d4df',
+  piezaBorde: '#2f3b49',
+  piezaCorte: '#e3a45c',
+  piezaAlto: '#e4e9ee',
+  piezaBajo: '#5f7083',
   letra: "Bahnschrift, 'DIN Alternate', 'Segoe UI', system-ui, sans-serif",
 };
 
@@ -56,6 +70,11 @@ const PROPIEDADES: Record<keyof ColoresTema, string> = {
   brutoRelleno: '--bruto-relleno',
   brutoBorde: '--bruto-borde',
   amarre: '--amarre',
+  piezaRelleno: '--pieza-relleno',
+  piezaBorde: '--pieza-borde',
+  piezaCorte: '--pieza-corte',
+  piezaAlto: '--pieza-alto',
+  piezaBajo: '--pieza-bajo',
   letra: '--letra-rotulo',
 };
 
@@ -83,6 +102,10 @@ export interface OpcionesDibujo {
   punta?: { h: number; v: number; herramienta: number | null } | null;
   tema: 'claro' | 'proyector';
   colores?: ColoresTema;
+  /** Pieza mecanizada ya preparada (ver `prepararMaterial`): sustituye al relleno del bruto, que queda como línea discontinua. */
+  material?: MaterialDibujo | null;
+  /** Alzado XZ con material: la Y de la herramienta, para el corte por ahí. */
+  corteY?: number | null;
   /** Tamaño de la vista en px CSS; por defecto el del lienzo entre la escala del contexto. */
   anchoPx?: number;
   altoPx?: number;
@@ -156,8 +179,8 @@ export function dibujarEscena(ctx: CanvasRenderingContext2D, escena: Escena, cam
     const b = escena.brutoRect;
     const x0 = X(b.minH);
     const y0 = Y(b.maxV);
-    ctx.fillStyle = c.brutoRelleno;
-    ctx.fillRect(x0, y0, X(b.maxH) - x0, Y(b.minV) - y0);
+    if (opciones.material) dibujarMaterial(ctx, opciones.material, X, Y, c, { tema: opciones.tema, corteY: opciones.corteY ?? null });
+    else { ctx.fillStyle = c.brutoRelleno; ctx.fillRect(x0, y0, X(b.maxH) - x0, Y(b.minV) - y0); }
     ctx.setLineDash(opciones.tema === 'proyector' ? [16, 4, 3, 4, 3, 4] : [12, 3, 2, 3, 2, 3]);
     ctx.strokeStyle = c.brutoBorde;
     ctx.lineWidth = opciones.tema === 'proyector' ? 1.75 : 1.25;
@@ -170,8 +193,8 @@ export function dibujarEscena(ctx: CanvasRenderingContext2D, escena: Escena, cam
     const x1 = X(b.maxH);
     const y0 = Y(b.radio);
     const y1 = Y(0);
-    ctx.fillStyle = c.brutoRelleno;
-    ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+    if (opciones.material) dibujarMaterial(ctx, opciones.material, X, Y, c, { tema: opciones.tema });
+    else { ctx.fillStyle = c.brutoRelleno; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); }
     ctx.setLineDash(opciones.tema === 'proyector' ? [16, 4, 3, 4, 3, 4] : [12, 3, 2, 3, 2, 3]);
     ctx.strokeStyle = c.brutoBorde;
     ctx.lineWidth = opciones.tema === 'proyector' ? 1.75 : 1.25;

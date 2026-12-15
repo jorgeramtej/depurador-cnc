@@ -50,6 +50,12 @@
   --bruto-relleno: #eef1f4;
   --bruto-borde: #6b7682;
   --amarre: #4b5663;
+  /* Pieza mecanizada: sección y silueta, su borde, el corte, y la rampa de profundidad de la fresa. */
+  --pieza-relleno: #c9d4df;
+  --pieza-borde: #2f3b49;
+  --pieza-corte: #e3a45c;
+  --pieza-alto: #e4e9ee;
+  --pieza-bajo: #5f7083;
 
   --letra-rotulo: Bahnschrift, 'DIN Alternate', 'DIN 2014', 'Barlow', 'Segoe UI', system-ui, sans-serif;
   --letra-texto: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', sans-serif;
@@ -104,6 +110,11 @@
   --bruto-relleno: #e9edf1;
   --bruto-borde: #3e4855;
   --amarre: #1d2530;
+  --pieza-relleno: #b3c1cf;
+  --pieza-borde: #0f1721;
+  --pieza-corte: #d4802a;
+  --pieza-alto: #e6ebf0;
+  --pieza-bajo: #3b4d62;
   --linea: 2px;
   font-size: 20px;
 }
@@ -2212,3 +2223,56 @@ h4 {
   display: none;
 }
 
+
+/* ------------------------------------------------------------ pieza mecanizada */
+
+/* Sin bruto el conmutador no se puede usar, pero sigue en el orden del teclado para poder leer por qué. */
+.visor-boton[aria-disabled='true'] {
+  border-style: dashed;
+  color: var(--grafito);
+  cursor: not-allowed;
+}
+
+.visor-mandos .boton[hidden] {
+  display: none;
+}
+
+/* Lo que falta para dibujar la pieza (diámetros, anchos, posición desconocida) o, sin bruto, cómo definirlo. */
+.material-aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.3rem 1rem;
+  border-bottom: var(--linea) solid var(--regla);
+  border-left: 3px solid var(--aviso);
+  background: var(--aviso-fondo);
+  color: var(--aviso);
+  font-size: var(--t-1);
+  font-weight: 600;
+}
+
+.material-aviso--nota {
+  border-left-color: var(--regla-fuerte);
+  background: transparent;
+  color: var(--grafito);
+  font-weight: 400;
+}
+
+.material-aviso[hidden] {
+  display: none;
+}
+
+.material-aviso-texto {
+  flex: 1 1 14rem;
+}
+
+.material-aviso .boton {
+  min-height: 1.9rem;
+  padding: 0.1rem 0.6rem;
+  font-size: var(--t-1);
+}
+
+.campo-select--tabla {
+  width: 9.5rem;
+}

@@ -10,6 +10,8 @@ import { dibujarEscena, leerColores, type ColoresTema } from './dibujar';
 import { avisoNoDibujados, cajaPieza, cotaXEn, coordenadasPlano, resumenEscena, type Escena, type TramoEscena } from './escena';
 import { cajaDeTramos, camaraParaMostrar, estaVisible, siguienteTramo, toleranciaPuntero, tramoMasCercano, tramosDeBloques } from './seleccion';
 import { estiloHerramienta, type Marcador } from './paleta';
+import { encajaEnPlano, prepararMaterial, type MaterialDibujo } from './material2d';
+import type { EstadoPieza } from '../../material/pieza';
 
 /** Cómo avisa el visor de lo que el alumno elige en el dibujo. */
 export interface OpcionesVisor {
@@ -44,6 +46,11 @@ export interface Visor {
   ponerPaso(paso: number | null, detalle?: DetallePaso): void;
   /** Nota pequeña sobre el dibujo (p. ej. «La línea 12 no genera trayectoria»); null la quita. */
   ponerNota(texto: string | null): void;
+  /**
+   * La pieza mecanizada en ese momento (null: se dibuja el bruto relleno, como antes). Si es el mismo objeto que la
+   * vez anterior no se rehace nada; el dibujo y la imagen se preparan cuando cambia la pieza, no en cada fotograma.
+   */
+  ponerMaterial(estado: EstadoPieza | null): void;
   /** Vuelve a leer los colores del tema (al cambiar el modo proyector). */
   ponerTema(): void;
   /** Cámara actual (null hasta el primer encaje): para las tareas 2.3 y 2.4 y las pruebas. */
@@ -146,6 +153,17 @@ export function crearVisor(opcionesVisor: OpcionesVisor = {}): Visor {
   // (al arrancar en modo proyector saldrían los del tema claro). Hasta entonces, los de por defecto.
   let colores: ColoresTema = leerColores(raiz);
   let coloresLeidos = raiz.isConnected;
+  /** La pieza que se ha pedido dibujar, y lo ya preparado de ella para este plano y estos colores. */
+  let materialEstado: EstadoPieza | null = null;
+  let preparado: { estado: EstadoPieza; plano: Escena['plano']; colores: ColoresTema; dibujo: MaterialDibujo | null } | null = null;
+  const materialAhora = (): MaterialDibujo | null => {
+    if (!materialEstado || !escena) return null;
+    if (!preparado || preparado.estado !== materialEstado || preparado.plano !== escena.plano || preparado.colores !== colores) {
+      preparado = { estado: materialEstado, plano: escena.plano, colores, dibujo: prepararMaterial(materialEstado, escena.plano, colores) };
+    }
+    return preparado.dibujo;
+  };
+  const textoResumen = () => (escena ? `${resumenEscena(escena)}${materialEstado && encajaEnPlano(materialEstado, escena.plano) ? ' Se muestra la pieza mecanizada.' : ''}` : '');
   let destruido = false;
   let ancho = 0;
   let alto = 0;
@@ -185,6 +203,8 @@ export function crearVisor(opcionesVisor: OpcionesVisor = {}): Visor {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     dibujarEscena(ctx, escena, cam, {
       resaltados, hastaPaso, punta: hastaPaso === null ? null : detallePaso.punta ?? null, tema: tema(), colores, anchoPx: ancho, altoPx: alto,
+      material: materialAhora(),
+      corteY: hastaPaso === null ? null : detallePaso.punta?.pos3?.y ?? null,
     });
     msUltimo = performance.now() - t0;
   }
@@ -422,7 +442,7 @@ export function crearVisor(opcionesVisor: OpcionesVisor = {}): Visor {
       // Los índices pueden haber cambiado con el nuevo análisis: si el tramo elegido ya no existe o ya no es de un bloque resaltado, se olvida.
       if (tramoActual >= nueva.tramos.length || (tramoActual >= 0 && !resaltados.has(nueva.tramos[tramoActual]!.indiceBloque))) tramoActual = -1;
       if (opciones.encajar || !cam || (estabaVacia && nueva.tramos.length > 0)) cam = null;
-      resumen.textContent = resumenEscena(nueva);
+      resumen.textContent = textoResumen();
       lienzo.setAttribute('aria-label', nueva.plano === 'ZX' ? 'Trayectoria de la herramienta en el plano ZX'
         : nueva.plano === 'XY' ? 'Trayectoria de la herramienta en planta, plano XY' : 'Trayectoria de la herramienta en alzado, plano XZ');
       itemPuntoCiclo.hidden = nueva.plano !== 'XY';
@@ -479,6 +499,12 @@ export function crearVisor(opcionesVisor: OpcionesVisor = {}): Visor {
       programar();
     },
     ponerNota(texto) { nota.textContent = texto ?? ''; nota.hidden = !texto; },
+    ponerMaterial(estado) {
+      if (estado === materialEstado) return;
+      materialEstado = estado;
+      resumen.textContent = textoResumen();
+      programar();
+    },
     ponerTema() { colores = leerColores(raiz); coloresLeidos = raiz.isConnected; aplicarLeyenda(); programar(); },
     camara: () => cam,
     ultimoDibujoMs: () => msUltimo,

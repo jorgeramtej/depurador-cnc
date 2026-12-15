@@ -21,9 +21,14 @@ import { cambiosDeEstado, contextoDelPaso, contextoEstado, crearPanelEstado, pri
 import { crearBarra, type InfoBarra } from './ejecucion/barra';
 import { ESTADO_VISTA_INICIAL, cargarVista3d, crearSinFallar, siguienteVista, type EventoVista, type VistaTrayectoria } from './visor3d/vista';
 import type { Visor3d } from './visor3d/visor3d';
+import { simularPieza, type EstadoPieza, type SimulacionPieza } from '../material/pieza';
+import { avisoMaterial, lineaDeLaIncertidumbre } from './material/avisos';
+import type { Bruto, Herramienta } from '../validador/regla';
 
 /** Retardo entre la última tecla y el análisis. */
 const RETARDO_ANALISIS = 300;
+/** Retardo entre un análisis y el cálculo de la pieza mecanizada: el alumno que sigue escribiendo no lo espera. */
+const RETARDO_MATERIAL = 60;
 /** Retardo entre un movimiento del cursor y el resalte de su bloque (una ráfaga de flechas resalta solo el último). */
 const RETARDO_CURSOR = 120;
 /** Panel del estado del paso abierto o plegado en cada tema; se recuerda entre visitas. */
@@ -130,8 +135,18 @@ export function iniciarApp(raiz: HTMLElement): void {
   const bXY = el('button', { type: 'button', class: 'selector-vista-opcion', 'aria-pressed': 'true' }, 'Planta XY');
   const bXZ = el('button', { type: 'button', class: 'selector-vista-opcion', 'aria-pressed': 'false', title: AYUDA_ALZADO_XZ }, 'Alzado XZ');
   const selectorPlano = el('div', { class: 'selector-vista', role: 'group', 'aria-label': 'Plano de la vista de fresa', hidden: true }, bXY, bXZ);
-  const mandosTray = el('div', { class: 'trayectoria-mandos' }, selectorVista, selectorPlano, visor.mandos, mensajeVista);
+  // Pieza mecanizada: un conmutador común a la 2D y la 3D y, sobre el dibujo, lo que falta para calcularla.
+  const bMaterial = el('button', {
+    type: 'button', class: 'boton visor-boton', 'aria-pressed': String(almacen.obtener().mostrarMaterial),
+    title: 'Enseña la pieza mecanizada: el material que queda tras los cortes del programa',
+  }, 'Material');
+  const idAvisoMaterial = nuevoId('aviso-material');
+  const textoAvisoMaterial = el('span', { class: 'material-aviso-texto' });
+  const abrirDesdeAviso = el('button', { type: 'button', class: 'boton boton--secundario material-aviso-boton', 'aria-haspopup': 'dialog' }, 'Máquina y herramientas');
+  const avisoMat = el('div', { class: 'material-aviso', id: idAvisoMaterial, role: 'status', hidden: true }, textoAvisoMaterial, abrirDesdeAviso);
+  const mandosTray = el('div', { class: 'trayectoria-mandos' }, selectorVista, selectorPlano, bMaterial, visor.mandos, mensajeVista);
   const panelTray = panel('trayectoria', 'Trayectoria', contEjecucion, mandosTray);
+  contEjecucion.before(avisoMat);
   // Solo en desarrollo: acceso al visor desde la consola para las capturas y las medidas.
   if (import.meta.env.DEV) (window as unknown as { visorTrayectoria: typeof visor }).visorTrayectoria = visor;
 
@@ -141,6 +156,8 @@ export function iniciarApp(raiz: HTMLElement): void {
   let visor3d: Visor3d | null = null;
   let modulo3d: typeof import('./visor3d/visor3d') | null = null;
   let estadoVista = ESTADO_VISTA_INICIAL;
+  /** «Corte» de la 3D: se conserva aunque la 3D se destruya al volver a la 2D. */
+  let corte3d = false;
   /** Giro del plano XZ: se conserva aunque la 3D se destruya al volver a la 2D. */
   let anguloPlano = 0;
   let ultimoResaltado: ReadonlySet<number> = new Set();
@@ -179,7 +196,7 @@ export function iniciarApp(raiz: HTMLElement): void {
     destruirVista3d();
     const m = modulo3d;
     // Sin WebGL (o la GPU no deja crear el contexto): se queda la 2D con el mensaje, sin propagar el error.
-    const v = m ? crearSinFallar(() => m.crearVisor3d({ angulo: anguloPlano, alCambiarAngulo: (a) => { anguloPlano = a; } })) : null;
+    const v = m ? crearSinFallar(() => m.crearVisor3d({ angulo: anguloPlano, alCambiarAngulo: (a) => { anguloPlano = a; }, corte: corte3d, alCambiarCorte: (c) => { corte3d = c; } })) : null;
     const ok = v !== null && crearSinFallar(() => {
       visor.raiz.after(v.raiz);
       visor.mandos.after(v.mandos);
@@ -188,6 +205,7 @@ export function iniciarApp(raiz: HTMLElement): void {
       v.ponerResaltados(ultimoResaltado);
       v.ponerPaso(ultimoPaso.n, { punta: ultimoPaso.detalle?.punta ?? null });
       v.ponerNota(ultimaNota);
+      v.ponerMaterial(materialEnVistas);
       return true;
     }) === true;
     if (!ok) {
@@ -332,9 +350,14 @@ export function iniciarApp(raiz: HTMLElement): void {
     ),
   );
   abrirConfig.addEventListener('click', () => dialogo.showModal());
+  abrirDesdeAviso.addEventListener('click', () => dialogo.showModal());
   cerrarConfig.addEventListener('click', () => dialogo.close());
   dialogo.addEventListener('click', (ev) => { if (ev.target === dialogo) dialogo.close(); });
-  dialogo.addEventListener('close', () => abrirConfig.focus());
+  // El foco vuelve al botón que abrió el diálogo (el del aviso, si se abrió desde ahí y sigue a la vista).
+  let abiertoDesde: HTMLElement = abrirConfig;
+  abrirConfig.addEventListener('click', () => { abiertoDesde = abrirConfig; });
+  abrirDesdeAviso.addEventListener('click', () => { abiertoDesde = abrirDesdeAviso; });
+  dialogo.addEventListener('close', () => { (abiertoDesde.isConnected && !abiertoDesde.closest('[hidden]') ? abiertoDesde : abrirConfig).focus(); });
 
   raiz.replaceChildren(
     el('a', { class: 'saltar', href: '#editor' }, 'Saltar al programa'),
@@ -528,6 +551,8 @@ export function iniciarApp(raiz: HTMLElement): void {
     panelEstado.pintar({ antes: p.antes, despues: d, incidencias: p.incidencias, tramos: p.segmentos.length }, ctx.despues, ctx.antes);
     barra.pintar(infoBarra());
     aplicarEstadoAbierto();
+    // La pieza en este paso (al reanalizar, la calcula el análisis cuando acaba de escribir el alumno).
+    if (origen !== 'reanalisis') actualizarMaterial();
     if (origen === 'discreto') {
       const cambian = cambiosDeEstado(p.antes, d, ctx.despues, ctx.antes).filter((c) => c.cambia).map((c) => `${c.etiqueta}: ${c.despues}`);
       barra.anunciar([
@@ -566,6 +591,7 @@ export function iniciarApp(raiz: HTMLElement): void {
     panelEstado.pintar(null, ctxEstado);
     barra.pintar(infoBarra());
     aplicarEstadoAbierto();
+    actualizarMaterial();
     if (estaba && anunciar) barra.anunciar('Programa completo.');
   }
 
@@ -591,6 +617,81 @@ export function iniciarApp(raiz: HTMLElement): void {
     mesa.classList.toggle('mesa--ejecutando', ejecutando);
     barra.ponerEstado(ejecutando ? abierto : null, idEstado);
   }
+  // ------------------------------------------------------------- pieza mecanizada
+  /** La simulación vale mientras no cambien la traza, el bruto ni la tabla de herramientas (se crea al primer uso). */
+  let simulacion: { sim: SimulacionPieza; traza: Traza; bruto: Bruto; herramientas: Herramienta[] } | null = null;
+  /** Lo que tienen ahora las vistas, y de qué simulación es: con la misma versión de la misma simulación no se rehace nada. */
+  let materialEnVistas: EstadoPieza | null = null;
+  let simulacionEnVistas: SimulacionPieza | null = null;
+  let lineaIncierta: { traza: Traza; linea: number | null } | null = null;
+  let temporizadorMaterial: ReturnType<typeof setTimeout> | undefined;
+
+  function simulacionActual(): SimulacionPieza | null {
+    const e = almacen.obtener();
+    // Perezosa: solo con la pieza a la vista, con bruto y con algo que ejecutar.
+    if (!e.mostrarMaterial || !e.bruto || !traza || traza.pasos.length === 0) return null;
+    if (!simulacion || simulacion.traza !== traza || simulacion.bruto !== e.bruto || simulacion.herramientas !== e.herramientas) {
+      simulacion = { sim: simularPieza(traza, e.bruto, e.herramientas), traza, bruto: e.bruto, herramientas: e.herramientas };
+    }
+    return simulacion.sim;
+  }
+
+  function lineaDeIncertidumbre(): number | null {
+    if (!traza) return null;
+    if (lineaIncierta?.traza !== traza) {
+      const bloques = programa?.bloques ?? [];
+      lineaIncierta = { traza, linea: lineaDeLaIncertidumbre(traza, (i) => bloques[i]?.linea ?? i + 1) };
+    }
+    return lineaIncierta.linea;
+  }
+
+  /** Aviso sobre el dibujo y estado del conmutador. */
+  function pintarAvisoMaterial(estado: EstadoPieza | null) {
+    const e = almacen.obtener();
+    const a = avisoMaterial({ hayBruto: !!e.bruto, mostrar: e.mostrarMaterial, estado, lineaIncierta: estado?.incierta ? lineaDeIncertidumbre() : null });
+    if (textoAvisoMaterial.textContent !== a.texto) textoAvisoMaterial.textContent = a.texto;
+    avisoMat.hidden = a.texto === '';
+    avisoMat.classList.toggle('material-aviso--nota', a.nota);
+    bMaterial.setAttribute('aria-pressed', String(e.mostrarMaterial));
+    bMaterial.setAttribute('aria-disabled', String(!e.bruto));
+    if (!e.bruto) bMaterial.setAttribute('aria-describedby', idAvisoMaterial); else bMaterial.removeAttribute('aria-describedby');
+  }
+
+  /** Lleva a las vistas la pieza del paso del cursor (o la final); solo rehace lo que ha cambiado. */
+  function actualizarMaterial() {
+    clearTimeout(temporizadorMaterial);
+    let estado: EstadoPieza | null = null;
+    try {
+      const s = simulacionActual();
+      estado = s ? s.hasta(cursor.paso) : null;
+      if (estado && s) {
+        const igual = materialEnVistas && simulacionEnVistas === s && materialEnVistas.version === estado.version && materialEnVistas.tipo === estado.tipo;
+        if (!igual) { materialEnVistas = estado; simulacionEnVistas = s; visor.ponerMaterial(estado); visor3d?.ponerMaterial(estado); }
+      } else if (materialEnVistas) {
+        materialEnVistas = null;
+        simulacionEnVistas = null;
+        visor.ponerMaterial(null);
+        visor3d?.ponerMaterial(null);
+      }
+    } catch (err) {
+      console.error(err);
+      estado = null;
+      materialEnVistas = null;
+      simulacionEnVistas = null;
+      visor.ponerMaterial(null);
+      visor3d?.ponerMaterial(null);
+    }
+    pintarAvisoMaterial(estado);
+  }
+  const programarMaterial = () => {
+    clearTimeout(temporizadorMaterial);
+    temporizadorMaterial = setTimeout(actualizarMaterial, RETARDO_MATERIAL);
+  };
+  bMaterial.addEventListener('click', () => {
+    if (!almacen.obtener().bruto) { abrirDesdeAviso.focus(); return; }
+    almacen.cambiar({ mostrarMaterial: !almacen.obtener().mostrarMaterial });
+  });
+
   // Solo en desarrollo: para las capturas.
   if (import.meta.env.DEV) (window as unknown as { ejecucionPaso: unknown }).ejecucionPaso = { mover: moverPaso, salir: salirDeEjecucion, cursor: () => cursor };
 
@@ -633,6 +734,8 @@ export function iniciarApp(raiz: HTMLElement): void {
     visor.ponerEscena(escena, { encajar: encajarTrasAnalisis });
     visor3d?.ponerEscena(escena, { encajar: encajarTrasAnalisis });
     encajarTrasAnalisis = false;
+    // La pieza no se calcula aquí: con bruto, tras una pausa (el alumno sigue escribiendo); sin él, solo el aviso.
+    if (e.bruto) { programarMaterial(); pintarAvisoMaterial(materialEnVistas); } else actualizarMaterial();
     traza = r.traza;
     subrutinas = subrutinaDeCadaPaso(r.traza.pasos, r.programa);
     const dialecto = cargarDialecto(e.dialecto);
@@ -672,6 +775,10 @@ export function iniciarApp(raiz: HTMLElement): void {
       if (e.diagnosticoSeleccionado === null) editor.quitarResalte();
     }
     if (e.bloqueSeleccionado !== p.bloqueSeleccionado && e.bloqueSeleccionado === null && cursor.paso === null) { ponerResaltadosVistas(new Set()); ponerNotaVistas(null); }
+    if (e.mostrarMaterial !== p.mostrarMaterial) {
+      actualizarMaterial();
+      anuncio.textContent = e.mostrarMaterial ? 'Se muestra la pieza mecanizada.' : 'Pieza mecanizada oculta.';
+    }
     const cambiaPrograma = e.fuente !== p.fuente;
     const cambiaContexto = e.dialecto !== p.dialecto || e.config !== p.config || e.bruto !== p.bruto || e.herramientas !== p.herramientas || e.toleranciaArco !== p.toleranciaArco;
     // Otra máquina, configuración, bruto o herramientas: los diagnósticos cambian y un índice
