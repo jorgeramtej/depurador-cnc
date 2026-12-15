@@ -155,6 +155,10 @@ Un comportamiento visto en una máquina puede depender de sus parámetros. Anót
 | `tests` | Tests y programas de prueba |
 | `docs` | Dudas, catálogo de reglas y hoja de pruebas |
 
+## Licencia
+
+El código es de Jorge Ramírez y se publica con la [licencia MIT](LICENSE): puedes usarlo, modificarlo y compartirlo, también en otros centros, siempre que conserves el aviso de autoría y el texto de la licencia. Se ofrece sin garantía. La licencia no cubre los manuales de Fagor y Haas, que son de sus propietarios.
+
 ## Licencias de terceros
 
 | Componente | Licencia | Uso |

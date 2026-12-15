@@ -117,6 +117,7 @@ if (process.argv.includes('--escribir')) {
     if (!fichero) { console.error(`${f.nombre} no trae el texto de su licencia: añádelo a mano.`); process.exit(1); }
     return `${f.nombre} ${f.version} (${f.licencias.join(' | ')})\n\n${readFileSync(join(f.carpeta, fichero), 'utf8').replace(/\r\n/g, '\n').trim()}\n`;
   });
-  writeFileSync(join(raiz, 'public', 'LICENCIAS.txt'), `Depurador CNC incluye estos componentes de terceros, con sus licencias.\n\n${partes.join(`\n${'-'.repeat(72)}\n\n`)}`, 'utf8');
+  const propia = readFileSync(join(raiz, 'LICENSE'), 'utf8').replace(/\r\n/g, '\n').trim();
+  writeFileSync(join(raiz, 'public', 'LICENCIAS.txt'), `Depurador CNC\n\n${propia}\n\n${'='.repeat(72)}\n\nDepurador CNC incluye estos componentes de terceros, con sus licencias.\n\n${partes.join(`\n${'-'.repeat(72)}\n\n`)}`, 'utf8');
   console.log('public/LICENCIAS.txt generado.');
 }
