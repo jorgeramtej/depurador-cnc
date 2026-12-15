@@ -22,6 +22,8 @@ export interface Segmento {
   indiceBloque: number;
   /** Código del ciclo fijo que lo genera (p. ej. 'G81'). */
   deCiclo?: string;
+  /** Paso de la rosca en mm, si el tramo es una pasada de roscado. */
+  pasoRosca?: number;
   /**
    * true si el tramo parte de un eje incierto del plano de trabajo o se mueve sobre un
    * eje incierto: las reglas deben omitirlo o rebajarlo.

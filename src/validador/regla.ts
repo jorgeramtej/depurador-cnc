@@ -35,7 +35,11 @@ export type Bruto =
   | { tipo: 'cilindro'; diametro: number; longitud: number; zCara: number; zAmarre: number } // torno: zCara = Z de la cara frontal; zAmarre = Z donde empieza el plato
   | { tipo: 'prisma'; min: Posicion; max: Posicion };                                        // fresa: esquinas en coordenadas de pieza
 
-export interface Herramienta { numero: number; diametro?: number; radioPunta?: number; longitud?: number; orientacion?: number }
+/** Forma de la herramienta de torno, para saber qué material quita. Sin tipo se toma 'exterior'. */
+export type TipoHerramientaTorno = 'exterior' | 'interior' | 'ranurar' | 'roscar' | 'broca';
+
+/** `ancho`: anchura de la plaquita de ranurar o tronzar, en mm. */
+export interface Herramienta { numero: number; diametro?: number; radioPunta?: number; longitud?: number; orientacion?: number; tipo?: TipoHerramientaTorno; ancho?: number }
 
 export interface ContextoValidacion {
   programa: Programa;

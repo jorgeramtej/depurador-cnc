@@ -2,7 +2,7 @@ import type { Herramienta } from '../../validador/regla';
 import type { Almacen } from '../estado-app';
 import { el, escribirNumero, leerNumero } from '../dom';
 
-type Columna = { clave: keyof Herramienta; titulo: string; entero?: boolean; min?: number; max?: number };
+type Columna = { clave: Exclude<keyof Herramienta, 'tipo'>; titulo: string; entero?: boolean; min?: number; max?: number };
 
 /** Columnas de torno: número, radio de punta, factor de forma (orientación, F0 a F10) y longitud. */
 const COLUMNAS: Columna[] = [

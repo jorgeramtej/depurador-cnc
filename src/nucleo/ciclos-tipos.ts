@@ -59,4 +59,6 @@ export interface OpcionesExpansor {
   toleranciaArco: number;
   /** Configuración de máquina del proyecto (claves del dialecto y ajustes numéricos que el expansor necesite). */
   config?: Record<string, string>;
+  /** Tabla de herramientas del alumno (diámetros en mm): la necesitan los ciclos de cajera. */
+  herramientas?: readonly { numero: number; diametro?: number }[];
 }

@@ -644,9 +644,26 @@ Expansores con la misma estructura que los del 8055M, pero con la semántica que
 - **5.4 README** en español con instrucciones paso a paso para Windows 11 y PowerShell: instalar Node, `npm install`, `npm run dev`, `npm test`, crear el repositorio en GitHub, activar Pages, preparar el USB, añadir un código a una tabla y resolver una duda de DUDAS.md. Incluye la lista de licencias de las dependencias.
 - **5.5 Cierre.**
 
-## FASE 6 (futuro, no ahora)
+## FASE 6: arranque de material y más ciclos
 
-Simulación de arranque de material y más ciclos.
+Rama `fase-6` desde `main` (5a2da72). Alcance elegido por el profesor: arranque de material en 2D y 3D, ciclos del torno Haas (G74, G75, G76, G81, G82, G83, G90, G92, G94) y cajeras (8055M G87 y G88; fresa Haas G12 y G13). Quedan fuera los patrones de agujeros, M97/M98/M99 y los redondeos y chaflanes automáticos.
+
+### Decisiones de la F6
+
+1. **El material se calcula a partir de la traza**, en `src/material/` (puro, sin DOM). No cambia los diagnósticos: E060 sigue con su modelo prudente, que da por quitado más material del real; este tiene que enseñar la pieza tal como queda.
+2. **Torno:** rodajas en Z, cada una con los intervalos de radio que tienen material (admite ranuras frontales, taladros y mandrinados). **Fresa:** mapa de alturas XY con el radio real de la herramienta. Solo quitan material los tramos de trabajo, nunca los rápidos.
+3. **No se supone lo que falta.** Sin diámetro de fresa o de broca, o sin anchura de la plaquita de ranurar, ese corte no quita material y la interfaz dice qué dato falta. Un corte con posición desconocida detiene la simulación y también se dice.
+4. **Punta del torno teórica** (sin radio): la pieza dibujada es la programada, no la que deja el radio de la plaquita.
+5. **Ciclos:** texto y figuras del manual. Lo que no digan va a DUDAS y se dibuja como pendiente.
+
+### Tareas
+
+- **6.1** Modelos de material de torno y fresa, y pieza en el paso N con instantáneas para poder retroceder.
+- **6.2** Pieza mecanizada en 2D y 3D, bloque a bloque, y columnas nuevas en la tabla de herramientas.
+- **6.3** Ciclos del torno Haas.
+- **6.4** Cajeras del 8055M y de la fresa Haas.
+- **6.5** Ejemplos, DUDAS, REGLAS, hoja de pruebas y README.
+- **6.6** Revisión final, correcciones, tests y compilaciones.
 
 ## FASE 7 (futuro, no ahora)
 

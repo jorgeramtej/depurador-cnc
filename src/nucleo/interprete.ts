@@ -49,6 +49,8 @@ export interface OpcionesInterprete {
    * dialecto (`Dialecto.expansores`). Sin expansor el ciclo no se simula.
    */
   expansores?: Record<string, ExpansorCiclo>;
+  /** Tabla de herramientas del alumno (diámetros en mm), para los ciclos que dependen de ella. */
+  herramientas?: readonly { numero: number; diametro?: number }[];
 }
 
 type Eje = 'x' | 'y' | 'z';
@@ -656,7 +658,7 @@ export function interpretar(p: Programa, d: Dialecto, o: OpcionesInterprete): Tr
       }
       return e;
     }
-    const x = expansor(e, parametros, p, ciclo, { toleranciaArco: o.toleranciaArco, config: o.config });
+    const x = expansor(e, parametros, p, ciclo, { toleranciaArco: o.toleranciaArco, config: o.config, ...(o.herramientas ? { herramientas: o.herramientas } : {}) });
     for (const s of x.segmentos) segmentos.push(tramo({ ...s, indiceBloque: b.indice, deCiclo: ciclo.codigo }, e));
     for (const i of x.incidencias) nota(i.tipo, i.detalle, i.rango, i.idDuda, i.arco);
     let final: EstadoModal = { ...e, posicion: x.posicionFinal };

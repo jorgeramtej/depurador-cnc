@@ -22,6 +22,7 @@ export function depurar(fuente: string, idDialecto: IdDialecto, opciones: Opcion
     config: opciones.config ?? {},
     toleranciaArco,
     limiteBloques: opciones.limiteBloques ?? LIMITE_BLOQUES_POR_DEFECTO,
+    ...(opciones.herramientas ? { herramientas: opciones.herramientas } : {}),
     ...(opciones.expansores ? { expansores: opciones.expansores } : {}),
   });
   const contexto: ContextoValidacion = {
