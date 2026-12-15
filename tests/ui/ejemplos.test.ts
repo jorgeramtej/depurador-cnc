@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { EJEMPLOS } from '../../src/ui/ficheros/ejemplos';
 import { depurar } from '../../src/validador/depurar';
+import { simularPieza } from '../../src/material/pieza';
+import { estadoPorDefecto, guardarEstado, leerEstado } from '../../src/ui/estado-app';
 
 describe('programas de ejemplo incluidos en la aplicación', () => {
   it('cada control con ejemplos tiene al menos tres limpios y uno con fallos', () => {
@@ -12,12 +14,28 @@ describe('programas de ejemplo incluidos en la aplicación', () => {
 
   for (const e of EJEMPLOS.filter((x) => !x.conFallos)) {
     it(`«${e.titulo}» no da ningún error con el validador completo`, () => {
-      const r = depurar(e.fuente, e.dialecto);
+      const r = depurar(e.fuente, e.dialecto, e.contexto);
       expect(r.diagnosticos.filter((d) => d.gravedad === 'error').map((d) => `${d.codigo} L${d.rango.linea}`)).toEqual([]);
       // Solo los avisos o consejos que el propio ejemplo declara en su cabecera.
       for (const d of r.diagnosticos) expect(e.fuente.split('\n').slice(0, 8).join('\n')).toContain(d.codigo);
     });
   }
+
+  it('cada ejemplo trae un bruto de su máquina y las herramientas que usa, sin datos que falten para dibujar la pieza', () => {
+    for (const e of EJEMPLOS) {
+      const torno = e.dialecto === 'fagor-8055t' || e.dialecto === 'haas-torno';
+      expect(e.contexto.bruto.tipo, e.id).toBe(torno ? 'cilindro' : 'prisma');
+      const { contexto } = depurar(e.fuente, e.dialecto, e.contexto);
+      const fin = simularPieza(contexto.traza, e.contexto.bruto, e.contexto.herramientas).hasta(null);
+      if (!e.conFallos) expect({ faltas: fin.faltas, incierta: fin.incierta }, e.id).toEqual({ faltas: [], incierta: false });
+      // Con estos datos el ejemplo se puede guardar y volver a leer sin perder nada.
+      const estado = { ...estadoPorDefecto(), dialecto: e.dialecto, fuente: e.fuente, ...e.contexto };
+      const guardado = new Map<string, string>();
+      const almacen = { getItem: (k: string) => guardado.get(k) ?? null, setItem: (k: string, v: string) => { guardado.set(k, v); } };
+      guardarEstado(estado, almacen);
+      expect(leerEstado(almacen), e.id).toMatchObject(e.contexto);
+    }
+  });
 
   it('el programa con fallos del 8055M da errores y avisos', () => {
     const e = EJEMPLOS.find((x) => x.conFallos && x.dialecto === 'fagor-8055m')!;

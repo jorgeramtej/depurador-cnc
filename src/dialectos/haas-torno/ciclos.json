@@ -517,6 +517,7 @@
   {
     "codigo": "G76",
     "nombre": "Ciclo de roscado de pasadas múltiples",
+    "roscado": true,
     "tipos": [
       "torno"
     ],
@@ -1031,6 +1032,7 @@
   {
     "codigo": "G92",
     "nombre": "Ciclo de roscado",
+    "roscado": true,
     "tipos": [
       "torno"
     ],

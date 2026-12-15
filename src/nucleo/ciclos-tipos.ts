@@ -60,9 +60,12 @@ export type ExpansorCiclo = (
  */
 export function obligatoriosQueFaltan(
   ciclo: DefCiclo, presentes: ReadonlySet<string>, incrementales?: Readonly<Record<string, 'x' | 'y' | 'z'>>,
+  avanceActivo = false,
 ): DefParametroCiclo[] {
   return ciclo.parametros.filter((x) => {
     if (!x.obligatorio || presentes.has(x.letra)) return false;
+    // F es modal (torno Haas, pág. 356): vale la de un bloque anterior, salvo cuando es el paso de la rosca.
+    if (x.letra === 'F' && avanceActivo && !ciclo.roscado) return false;
     return !Object.entries(incrementales ?? {}).some(([letra, eje]) => eje === x.letra.toLowerCase() && presentes.has(letra));
   });
 }

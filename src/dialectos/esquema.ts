@@ -167,6 +167,8 @@ export interface DefCiclo {
    * no es modal (8055T). Aquí solo se declara el dato; la lógica es del intérprete.
    */
   modal?: boolean;
+  /** Ciclo de roscado a cuchilla: su F es el paso de la rosca y no vale la de un bloque anterior. */
+  roscado?: boolean;
   /** Página del manual que dice que el ciclo es modal; obligatoria con `modal: true`. */
   referenciaModal?: Referencia;
   aproximacion?: PuntoAproximacion;
@@ -234,6 +236,8 @@ export interface ReglasEstadoModal {
    * cancela, pág. 387). Es distinto del corrector D de radio. Sin este dato (Fagor) `correctorLongitud` no cambia.
    */
   correctorLongitud?: { letra: string; codigos: string[]; cancelan: string[]; referencia: Referencia };
+  /** La T lleva la herramienta y el corrector juntos, Tnnoo (torno Haas, pág. 219): T202 es la herramienta 2 con el 02. */
+  herramientaConCorrector?: { referencia: Referencia };
   /** Destino de la palabra S según el código del bloque; sin ninguno, S es la velocidad. */
   destinoS: Record<string, { destino: 'limiteRpm' | 'ninguno'; referencia: Referencia }>;
 }

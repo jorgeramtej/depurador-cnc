@@ -689,7 +689,7 @@ export function interpretar(p: Programa, d: Dialecto, o: OpcionesInterprete): Tr
       const v = valores.get(par.letra);
       if (v !== undefined) parametros[par.letra] = v;
     }
-    const faltan = obligatoriosQueFaltan(ciclo, new Set(Object.keys(parametros)), d.interprete.cotasIncrementales?.letras).map((x) => x.letra);
+    const faltan = obligatoriosQueFaltan(ciclo, new Set(Object.keys(parametros)), d.interprete.cotasIncrementales?.letras, e.avance !== null).map((x) => x.letra);
     if (faltan.length > 0) {
       // En un ciclo pendiente (p. ej. G88, D-009) que un parámetro sea obligatorio es una
       // lectura del manual: el hecho lleva la duda y el texto de pendiente, y el validador lo

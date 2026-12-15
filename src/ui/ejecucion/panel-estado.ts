@@ -142,6 +142,8 @@ const CAMPOS: readonly DefCampo[] = [
     clave: 'herramienta', etiqueta: 'Herramienta',
     texto: (e) => {
       if (e.herramienta === null) return e.corrector === null ? SIN_DEFINIR : `sin definir, corrector D${numeroEs(e.corrector)}`;
+      // Torno Haas: el corrector va dentro de la T (T101), sin letra propia.
+      if (e.reglas.herramientaConCorrector) return `T${numeroEs(e.herramienta)}, ${e.corrector ? `corrector ${numeroEs(e.corrector)}` : 'sin corrector'}`;
       return `T${numeroEs(e.herramienta)}, ${e.corrector === null ? 'sin corrector' : `corrector D${numeroEs(e.corrector)}`}`;
     },
   },

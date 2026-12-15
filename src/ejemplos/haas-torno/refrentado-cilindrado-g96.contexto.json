@@ -1,6 +1,6 @@
 {
   "bruto": { "tipo": "cilindro", "diametro": 30, "longitud": 60, "zCara": 0, "zAmarre": -60 },
   "herramientas": [
-    { "numero": 1, "radioPunta": 0.4, "orientacion": 3 }
+    { "numero": 1, "tipo": "exterior", "radioPunta": 0.4, "orientacion": 3 }
   ]
 }

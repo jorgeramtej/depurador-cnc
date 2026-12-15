@@ -548,3 +548,10 @@ Las pruebas completas, con programas ya escritos y normas de seguridad, están e
 - Qué hace la herramienta mientras tanto: K sin Q, L0 y L no entero no se dibujan; Q sin K, I igual o menor que el radio de la herramienta o I mayor o igual que K se dan como parámetros incoherentes (el manual dice «debe»). Con G90 y L se repite el ciclo a la misma Z. Con G18 o G19 no se dibuja. X e Y del bloque se ignoran.
 - Cómo comprobarlo en la máquina: en el simulador gráfico, sin pieza, ejecutar `G12 I0.3 K1.0 F10. Z-0.1 D01` (K sin Q) y `G12 G90 I0.5 F10. Z-0.1 L2 D01`, y anotar la alarma o el recorrido.
 - Resultado: (pendiente)
+
+## D-072 · Haas torno · T con una o dos cifras
+- Dónde: manual HAAS-TORNO, pág. 219 (5.28 y 5.29)
+- Qué no está claro: el manual describe la T como Tnnoo (herramienta y corrector) y no dice qué hace `T1` o `T12`: si elige la herramienta, solo el corrector o da alarma.
+- Qué hace la herramienta mientras tanto: T101 es la herramienta 1 con el corrector 1; una T menor que 100 se toma como número de herramienta, sin cambiar el corrector.
+- Cómo comprobarlo en la máquina: con la torreta alejada del plato y sin pieza, ejecutar `T1` en el simulador gráfico y anotar qué herramienta y qué corrector quedan activos, o la alarma.
+- Resultado: (pendiente)

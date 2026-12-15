@@ -54,6 +54,7 @@ export const RESUMEN_DUDAS: Readonly<Record<string, string>> = {
   'D-069': 'el manual no dice qué hace el CNC si la fresa no cabe en la cajera, si L es demasiado grande, si B, J o K valen 0 o si I no pasa de la superficie',
   'D-070': 'la figura F7.7 de G12 y G13 no muestra la entrada, la salida ni la vuelta al centro, no se dice dónde acaba la herramienta y D puede ser radio o diámetro',
   'D-071': 'el manual no dice qué paso usa G12 o G13 con K sin Q, qué hace L0 ni L con G90, si siguen en XY con G18 o G19, ni qué hace X o Y en su bloque',
+  'D-072': 'el manual solo describe la T de cuatro cifras (Tnnoo) y no dice qué hace una T de una o dos',
   'D-039': 'el manual dice que G79 no admite más funciones en su bloque, pero no dice si el CNC da error o las ignora',
 };
 

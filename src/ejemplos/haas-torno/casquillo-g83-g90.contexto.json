@@ -1,0 +1,8 @@
+{
+  "bruto": { "tipo": "cilindro", "diametro": 40, "longitud": 75, "zCara": 0, "zAmarre": -50 },
+  "herramientas": [
+    { "numero": 1, "tipo": "exterior", "radioPunta": 0.4, "orientacion": 3 },
+    { "numero": 2, "tipo": "broca", "diametro": 16 },
+    { "numero": 3, "tipo": "interior", "radioPunta": 0.4, "orientacion": 2 }
+  ]
+}

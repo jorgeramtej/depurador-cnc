@@ -61,7 +61,9 @@ export function iniciarApp(raiz: HTMLElement): void {
     ejemplos.value = '';
     if (!e || !puedeSustituir()) return;
     nombreFichero = `${e.id}.nc`;
-    cargarPrograma(e.fuente, FIN_LINEA_POR_DEFECTO, `Ejemplo «${e.titulo}» abierto.`);
+    const conSuPieza = puedeSustituirPieza();
+    if (conSuPieza) almacen.cambiar({ bruto: e.contexto.bruto, herramientas: e.contexto.herramientas });
+    cargarPrograma(e.fuente, FIN_LINEA_POR_DEFECTO, `Ejemplo «${e.titulo}» abierto${conSuPieza ? ', con su bruto y sus herramientas' : '. Se mantienen tu bruto y tus herramientas'}.`);
   });
 
   const entradaFichero = el('input', { type: 'file', accept: [...EXTENSIONES, 'text/plain'].join(','), class: 'solo-lectores', tabindex: -1, 'aria-hidden': 'true' });
@@ -400,6 +402,16 @@ export function iniciarApp(raiz: HTMLElement): void {
     const t = editor.texto().trim();
     if (t === '' || EJEMPLOS.some((e) => e.fuente.trim() === t)) return true;
     return window.confirm('Se sustituirá el programa del editor. Si no lo has guardado, se perderá. ¿Seguir?');
+  }
+
+  /** Un ejemplo trae su bruto y sus herramientas: si el alumno ha puesto los suyos, se pregunta antes de cambiarlos. */
+  function puedeSustituirPieza(): boolean {
+    const { bruto, herramientas } = almacen.obtener();
+    const igual = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+    const propioBruto = bruto !== undefined && !EJEMPLOS.some((e) => igual(e.contexto.bruto, bruto));
+    const propiasHerramientas = herramientas.length > 0 && !EJEMPLOS.some((e) => igual(e.contexto.herramientas, herramientas));
+    if (!propioBruto && !propiasHerramientas) return true;
+    return window.confirm('El ejemplo trae su bruto y sus herramientas. ¿Sustituir los tuyos? Si cancelas, el ejemplo se abre con los que tienes.');
   }
 
   function elegir(i: number) {

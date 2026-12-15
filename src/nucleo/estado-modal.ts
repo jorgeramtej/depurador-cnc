@@ -230,7 +230,11 @@ export function aplicarPalabras(e: EstadoModal, palabras: readonly Palabra[], co
     const campo = PALABRA_A_CAMPO[p.letra];
     if (campo) {
       const v = valorDe(p, e, avisos);
-      if (v !== null) nuevo[campo] = v;
+      if (v !== null && campo === 'herramienta' && e.reglas.herramientaConCorrector && v >= 100) {
+        // Tnnoo: herramienta nn y corrector oo. Con una o dos cifras el manual no dice qué es: se deja como herramienta (D-072).
+        nuevo.herramienta = Math.floor(v / 100);
+        nuevo.corrector = v % 100;
+      } else if (v !== null) nuevo[campo] = v;
     } else if (p.letra === 'S') {
       if (destinoS === 'ninguno') continue;
       const v = valorDe(p, e, avisos);

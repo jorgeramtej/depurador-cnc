@@ -145,7 +145,13 @@ export function tablaHerramientas(almacen: Almacen): HTMLElement {
 
   pintar();
   let dialecto = almacen.obtener().dialecto;
-  almacen.suscribir((e) => { if (e.dialecto !== dialecto) { dialecto = e.dialecto; pintar(); } });
+  let visto = almacen.obtener().herramientas;
+  almacen.suscribir((e) => {
+    const cambiado = e.herramientas !== visto;
+    visto = e.herramientas;
+    // Al abrir un ejemplo los datos cambian desde fuera; mientras el alumno escribe aquí no se rehace, para no quitarle el foco.
+    if (e.dialecto !== dialecto || (cambiado && !caja.contains(document.activeElement))) { dialecto = e.dialecto; pintar(); }
+  });
   caja.append(vacia, el('div', { class: 'tabla-desplazable' }, tabla), anadir, ayuda);
   return caja;
 }

@@ -19,6 +19,25 @@ function primeroDeDosBloques(ctx: ContextoValidacion, b: Bloque, codigo: string,
   return letras.has('P') && letras.has('Q');
 }
 
+/** El ciclo es del grupo de movimiento (G90, G92 y G94 del torno Haas): lo cambia otro código del grupo 01, no G80 (D-061). */
+const esDeMovimiento = (ctx: ContextoValidacion, codigo: string): boolean => ctx.dialecto.codigos.get(codigo)?.grupoModal === 'movimiento';
+
+/**
+ * Torno Haas: G90 y G92 sin ninguna cota son casi siempre la costumbre de otro control (cotas absolutas y límite de
+ * rpm en Fagor). Completar el ciclo no arreglaría nada: se dice cómo se escribe aquí lo que se quería hacer.
+ */
+function intencionAjena(ctx: ContextoValidacion, b: Bloque, codigo: string, escritas: Set<string>): { como: string; ejemplo?: string } | null {
+  if (ctx.dialecto.id !== 'haas-torno' || ['X', 'Z', 'U', 'W'].some((l) => escritas.has(l))) return null;
+  if (codigo === 'G90') {
+    return { como: 'Si querías cotas absolutas, quita G90: en este control X y Z ya son absolutas, y U y W incrementales (pág. 219). Si querías el ciclo de torneado, añade X, Z y F.' };
+  }
+  const s = b.palabras.find((p) => p.letra === 'S');
+  if (codigo === 'G92' && s) {
+    return { como: 'Si querías limitar las rpm del husillo, en este control se escribe con G50 S (pág. 383). Si querías el ciclo de roscado, añade X, Z y F (el paso).', ejemplo: `G50 ${s.texto.trim()}` };
+  }
+  return null;
+}
+
 /**
  * Ciclo fijo al que le faltan parámetros obligatorios (incidencia `cicloIncompleto` del intérprete: el ciclo
  * no se ejecuta). Los parámetros que faltan se calculan con la tabla del ciclo (letra, significado y si es
@@ -42,7 +61,7 @@ export const E050: Regla = {
       if (!b || !ciclo) return null;
       const escritas = new Set(b.palabras.map((p) => p.letra));
       // U y W (torno Haas) valen por X y Z: los ciclos G90, G92 y G94 los aceptan como alternativas (págs. 418-422).
-      const faltan = obligatoriosQueFaltan(ciclo, escritas, ctx.dialecto.interprete.cotasIncrementales?.letras);
+      const faltan = obligatoriosQueFaltan(ciclo, escritas, ctx.dialecto.interprete.cotasIncrementales?.letras, paso.antes.avance !== null);
       if (faltan.length === 0) return null;
       if (primeroDeDosBloques(ctx, b, ciclo.codigo, escritas)) {
         return {
@@ -66,11 +85,12 @@ export const E050: Regla = {
       const propuesto = `${b.texto.trim()} ${faltan.map((p) => `${p.letra}1`).join(' ')}`;
       const duda = inc.idDuda;
       const modalidad = !esFagor(ctx.dialecto)
-        ? (ciclo.modal && ciclo.referenciaModal ? `el ciclo es modal y sigue activo hasta G80, pág. ${ciclo.referenciaModal.pagina}` : `el manual lo describe en ${paginaDe(ctx.dialecto, 'tablaG')}`)
+        ? (ciclo.modal && ciclo.referenciaModal ? `el ciclo es modal y sigue activo hasta ${esDeMovimiento(ctx, ciclo.codigo) ? 'otro código del grupo 01' : 'G80'}, pág. ${ciclo.referenciaModal.pagina}` : `el manual lo describe en ${paginaDe(ctx.dialecto, 'tablaG')}`)
         : ctx.dialecto.id === 'fagor-8055m'
         ? `en el 8055M el ciclo queda activo en los bloques siguientes hasta G80, pág. 145`
         : `los ciclos no son modales (${paginaDe(ctx.dialecto, 'tablaG')})`;
       const una = faltan.length === 1;
+      const otraIdea = intencionAjena(ctx, b, ciclo.codigo, escritas);
       return {
         codigo: 'E050',
         gravedad: 'error',
@@ -82,8 +102,8 @@ export const E050: Regla = {
           (duda ? ` Que ${lista} sea obligatorio es la lectura del manual que se sigue aquí, pero ${resumenDeDuda(duda)} (${duda} en docs/DUDAS.md).` : '') +
           // Un ciclo sin sus datos puede ser un código de otro control (`G71` de milímetros en Fagor).
           (!esFagor(ctx.dialecto) && !duda && contrasteDeCodigo(ctx.dialecto, ciclo.codigo) ? ` ${contrasteDeCodigo(ctx.dialecto, ciclo.codigo)}` : ''),
-        como: `Añade al bloque ${una ? 'el parámetro que falta' : 'los parámetros que faltan'} con su valor. ${una ? 'El valor del ejemplo es solo orientativo' : 'Los valores del ejemplo son solo orientativos'}: calcula los de tu pieza.`,
-        ...(ejemploSinErrores(propuesto, ctx.dialecto) ? { ejemplo: propuesto } : {}),
+        como: otraIdea ? otraIdea.como : `Añade al bloque ${una ? 'el parámetro que falta' : 'los parámetros que faltan'} con su valor. ${una ? 'El valor del ejemplo es solo orientativo' : 'Los valores del ejemplo son solo orientativos'}: calcula los de tu pieza.`,
+        ...(otraIdea ? (otraIdea.ejemplo ? { ejemplo: otraIdea.ejemplo } : {}) : ejemploSinErrores(propuesto, ctx.dialecto) ? { ejemplo: propuesto } : {}),
         referencia: ciclo.referencia,
         ...(duda ? { pendiente: true, idDuda: duda } : {}),
       };

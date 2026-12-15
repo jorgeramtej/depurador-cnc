@@ -184,6 +184,13 @@
       "seccion": "7.5 Cancelación de un ciclo enlatado: G80; G00 y G01 también lo cancelan"
     }
   },
+  "herramientaConCorrector": {
+    "referencia": {
+      "manual": "HAAS-TORNO",
+      "pagina": 219,
+      "seccion": "5.28 Funciones de la herramienta (Tnnoo)"
+    }
+  },
   "destinoS": {
     "G50": {
       "destino": "limiteRpm",
