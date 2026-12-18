@@ -20,7 +20,8 @@ pre { font: 8.2pt/1.35 Consolas, monospace; margin: .5mm 0 0; padding: 1.5mm 2mm
 <h2>Antes de empezar</h2>
 <ol><li><b>Todo en simulación gráfica, sin mover los ejes.</b> Los programas contienen fallos a propósito y cotas que no son de ninguna pieza: no los ejecutes mecanizando. Las excepciones son T2, T4 y las de macros, y cada una lo explica.</li>
 <li>En las Haas, el modo gráfico se abre con [GRÁFICOS] y se ejecuta con [INICIO DE CICLO]; la máquina no se mueve. El manual avisa de que no simula todas las funciones: si algo no se ve, anótalo así.</li>
-<li>En las Fagor, usa la simulación en recorrido teórico, salvo que la prueba pida otra.</li>
+<li>En las Fagor, usa la simulación en <b>recorrido teórico</b>, o en <b>funciones G</b> cuando la prueba lo pida. Ninguna de las dos mueve los ejes ni manda las M, S y T a la máquina. <b>No uses «Plano principal», «Rápido» ni «Rápido [S=0]»: mueven los ejes</b> (y las dos primeras, el cabezal). Evita también «Funciones G, M, S, T»: manda la T a la máquina, y en el torno puede girar la torreta (manual de operación del 8055, pp. 49-51 impresas).</li>
+<li>Pasos en las Fagor: teclea el programa en Editar (son cortos) o cópialo a la memoria desde Utilidades; luego [MAIN MENU], Simular, elige el programa y el tipo de simulación, define en Gráficos la zona a visualizar y pulsa [MARCHA]. Con «Bloque a bloque» cada [MARCHA] ejecuta una línea. [RESET], con el programa parado, devuelve las condiciones iniciales.</li>
 <li>Haz una foto de la pantalla con el recorrido: vale más que una descripción. Pon en el nombre el número de la prueba.</li>
 <li>Si sale un error, anota el número y el texto exacto.</li>
 <li>Si una prueba pide cambiar un ajuste, anota antes su valor y devuélvelo al terminar.</li>
