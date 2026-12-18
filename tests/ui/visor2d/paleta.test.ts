@@ -5,10 +5,10 @@ import {
 import { contraste, diferenciaMinima } from './color';
 
 const colores = PALETA_HERRAMIENTAS.map((p) => p.color);
-/** Fondo de la hoja en los dos temas (--hoja en claro y en proyector). */
-const HOJA = '#ffffff';
-/** Acento de selección (--marca): lo usará el resaltado del diagnóstico elegido. */
-const MARCA = '#2442c4';
+/** Azul de plano del visor (--plano), el mismo en claro y en proyector. */
+const HOJA = '#123462';
+/** Acento de selección dentro del visor (--marca en .visor = --ambar). */
+const MARCA = '#ffc53d';
 
 describe('paleta de herramientas', () => {
   it('tiene 8 colores distintos con nombre y marcador propio', () => {
@@ -18,7 +18,7 @@ describe('paleta de herramientas', () => {
     for (const p of PALETA_HERRAMIENTAS) expect(p.nombre).toMatch(/^[a-záéíóúñ ]+$/);
   });
 
-  it('cada color se lee sobre la hoja en claro y en proyector (contraste ≥ 4,5:1)', () => {
+  it('cada color se lee sobre el azul de plano en claro y en proyector (contraste ≥ 4,5:1)', () => {
     for (const c of colores) expect(contraste(c, HOJA), c).toBeGreaterThanOrEqual(4.5);
   });
 
@@ -38,10 +38,11 @@ describe('paleta de herramientas', () => {
     }
   });
 
-  it('ningún color se confunde con el gris de lo incierto ni con el azul de selección', () => {
+  it('ningún color se confunde con el gris de lo incierto, el ámbar de selección ni la tinta sin herramienta', () => {
     for (const c of colores) {
       expect(diferenciaMinima(c, COLOR_INCIERTO), c).toBeGreaterThanOrEqual(10);
       expect(diferenciaMinima(c, MARCA), c).toBeGreaterThanOrEqual(12);
+      expect(diferenciaMinima(c, COLOR_SIN_HERRAMIENTA), c).toBeGreaterThanOrEqual(12);
     }
     expect(contraste(COLOR_INCIERTO, HOJA)).toBeGreaterThanOrEqual(3);
     expect(contraste(COLOR_SIN_HERRAMIENTA, HOJA)).toBeGreaterThanOrEqual(4.5);

@@ -1,9 +1,11 @@
 /*
  * Depurador CNC: estilos de la interfaz.
  *
- * Idea: una hoja de plano técnico corregida por el profesor. Fondo de papel, tinta
- * pizarra, rotulación de plano (Bahnschrift, la DIN de Windows) para títulos y etiquetas,
- * y un solo acento azul cobalto para lo que el alumno ha elegido. El número de línea de
+ * Idea: un plano de taller. La trayectoria se dibuja sobre azul de plano, con líneas claras
+ * (el único sitio atrevido de la página); la cabecera es el cajetín en azul marino, con la
+ * raya de cota en ámbar; el resto, hojas blancas sobre gris azulado. Rotulación de plano
+ * (Bahnschrift, la DIN de Windows) para títulos y etiquetas, azul cobalto para lo que el
+ * alumno ha elegido y ámbar para lo elegido dentro del plano azul. El número de línea de
  * cada diagnóstico va en un globo, como las marcas de referencia de un plano.
  * Nada de fondos negros ni teclas en pantalla: no se parece a ningún control.
  *
@@ -12,13 +14,20 @@
  */
 
 :root {
-  --fondo: #eef0ed;
+  --fondo: #e2e8f0;
   --hoja: #ffffff;
-  --tinta: #18212c;
-  --grafito: #4b5663;
-  --regla: #cfd5da;
-  --regla-fuerte: #9aa4ae;
-  --cuadricula: #e3e7ea;
+  --tinta: #142033;
+  --grafito: #4a5871;
+  --regla: #c5cfdc;
+  --regla-fuerte: #8a99ae;
+  --cuadricula: #e1e7ef;
+  /* Cajetín (cabecera) y plano azul (dibujo de la trayectoria). */
+  --marino: #0e2747;
+  --marino-tinta: #ffffff;
+  --marino-suave: #a9bedb;
+  --cabeza-panel: #edf2f8;
+  --plano: #123462;
+  --ambar: #ffc53d;
   --marca: #2442c4;
   --marca-suave: #e8ecfb;
   --marca-tinta: #ffffff;
@@ -143,6 +152,7 @@ body {
 #app {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr) auto;
   height: 100dvh;
   overflow: hidden;
@@ -225,9 +235,35 @@ h4 {
   align-items: center;
   justify-content: space-between;
   gap: var(--hueco) 1.5rem;
-  padding: 0.75rem 1rem 0.85rem;
-  background: var(--hoja);
-  border-bottom: var(--linea) solid var(--regla);
+  padding: 0.7rem 1rem 0.8rem;
+  background: var(--marino);
+  color: var(--marino-tinta);
+  border-bottom: 3px solid var(--ambar);
+}
+
+.cabecera :focus-visible {
+  outline-color: var(--ambar);
+}
+
+.cabecera .campo > label {
+  color: var(--marino-suave);
+}
+
+.cabecera .boton {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--marino-tinta) 40%, transparent);
+  color: var(--marino-tinta);
+}
+
+.cabecera .boton:hover {
+  border-color: var(--marino-tinta);
+  background: color-mix(in srgb, var(--marino-tinta) 10%, transparent);
+}
+
+.cabecera .boton[aria-pressed='true'] {
+  background: var(--ambar);
+  border-color: var(--ambar);
+  color: var(--marino);
 }
 
 .marca {
@@ -237,9 +273,11 @@ h4 {
 }
 
 .marca-titulo {
+  font-family: var(--letra-rotulo);
   font-size: var(--t2);
   font-weight: 700;
-  letter-spacing: 0.01em;
+  font-stretch: 87.5%;
+  letter-spacing: 0.02em;
 }
 
 /* La raya de cota bajo el título: el único adorno de la página. */
@@ -248,13 +286,13 @@ h4 {
   display: block;
   height: 7px;
   margin-top: 0.25rem;
-  border-inline: 1.5px solid var(--tinta);
-  background: linear-gradient(var(--tinta), var(--tinta)) center / 100% 1.5px no-repeat;
+  border-inline: 1.5px solid var(--ambar);
+  background: linear-gradient(var(--ambar), var(--ambar)) center / 100% 1.5px no-repeat;
 }
 
 .marca-lema {
   margin: 0;
-  color: var(--grafito);
+  color: var(--marino-suave);
   font-size: var(--t-1);
 }
 
@@ -408,6 +446,7 @@ h4 {
   min-width: 0;
   background: var(--hoja);
   border: var(--linea) solid var(--regla);
+  border-top: 3px solid var(--marino);
   border-radius: var(--radio-panel);
   overflow: hidden;
 }
@@ -430,10 +469,12 @@ h4 {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.55rem 1rem 0.5rem;
+  background: var(--cabeza-panel);
   border-bottom: var(--linea) solid var(--regla);
 }
 
 .panel-titulo {
+  color: var(--marino);
   font-size: var(--t1);
 }
 
@@ -966,9 +1007,21 @@ h4 {
   display: grid;
   grid-template-columns: 3.25rem minmax(0, 72ch) minmax(0, 40rem);
   gap: 0 1rem;
-  padding: 0.9rem 0.75rem 1rem 0.25rem;
+  padding: 0.9rem 0.75rem 1rem 0.5rem;
   border-radius: var(--radio-control);
   cursor: pointer;
+}
+
+.tarjeta--error {
+  box-shadow: inset 4px 0 0 var(--error);
+}
+
+.tarjeta--aviso {
+  box-shadow: inset 4px 0 0 var(--aviso);
+}
+
+.tarjeta--consejo {
+  box-shadow: inset 4px 0 0 var(--consejo);
 }
 
 .tarjeta:hover {
@@ -978,7 +1031,7 @@ h4 {
 .tarjeta--elegida,
 .tarjeta--elegida:hover {
   background: var(--marca-suave);
-  box-shadow: inset 4px 0 0 var(--marca);
+  box-shadow: inset 6px 0 0 var(--marca);
 }
 
 .tarjeta:focus-visible {
@@ -1934,6 +1987,45 @@ h4 {
 
 }
 
+/* Móvil: la marca en su fila, los dos desplegables a medias y cada grupo de botones a todo lo ancho. */
+@media (max-width: 599.98px) {
+  .cabecera {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .marca {
+    grid-column: 1 / -1;
+  }
+
+  .cabecera .grupo-botones,
+  .cabecera .grupo-botones:last-child {
+    grid-column: 1 / -1;
+    justify-content: stretch;
+  }
+
+  .cabecera .grupo-botones > .boton {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0.5rem;
+    white-space: normal;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  .cabecera .grupo-botones > .boton .icono {
+    flex: none;
+  }
+
+  .panel--trayectoria .panel-cabeza > *,
+  .visor-mandos {
+    flex-wrap: wrap;
+  }
+
+  .con-pestanas .pestanas {
+    overflow-x: auto;
+  }
+}
+
 /*
  * La figura va al lado del texto solo si el panel de diagnósticos es ancho; si no, debajo.
  * Se mide el panel (no la ventana) porque en modo proyector ocupa media pantalla.
@@ -2275,4 +2367,42 @@ h4 {
 
 .campo-select--tabla {
   width: 9.5rem;
+}
+
+/* ------------------------------------------------------------ plano azul */
+
+/*
+ * El dibujo (2D y 3D) y su leyenda van sobre azul de plano. dibujar.ts y visor3d.ts leen estos
+ * colores del propio .visor, así que basta con redefinirlos aquí; la paleta de herramientas
+ * (paleta.ts) está hecha para este fondo. Lo elegido dentro del plano va en ámbar.
+ */
+.visor {
+  --hoja: var(--plano);
+  --tinta: #eef4fb;
+  --grafito: #b6c8e0;
+  --regla: #2c5490;
+  --cuadricula: #1a3f71;
+  --cuadricula-fuerte: #26508a;
+  --marca: var(--ambar);
+  --trazo-incierto: #8ea6c6;
+  --bruto-relleno: #1b4279;
+  --bruto-borde: #9bb8dc;
+  --amarre: #c6d6ea;
+  --pieza-relleno: #3d679f;
+  --pieza-borde: #e6eefa;
+  --pieza-corte: #ff9e57;
+  --pieza-alto: #a8c2e3;
+  --pieza-bajo: #1f467c;
+  color: var(--tinta);
+  color-scheme: dark;
+}
+
+:root.proyector .visor {
+  --tinta: #ffffff;
+  --grafito: #d6e2f1;
+  --regla: #5f86bf;
+  --cuadricula: #21497f;
+  --cuadricula-fuerte: #3462a1;
+  --bruto-borde: #c3d6ee;
+  --amarre: #e6eefa;
 }
