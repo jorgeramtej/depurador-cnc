@@ -31,7 +31,7 @@ pre { font: 8.2pt/1.35 Consolas, monospace; margin: .5mm 0 0; padding: 1.5mm 2mm
 <p>Cuando la tengas, pásame las fotos de las hojas y de las pantallas, aunque falten pruebas.</p>
 <table><tr><th>Máquina</th><th>Pruebas</th><th>Primero</th></tr><tr><td>Torno Alecop Eclipse (Fagor 8055T)</td><td>16</td><td>la lectura de parámetros, T1, T2 y T5</td></tr><tr><td>Fresadora Alecop Odisea (Fagor 8055M)</td><td>14</td><td>la lectura de parámetros, M1 y M12</td></tr><tr><td>Torno Haas TL-1 (Haas NGC)</td><td>13</td><td>la lectura de ajustes, L2, L3, L8 y L9</td></tr><tr><td>Fresadora Haas TM-1P (Haas NGC)</td><td>8</td><td>la lectura de ajustes, F2, F6 y F8</td></tr><tr><td>Macros de Haas (en una de las dos Haas)</td><td>4</td><td>X3 y X4</td></tr></table><section class="maquina"><h2>Torno Alecop Eclipse</h2><p class="sub">Fagor 8055T. Si tienes poco tiempo, haz primero la lectura de parámetros, T1, T2 y T5.</p><div class="ficha"><div>Fecha</div><div>Versión de software del control</div><div>Recorridos de los ejes</div><div>Revoluciones máximas</div><div class="ancho">Códigos G activos en pantalla recién encendida, antes de tocar nada</div></div>
 <h3>Parámetros máquina: solo se leen, no se cambia nada</h3><table><tr><th>Nombre</th><th>Qué fija</th><th class="hueco">Valor leído</th></tr><tr><td>INCHES (general)</td><td>unidades al encender</td><td></td></tr><tr><td>ISYSTEM (general)</td><td>cotas absolutas o incrementales</td><td></td></tr><tr><td>IFEED (general)</td><td>avance por minuto o por vuelta</td><td></td></tr><tr><td>IMOVE (general)</td><td>G00 o G01 al encender</td><td></td></tr><tr><td>DFORMAT (eje X)</td><td>radios o diámetros</td><td></td></tr></table><section class="prueba"><div class="cab"><b>T1</b><h3>Movimiento sin G00 ni G01</h3><span><em class="primero">Primero</em>D-008, D-027</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre">T1-sin-g00-ni-g01.nc</span><pre>G71 G90
+<div class="programas"><div><span class="nombre">T1-sin-g00-ni-g01.nc · nº 9001</span><pre>G71 G90
 X20 Z5
 M30</pre></div></div>
 <p>Haz un RESET, simula el programa y mira el bloque X20 Z5.</p>
@@ -43,7 +43,7 @@ M30</pre></div></div>
 <div class="casillas"><span>No gira</span><span>Gira a ______ rpm</span><span>Da error</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> avisa y no supone ninguna velocidad.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>T3</b><h3>GOTO al final de una repetición RPT</h3><span>D-028</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre">T3-rpt-goto.nc</span><pre>G71 G90
+<div class="programas"><div><span class="nombre">T3-rpt-goto.nc · nº 9002</span><pre>G71 G90
 G00 X50 Z50
 N5 (RPT N10, N20) N3
 M30
@@ -60,7 +60,7 @@ N40 M30</pre></div></div>
 
 <p class="ahora"><b>La herramienta, hoy:</b> no calcula ninguna de estas y lo avisa, salvo el AND.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>T5</b><h3>G81: distancia D y orden de las pasadas finales</h3><span><em class="primero">Primero</em>D-014, D-018</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre">T5-g81.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+<div class="programas"><div><span class="nombre">T5-g81.nc · nº 9003</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X92 Z60
 G81 X20 Z50 Q60 R20 C4 D5 L1 M1 F0.2 H0.1
@@ -70,17 +70,17 @@ M30</pre></div></div>
 <div class="casillas"><span>a) X sube 10 (D en radios)</span><span>a) X sube 5 (D en diámetros)</span><span>b) Primero F</span><span>b) Primero H</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> X sube 10 (de 84,222 a 94,222) y primero va la de F.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>T6</b><h3>G81 con C, L o D negativos</h3><span>D-015</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre"><b>a)</b> T6a-g81-c-negativa.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+<div class="programas"><div><span class="nombre"><b>a)</b> T6a-g81-c-negativa.nc · nº 9004</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X92 Z60
 G81 X20 Z50 Q60 R20 C-2 D1
 G00 X120 Z80
-M30</pre></div><div><span class="nombre"><b>b)</b> T6b-g81-l-negativa.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+M30</pre></div><div><span class="nombre"><b>b)</b> T6b-g81-l-negativa.nc · nº 9005</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X92 Z60
 G81 X20 Z50 Q60 R20 C4 D1 L-1
 G00 X120 Z80
-M30</pre></div><div><span class="nombre"><b>c)</b> T6c-g81-d-negativa.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+M30</pre></div><div><span class="nombre"><b>c)</b> T6c-g81-d-negativa.nc · nº 9006</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X92 Z60
 G81 X20 Z50 Q60 R20 C4 D-1
@@ -90,12 +90,12 @@ M30</pre></div></div>
 <div class="casillas"><span>a) C-2: ____________</span><span>b) L-1: ____________</span><span>c) D-1: ____________</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> no dibuja ninguno de los tres y avisa.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>T7</b><h3>G81 interior y hacia Z positivo</h3><span>D-013</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre"><b>a)</b> T7a-g81-interior.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+<div class="programas"><div><span class="nombre"><b>a)</b> T7a-g81-interior.nc · nº 9007</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X20 Z60
 G81 X80 Z50 Q40 R20 C2 D1
 G00 Z80
-M30</pre></div><div><span class="nombre"><b>b)</b> T7b-g81-hacia-z-mas.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+M30</pre></div><div><span class="nombre"><b>b)</b> T7b-g81-hacia-z-mas.nc · nº 9008</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X92 Z10
 G81 X20 Z20 Q60 R50 C4 D1
@@ -105,12 +105,12 @@ M30</pre></div></div>
 <div class="casillas"><span>a) Error</span><span>a) Pasadas hacia X mayor</span><span>b) Error</span><span>b) Corta hacia Z mayor</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> a) pasadas de X24 a X80; b) pasadas de X84 a X20, cortando hacia Z mayor.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>T8</b><h3>G84: demasías y semicírculo</h3><span>D-016</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre"><b>a)</b> T8a-g84-demasias.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+<div class="programas"><div><span class="nombre"><b>a)</b> T8a-g84-demasias.nc · nº 9009</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X62 Z50
 G84 X0 Z40 Q40 R20 C4 D1 L0.5 M2 H0.1 I0 K-20
 G00 X120 Z80
-M30</pre></div><div><span class="nombre"><b>b)</b> T8b-g84-semicirculo.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+M30</pre></div><div><span class="nombre"><b>b)</b> T8b-g84-semicirculo.nc · nº 9010</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X62 Z50
 G84 X0 Z40 Q0 R0 C4 D1 I0 K-20
@@ -120,12 +120,12 @@ M30</pre></div></div>
 <div class="casillas"><span>a) X ______ Z ______</span><span>b) Error</span><span>b) Arco hacia X mayor</span><span>b) Arco hacia X menor</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> a) X1 Z42; b) no lo dibuja y avisa.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>T9</b><h3>G83: último paso, H y C</h3><span>D-017</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre"><b>a)</b> T9a-g83-ultimo-paso.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+<div class="programas"><div><span class="nombre"><b>a)</b> T9a-g83-ultimo-paso.nc · nº 9011</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X0 Z10
 G83 X0 Z0 I20 B8 D2
 G00 X120 Z80
-M30</pre></div><div><span class="nombre"><b>b)</b> T9b-g83-retroceso.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+M30</pre></div><div><span class="nombre"><b>b)</b> T9b-g83-retroceso.nc · nº 9012</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X0 Z10
 G83 X0 Z0 I16 B8 D2 H12 C13
@@ -135,12 +135,12 @@ M30</pre></div></div>
 <div class="casillas"><span>a) Z-20</span><span>a) Z-24</span><span>b) Retrocede a Z ______</span><span>b) Va a Z ______</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> a) Z-20; b) retrocede a Z4 y va a Z5.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>T10</b><h3>G88: anchura de la cuchilla y D</h3><span>D-009, D-021</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre"><b>a)</b> T10a-g88-con-d.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+<div class="programas"><div><span class="nombre"><b>a)</b> T10a-g88-con-d.nc · nº 9013</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X50 Z30
 G88 X30 Z0 Q20 R20 C2 D2 K10
 G00 X120 Z80
-M30</pre></div><div><span class="nombre"><b>b)</b> T10b-g88-sin-d.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+M30</pre></div><div><span class="nombre"><b>b)</b> T10b-g88-sin-d.nc · nº 9014</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X50 Z30
 G88 X30 Z0 Q20 R20 C2 K10
@@ -150,12 +150,12 @@ M30</pre></div></div>
 <div class="casillas"><span>Anchura: ______ mm</span><span>a) Primera Z ______</span><span>a) Última Z ______</span><span>b) Error</span><span>b) Lo acepta</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> a) de Z0 a Z20, sin contar la anchura; b) avisa de que falta D.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>T11</b><h3>G87: ángulo A</h3><span>D-010, D-019</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre"><b>a)</b> T11a-g87-a0.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+<div class="programas"><div><span class="nombre"><b>a)</b> T11a-g87-a0.nc · nº 9015</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X100 Z10
 G87 X80 Z0 Q20 R0 I2 B-0.5 D2 L0.1 C2 A0
 G00 X120 Z80
-M30</pre></div><div><span class="nombre"><b>b)</b> T11b-g87-a30.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+M30</pre></div><div><span class="nombre"><b>b)</b> T11b-g87-a30.nc · nº 9016</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X100 Z10
 G87 X80 Z0 Q20 R0 I2 B-0.5 D2 L0.1 C2 A30
@@ -165,17 +165,17 @@ M30</pre></div></div>
 <div class="casillas"><span>Las pasadas se desplazan en X</span><span>Se desplazan en Z</span><span>X: ______ ______ ______ ______ ______</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> a) siempre X80; b) X81,732, 81,155, 80,577, 80,115 y 80.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>T12</b><h3>G86: ángulo A y salida J</h3><span>D-019, D-020</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre"><b>a)</b> T12a-g86-a30.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+<div class="programas"><div><span class="nombre"><b>a)</b> T12a-g86-a30.nc · nº 9017</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X50 Z10
 G86 X40 Z0 Q40 R-30 I2 B-0.5 D2 L0.1 C2 A30
 G00 X120 Z80
-M30</pre></div><div><span class="nombre"><b>b)</b> T12b-g86-a-30.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+M30</pre></div><div><span class="nombre"><b>b)</b> T12b-g86-a-30.nc · nº 9018</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X50 Z10
 G86 X40 Z0 Q40 R-30 I2 B-0.5 D2 L0.1 C2 A-30
 G00 X120 Z80
-M30</pre></div><div><span class="nombre"><b>c)</b> T12c-g86-salida-j5.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+M30</pre></div><div><span class="nombre"><b>c)</b> T12c-g86-salida-j5.nc · nº 9019</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X50 Z10
 G86 X40 Z0 Q40 R-30 I2 B-0.5 D2 L0.1 C2 J5 A0
@@ -185,7 +185,7 @@ M30</pre></div></div>
 <div class="casillas"><span>a) Z: _____ _____ _____ _____ _____</span><span>b) Z: _____ _____ _____ _____ _____</span><span>c) Recta inclinada hasta X40 Z-30</span><span>c) Otra: ____________</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> a) 0,866, 0,577, 0,289, 0,058 y 0; b) 0,866, -0,577, 0,289, -0,058 y 0; c) recta hasta X40 Z-30.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>T13</b><h3>G68: demasías y perfil dentro del programa</h3><span>D-022</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre"><b>a)</b> T13a-g68-perfil-tras-m30.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+<div class="programas"><div><span class="nombre"><b>a)</b> T13a-g68-perfil-tras-m30.nc · nº 9020</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X70 Z10
 G68 X20 Z0 C3 D1 L1 M3 S10 E20
@@ -194,7 +194,7 @@ M30
 N10 G01 X20 Z-10
 X40 Z-20
 Z-35
-N20 X60</pre></div><div><span class="nombre"><b>b)</b> T13b-g68-perfil-en-medio.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+N20 X60</pre></div><div><span class="nombre"><b>b)</b> T13b-g68-perfil-en-medio.nc · nº 9021</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X70 Z10
 G68 X20 Z0 C3 D1 S10 E20
@@ -203,7 +203,7 @@ X40 Z-20
 Z-35
 N20 X60
 G00 X120 Z80
-M30</pre></div><div><span class="nombre"><b>c)</b> T13c-g68-l-negativa.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+M30</pre></div><div><span class="nombre"><b>c)</b> T13c-g68-l-negativa.nc · nº 9022</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X70 Z10
 G68 X20 Z0 C3 D1 L-1 S10 E20
@@ -217,7 +217,7 @@ N20 X60</pre></div></div>
 <div class="casillas"><span>a) Z ______</span><span>b) Los recorre</span><span>b) Los salta</span><span>c) Error</span><span>c) Lo dibuja</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> a) Z-16; b) los recorre y avisa; c) lo dibuja como L1 y avisa.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>T14</b><h3>G68 con uno y con dos canales</h3><span>D-023</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre">T14-g68-canal.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+<div class="programas"><div><span class="nombre">T14-g68-canal.nc · nº 9023</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X100 Z60
 G68 X0 Z50 C5 D1 L0 S10 E20
@@ -227,7 +227,7 @@ N10 G01 X36 Z40
 Z30
 X10 Z25
 Z15
-N20 X80 Z10</pre></div><div><span class="nombre"><b>b)</b> T14b-g68-dos-canales.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+N20 X80 Z10</pre></div><div><span class="nombre"><b>b)</b> T14b-g68-dos-canales.nc · nº 9024</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X100 Z60
 G68 X0 Z50 C5 D1 L0 S10 E20
@@ -246,7 +246,7 @@ N20 X80 Z10</pre></div></div>
 <div class="casillas"><span>a) Entra: ____________</span><span>a) Sale: ____________</span><span>b) Primero el de Z mayor</span><span>b) Primero el de Z menor</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> entra y sale por la pasada que el canal dejó cortada; primero el de Z mayor.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>T15</b><h3>G66: reparto de las pasadas</h3><span>D-024</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre"><b>a)</b> T15a-g66.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+<div class="programas"><div><span class="nombre"><b>a)</b> T15a-g66.nc · nº 9025</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X90 Z65
 G66 X20 Z50 I6 C2 A0 L1 S10 E20
@@ -255,7 +255,7 @@ M30
 N10 G01 X20 Z40
 X40 Z30
 Z15
-N20 X60 Z0</pre></div><div><span class="nombre"><b>b)</b> T15b-g66-con-m.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+N20 X60 Z0</pre></div><div><span class="nombre"><b>b)</b> T15b-g66-con-m.nc · nº 9026</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X90 Z65
 G66 X20 Z50 I6 C2 A0 L1 M1 S10 E20
@@ -264,7 +264,7 @@ M30
 N10 G01 X20 Z40
 X40 Z30
 Z15
-N20 X60 Z0</pre></div><div><span class="nombre"><b>c)</b> T15c-g66-sin-a.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+N20 X60 Z0</pre></div><div><span class="nombre"><b>c)</b> T15c-g66-sin-a.nc · nº 9027</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X90 Z65
 G66 X20 Z50 I6 C2 L1 S10 E20
@@ -278,7 +278,7 @@ N20 X60 Z0</pre></div></div>
 <div class="casillas"><span>a) Pasadas: ____  X: ____ ____ ____ ____</span><span>b) ____________</span><span>c) ____________</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> a) 3 pasadas, desde X28, X24 y X22; b) no lo dibuja; c) igual que a).</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>T16</b><h3>G41 dentro del perfil de un G68</h3><span>D-025</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre">T16-g68-con-g41.nc</span><pre>G71 G90 G95 G97 F0.2 S500 M03
+<div class="programas"><div><span class="nombre">T16-g68-con-g41.nc · nº 9028</span><pre>G71 G90 G95 G97 F0.2 S500 M03
 T1 D1
 G00 X70 Z10
 G68 X20 Z0 C3 D1 S10 E20
@@ -292,14 +292,14 @@ N20 X60</pre></div></div>
 <div class="casillas"><span>Error n.º ______</span><span>Lo ignora</span><span>Compensa el radio</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> lo ignora y avisa.</p><div class="notas">Notas:</div></div></section></section><section class="maquina"><h2>Fresadora Alecop Odisea</h2><p class="sub">Fagor 8055M. Si tienes poco tiempo, haz primero la lectura de parámetros, M1 y M12.</p><div class="ficha"><div>Fecha</div><div>Versión de software del control</div><div>Recorridos de los ejes</div><div>Revoluciones máximas</div><div class="ancho">Códigos G activos en pantalla recién encendida, antes de tocar nada</div></div>
 <h3>Parámetros máquina: solo se leen, no se cambia nada</h3><table><tr><th>Nombre</th><th>Qué fija</th><th class="hueco">Valor leído</th></tr><tr><td>IPLANE</td><td>plano al encender</td><td></td></tr><tr><td>INCHES</td><td>unidades</td><td></td></tr><tr><td>ISYSTEM</td><td>absolutas o incrementales</td><td></td></tr><tr><td>IFEED</td><td>tipo de avance</td><td></td></tr><tr><td>IMOVE</td><td>G00 o G01 al encender</td><td></td></tr><tr><td>ICORNER</td><td>esquina al encender</td><td></td></tr><tr><td>ILCOMP</td><td>compensación de longitud al encender</td><td></td></tr><tr><td>INPOSW1 (eje Z)</td><td>aproximación en G83</td><td></td></tr><tr><td>INPOSW2 (eje Z)</td><td>aproximación en G83</td><td></td></tr><tr><td>SREVM05</td><td>inversión del giro en G84</td><td></td></tr><tr><td>STOPTAP</td><td>paradas en G84</td><td></td></tr><tr><td>TOFFM06 (general)</td><td>cambio de herramienta con M06</td><td></td></tr></table><section class="prueba"><div class="cab"><b>M1</b><h3>Movimiento sin G00 ni G01</h3><span><em class="primero">Primero</em>D-008, D-029</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre">M1-sin-g00-ni-g01.nc</span><pre>G17 G71 G90
+<div class="programas"><div><span class="nombre">M1-sin-g00-ni-g01.nc · nº 9101</span><pre>G17 G71 G90
 X20 Y5
 M30</pre></div></div>
 <p>Haz un RESET, simula el programa y mira el bloque X20 Y5.</p>
 <div class="casillas"><span>Va en rápido</span><span>Va con avance</span><span>Da error</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> no dibuja el movimiento y avisa.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>M2</b><h3>G81 sin profundidad I</h3><span>D-034</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre">M2-g81-sin-i.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+<div class="programas"><div><span class="nombre">M2-g81-sin-i.nc · nº 9102</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
 T1 D1
 G43
 G00 X0 Y0 Z50
@@ -310,7 +310,7 @@ M30</pre></div></div>
 <div class="casillas"><span>Error n.º ______</span><span>Lo acepta; llega a Z ______</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> dice que falta I y no dibuja el ciclo.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>M3</b><h3>Con el ciclo activo: solo Z, o solo G98</h3><span>D-032</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre">M3-solo-z-solo-g98.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+<div class="programas"><div><span class="nombre">M3-solo-z-solo-g98.nc · nº 9103</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
 T1 D1
 G43
 G00 X0 Y0 Z50
@@ -323,14 +323,14 @@ M30</pre></div></div>
 <div class="casillas"><span>Z10 taladra</span><span>Z10 no taladra</span><span>G98 taladra</span><span>G98 no taladra</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> con Z10 taladra otra vez y avisa; con G98 no taladra.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>M4</b><h3>G79 sin ciclo y G79 con otra función</h3><span>D-036, D-039</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre"><b>a)</b> M4a-g79-sin-ciclo.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+<div class="programas"><div><span class="nombre"><b>a)</b> M4a-g79-sin-ciclo.nc · nº 9104</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
 T1 D1
 G43
 G00 X0 Y0 Z50
 G80
 G79 Z52
 G00 X20
-M30</pre></div><div><span class="nombre"><b>b)</b> M4b-g79-con-g98.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+M30</pre></div><div><span class="nombre"><b>b)</b> M4b-g79-con-g98.nc · nº 9105</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
 T1 D1
 G43
 G00 X0 Y0 Z50
@@ -343,7 +343,7 @@ M30</pre></div></div>
 <div class="casillas"><span>a) Error</span><span>a) No hace nada</span><span>b) Error</span><span>b) Vuelve a Z ______</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> a) no hace nada; b) aplica los dos y vuelve a Z50.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>M5</b><h3>Profundidad por encima de la referencia</h3><span>D-041</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre">M5-referencia-bajo-fondo.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+<div class="programas"><div><span class="nombre">M5-referencia-bajo-fondo.nc · nº 9106</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
 T1 D1
 G43
 G00 X0 Y0 Z50
@@ -355,7 +355,7 @@ M30</pre></div></div>
 <div class="casillas"><span>Error n.º ______</span><span>Va de Z2 a Z5</span><span>Otro: ____________</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> lo dibuja de Z2 a Z5 y avisa.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>M6</b><h3>G83: aproximación entre pasos</h3><span>D-030</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre">M6-g83.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+<div class="programas"><div><span class="nombre">M6-g83.nc · nº 9107</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
 T1 D1
 G43
 G00 X0 Y0 Z50
@@ -366,7 +366,7 @@ M30</pre></div></div>
 <div class="casillas"><span>2.º paso: Z ______</span><span>3.er paso: Z ______</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> Z-2 y Z-7 (1 mm antes del fondo anterior).</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>M7</b><h3>G69: pasos menores que L</h3><span>D-031</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre">M7-g69-paso-minimo.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+<div class="programas"><div><span class="nombre">M7-g69-paso-minimo.nc · nº 9108</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
 T1 D1
 G43
 G00 X0 Y0 Z50
@@ -377,7 +377,7 @@ M30</pre></div></div>
 <div class="casillas"><span>Error n.º ______</span><span>Z: ____ ____ ____ ____ ____ ____ ____ ____ ____</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> Z-6, -10, -13, -16, -19, -22, -25, -28 y -30.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>M8</b><h3>G69 del manual (pág. 156)</h3><span>D-037</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre">M8-g69-manual-pag156.nc</span><pre>T1 M6
+<div class="programas"><div><span class="nombre">M8-g69-manual-pag156.nc · nº 9109</span><pre>T1 M6
 G0 G90 X0 Y0 Z0
 G69 G98 G91 X100 Y25 Z-98 I-52 B12 C2 D2 H5 J2 K150 L3 R0.8 F100 S500 M8
 G80
@@ -387,13 +387,13 @@ M30</pre></div></div>
 <div class="casillas"><span>Z: ____ ____ ____ ____ ____ ____ ____ ____ ____</span><span>Retrocesos: ____________</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> Z-112, -121,6, -129,28, -135,424, -140,339, -144,271, -147,417, -150,417 y -152; retrocede 5 mm y, cada 2 pasos, hasta Z-98.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>M9</b><h3>G84: sin R y con desalojo</h3><span>D-035, D-038</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre"><b>a)</b> M9a-g84-sin-r.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+<div class="programas"><div><span class="nombre"><b>a)</b> M9a-g84-sin-r.nc · nº 9110</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
 T1 D1
 G43
 G00 X0 Y0 Z50
 G84 G99 X10 Y10 Z5 I-10 K50 F300 S300
 G80
-M30</pre></div><div><span class="nombre"><b>b)</b> M9b-g84-desalojo.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+M30</pre></div><div><span class="nombre"><b>b)</b> M9b-g84-desalojo.nc · nº 9111</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
 T1 D1
 G43
 G00 X0 Y0 Z50
@@ -404,7 +404,7 @@ M30</pre></div></div>
 <div class="casillas"><span>a) Normal</span><span>a) Rígido</span><span>a) Error</span><span>b) Z: ____ ____ ____ ____ ____ ____</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> a) normal; b) Z1, sube a Z2, vuelve a Z1 y sigue hasta Z-3, y así hasta Z-8, todo en avance.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>M10</b><h3>G86 en el plano G18</h3><span>D-033</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre">M10-g86-en-g18.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+<div class="programas"><div><span class="nombre">M10-g86-en-g18.nc · nº 9112</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
 T1 D1
 G43
 G00 X0 Y0 Z50
@@ -416,7 +416,7 @@ M30</pre></div></div>
 <div class="casillas"><span>En X y Z</span><span>En X e Y</span><span>Error n.º ______</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> no dibuja la separación y avisa.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>M11</b><h3>GOTO al final de una repetición RPT</h3><span>D-028</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre">M11-rpt-goto.nc</span><pre>G71 G90
+<div class="programas"><div><span class="nombre">M11-rpt-goto.nc · nº 9113</span><pre>G71 G90
 G00 X50 Y0 Z50
 N5 (RPT N10, N20) N3
 M30
@@ -428,19 +428,19 @@ N40 M30</pre></div></div>
 <div class="casillas"><span>1 vez y sigue en N40</span><span>3 veces</span><span>Da error</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> pasa 1 vez por N10 y sigue en N40.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>M12</b><h3>Cajeras G87 y G88: recorrido</h3><span><em class="primero">Primero</em>D-067</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre"><b>a)</b> M12a-g87-j-positiva.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+<div class="programas"><div><span class="nombre"><b>a)</b> M12a-g87-j-positiva.nc · nº 9114</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
 T1 D1
 G43
 G00 X0 Y0 Z50
 G87 G98 X0 Y0 Z2 I-10 J25 K15 B5 C6 D2 H150 L0.5 V80
 G80
-M30</pre></div><div><span class="nombre"><b>b)</b> M12b-g87-j-l-negativas.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+M30</pre></div><div><span class="nombre"><b>b)</b> M12b-g87-j-l-negativas.nc · nº 9115</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
 T1 D1
 G43
 G00 X0 Y0 Z50
 G87 G98 X0 Y0 Z2 I-10 J-25 K15 B5 C6 D2 H150 L-0.5 V80
 G80
-M30</pre></div><div><span class="nombre"><b>c)</b> M12c-g88.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+M30</pre></div><div><span class="nombre"><b>c)</b> M12c-g88.nc · nº 9116</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
 T1 D1
 G43
 G00 X0 Y0 Z50
@@ -451,7 +451,7 @@ M30</pre></div></div>
 <div class="casillas"><span>a) Sale hacia X+</span><span>a) Sale hacia X-</span><span>a) Gira a derechas</span><span>a) Gira a izquierdas</span><span>b) Al revés que a)</span><span>b) Igual que a)</span><span>c) Gira a derechas</span><span>c) Gira a izquierdas</span><span>Acabado: entra recta</span><span>Acabado: entra en curva</span><span>Esquinas de b): ____________</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> a) y c) salen hacia X+ y giran a derechas; b) al revés; la pasada de acabado entra recta y la esquina no cambia.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>M13</b><h3>G87 con I incremental</h3><span>D-068</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre">M13-g87-incremental.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+<div class="programas"><div><span class="nombre">M13-g87-incremental.nc · nº 9117</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
 T1 D1
 G43
 G00 X0 Y0 Z50
@@ -464,13 +464,13 @@ M30</pre></div></div>
 <div class="casillas"><span>Z0 (desde la partida)</span><span>Z-15 (desde la referencia)</span><span>Error n.º ______</span></div>
 <p class="ahora"><b>La herramienta, hoy:</b> baja hasta Z0 y avisa.</p><div class="notas">Notas:</div></div></section>
 <section class="prueba"><div class="cab"><b>M14</b><h3>Cajera más estrecha que la fresa y L demasiado grande</h3><span>D-069</span></div><div class="cuerpo">
-<div class="programas"><div><span class="nombre"><b>a)</b> M14a-g88-fresa-grande.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+<div class="programas"><div><span class="nombre"><b>a)</b> M14a-g88-fresa-grande.nc · nº 9118</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
 T1 D1
 G43
 G00 X0 Y0 Z50
 G88 G98 X0 Y0 Z2 I-5 J4 B5
 G80
-M30</pre></div><div><span class="nombre"><b>b)</b> M14b-g88-l-grande.nc</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
+M30</pre></div><div><span class="nombre"><b>b)</b> M14b-g88-l-grande.nc · nº 9119</span><pre>G17 G71 G90 G94 G97 F100 S500 M03
 T1 D1
 G43
 G00 X0 Y0 Z50

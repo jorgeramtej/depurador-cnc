@@ -126,8 +126,14 @@ pre { font: 8.2pt/1.35 Consolas, monospace; margin: .5mm 0 0; padding: 1.5mm 2mm
 
 const letra = (n) => /^[A-Z]\d+([a-z])-/.exec(n)?.[1] ?? '';
 
+// Número de programa de cada prueba de las Fagor (el 8055 identifica los programas por número): 9001… en el torno y
+// 9101… en la fresa, en el orden de la hoja, para no pisar los programas de los alumnos.
+const USB_FAGOR = { 'fagor-8055t': { inicio: 9001, ext: 'pit' }, 'fagor-8055m': { inicio: 9101, ext: 'pim' } };
+const NUMEROS = Object.fromEntries(MAQUINAS.filter((m) => USB_FAGOR[m.clave]).flatMap((m) =>
+  m.pruebas.flatMap((p) => p.programas).map((n, i) => [n, USB_FAGOR[m.clave].inicio + i])));
+
 function htmlPrueba(p, progs) {
-  const programas = p.programas.map((n) => `<div><span class="nombre">${letra(n) ? `<b>${letra(n)})</b> ` : ''}${n}.nc</span><pre>${esc(progs[n].trimEnd())}</pre></div>`).join('');
+  const programas = p.programas.map((n) => `<div><span class="nombre">${letra(n) ? `<b>${letra(n)})</b> ` : ''}${n}.nc${NUMEROS[n] ? ` · nº ${NUMEROS[n]}` : ''}</span><pre>${esc(progs[n].trimEnd())}</pre></div>`).join('');
   return `<section class="prueba"><div class="cab"><b>${p.id}</b><h3>${esc(p.titulo)}</h3><span>${p.prioridad ? '<em class="primero">Primero</em>' : ''}${p.dudas.join(', ')}</span></div><div class="cuerpo">
 ${p.peligro ? `<p class="peligro">${esc(p.peligro)}</p>` : ''}${programas ? `<div class="programas">${programas}</div>` : ''}
 <p>${esc(p.mira)}</p>${p.tabla ? `<div class="expr">${p.tabla.map((t) => `<div>${esc(t)}<i></i></div>`).join('')}</div>` : ''}
@@ -174,6 +180,39 @@ export function generar({ raiz, PROGRAMAS, dudasMd, writeFileSync, mkdirSync, rm
     mkdirSync(join(carpeta, 'programas', clave), { recursive: true });
     for (const [n, t] of Object.entries(lista)) writeFileSync(join(carpeta, 'programas', clave, `${n}.nc`), t.replace(/\n/g, '\r\n'), 'ascii');
   }
+  // Copia para el USB de las Fagor, con y sin la línea de cabecera «%comentario,MX,»: los manuales no dicen el formato
+  // del fichero, así que se prueba primero un programa de cada carpeta (ver LEEME.txt).
+  const usb = join(carpeta, 'programas', 'usb-fagor');
+  const tabla = [];
+  for (const m of MAQUINAS.filter((x) => USB_FAGOR[x.clave])) {
+    const { ext } = USB_FAGOR[m.clave];
+    for (const variante of ['con-cabecera', 'sin-cabecera']) mkdirSync(join(usb, variante, m.clave), { recursive: true });
+    tabla.push('', `${m.nombre} (${m.control}): ficheros .${ext}`);
+    for (const p of m.pruebas) for (const n of p.programas) {
+      const texto = PROGRAMAS[m.clave][n].replace(/\n/g, '\r\n');
+      const fichero = `${NUMEROS[n]}.${ext}`;
+      writeFileSync(join(usb, 'con-cabecera', m.clave, fichero), `%${n.slice(0, 20)},MX,\r\n${texto}`, 'ascii');
+      writeFileSync(join(usb, 'sin-cabecera', m.clave, fichero), texto, 'ascii');
+      tabla.push(`  ${NUMEROS[n]}  prueba ${p.id}  ${n}`);
+    }
+  }
+  writeFileSync(join(usb, 'LEEME.txt'), [
+    'Programas de la hoja de pruebas para cargar en las Fagor 8055 por USB.',
+    '',
+    'Los manuales no dicen qué formato exacto espera el control, así que hay dos versiones:',
+    '  con-cabecera  la primera línea es «%nombre,MX,» (comentario y atributos)',
+    '  sin-cabecera  solo el programa',
+    '',
+    'Primera vez, con un solo programa:',
+    '  1. Copia a la raíz del USB el fichero 9001 (torno) o 9101 (fresa) de las dos carpetas,',
+    '     cambiando el nombre de uno de ellos (por ejemplo 9901) para que no se pisen.',
+    '  2. En el control: Utilidades, Copiar, del disco USB a la memoria. Si no aparecen, prueba a',
+    '     meterlos en una carpeta Prg del USB.',
+    '  3. Abre los dos en Editar. Quédate con la versión que se vea igual que en la hoja, y copia',
+    '     el resto de esa carpeta. Si ninguna aparece, teclea los programas en el panel.',
+    '',
+    'Número de cada programa:',
+    ...tabla, ''].join('\r\n'), 'utf8');
   const salida = join(carpeta, 'HOJA-DE-PRUEBAS.html');
   writeFileSync(salida, `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Hoja de pruebas en máquina</title><style>${CSS}</style></head><body>${PORTADA}${MAQUINAS.map((m) => htmlMaquina(m, PROGRAMAS[m.clave])).join('')}</body></html>\n`, 'utf8');
   return { salida, dudas: abiertas.length, pruebas: MAQUINAS.reduce((n, m) => n + m.pruebas.length, 0) };

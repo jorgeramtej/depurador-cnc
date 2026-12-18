@@ -1,0 +1,66 @@
+Programas de la hoja de pruebas para cargar en las Fagor 8055 por USB.
+
+Los manuales no dicen qué formato exacto espera el control, así que hay dos versiones:
+  con-cabecera  la primera línea es «%nombre,MX,» (comentario y atributos)
+  sin-cabecera  solo el programa
+
+Primera vez, con un solo programa:
+  1. Copia a la raíz del USB el fichero 9001 (torno) o 9101 (fresa) de las dos carpetas,
+     cambiando el nombre de uno de ellos (por ejemplo 9901) para que no se pisen.
+  2. En el control: Utilidades, Copiar, del disco USB a la memoria. Si no aparecen, prueba a
+     meterlos en una carpeta Prg del USB.
+  3. Abre los dos en Editar. Quédate con la versión que se vea igual que en la hoja, y copia
+     el resto de esa carpeta. Si ninguna aparece, teclea los programas en el panel.
+
+Número de cada programa:
+
+Torno Alecop Eclipse (Fagor 8055T): ficheros .pit
+  9001  prueba T1  T1-sin-g00-ni-g01
+  9002  prueba T3  T3-rpt-goto
+  9003  prueba T5  T5-g81
+  9004  prueba T6  T6a-g81-c-negativa
+  9005  prueba T6  T6b-g81-l-negativa
+  9006  prueba T6  T6c-g81-d-negativa
+  9007  prueba T7  T7a-g81-interior
+  9008  prueba T7  T7b-g81-hacia-z-mas
+  9009  prueba T8  T8a-g84-demasias
+  9010  prueba T8  T8b-g84-semicirculo
+  9011  prueba T9  T9a-g83-ultimo-paso
+  9012  prueba T9  T9b-g83-retroceso
+  9013  prueba T10  T10a-g88-con-d
+  9014  prueba T10  T10b-g88-sin-d
+  9015  prueba T11  T11a-g87-a0
+  9016  prueba T11  T11b-g87-a30
+  9017  prueba T12  T12a-g86-a30
+  9018  prueba T12  T12b-g86-a-30
+  9019  prueba T12  T12c-g86-salida-j5
+  9020  prueba T13  T13a-g68-perfil-tras-m30
+  9021  prueba T13  T13b-g68-perfil-en-medio
+  9022  prueba T13  T13c-g68-l-negativa
+  9023  prueba T14  T14-g68-canal
+  9024  prueba T14  T14b-g68-dos-canales
+  9025  prueba T15  T15a-g66
+  9026  prueba T15  T15b-g66-con-m
+  9027  prueba T15  T15c-g66-sin-a
+  9028  prueba T16  T16-g68-con-g41
+
+Fresadora Alecop Odisea (Fagor 8055M): ficheros .pim
+  9101  prueba M1  M1-sin-g00-ni-g01
+  9102  prueba M2  M2-g81-sin-i
+  9103  prueba M3  M3-solo-z-solo-g98
+  9104  prueba M4  M4a-g79-sin-ciclo
+  9105  prueba M4  M4b-g79-con-g98
+  9106  prueba M5  M5-referencia-bajo-fondo
+  9107  prueba M6  M6-g83
+  9108  prueba M7  M7-g69-paso-minimo
+  9109  prueba M8  M8-g69-manual-pag156
+  9110  prueba M9  M9a-g84-sin-r
+  9111  prueba M9  M9b-g84-desalojo
+  9112  prueba M10  M10-g86-en-g18
+  9113  prueba M11  M11-rpt-goto
+  9114  prueba M12  M12a-g87-j-positiva
+  9115  prueba M12  M12b-g87-j-l-negativas
+  9116  prueba M12  M12c-g88
+  9117  prueba M13  M13-g87-incremental
+  9118  prueba M14  M14a-g88-fresa-grande
+  9119  prueba M14  M14b-g88-l-grande
